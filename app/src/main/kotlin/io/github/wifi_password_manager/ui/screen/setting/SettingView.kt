@@ -10,9 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -45,9 +43,10 @@ import io.github.wifi_password_manager.ui.screen.setting.components.AppLockItem
 import io.github.wifi_password_manager.ui.screen.setting.components.ConnectedWifiInfoItem
 import io.github.wifi_password_manager.ui.screen.setting.components.LanguageItem
 import io.github.wifi_password_manager.ui.screen.setting.components.PlaintextPasswordsItem
-import io.github.wifi_password_manager.ui.screen.setting.components.SettingSection
 import io.github.wifi_password_manager.ui.screen.setting.components.ThemeModeItem
 import io.github.wifi_password_manager.ui.shared.BackButton
+import io.github.wifi_password_manager.ui.shared.GroupedSection
+import io.github.wifi_password_manager.ui.shared.GroupedSectionItemDivider
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 import io.github.wifi_password_manager.ui.theme.isDark
 import io.github.wifi_password_manager.utils.label
@@ -77,7 +76,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
         ) {
             // Language Section
             item {
-                SettingSection(
+                GroupedSection(
                     imageVector = Language,
                     title = stringResource(R.string.language_title),
                 ) {
@@ -89,7 +88,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
 
             // Appearance Section
             item {
-                SettingSection(
+                GroupedSection(
                     imageVector = Palette,
                     title = stringResource(R.string.appearance_section),
                 ) {
@@ -98,7 +97,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                     }
 
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                        GroupedSectionItemDivider()
 
                         ListItem(
                             onClick = {
@@ -129,7 +128,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         exit = fadeOut() + shrinkVertically(),
                     ) {
                         Column {
-                            HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                            GroupedSectionItemDivider()
 
                             ListItem(
                                 onClick = {
@@ -163,7 +162,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         }
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                    GroupedSectionItemDivider()
 
                     ListItem(
                         onClick = {
@@ -194,7 +193,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
 
             // Security Section
             item {
-                SettingSection(
+                GroupedSection(
                     imageVector = Security,
                     title = stringResource(R.string.security_section),
                 ) {
@@ -209,7 +208,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         exit = fadeOut() + shrinkVertically(),
                     ) {
                         Column {
-                            HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                            GroupedSectionItemDivider()
 
                             ListItem(
                                 onClick = { navBackStack.add(Route.LockTimeoutScreen) },
@@ -225,7 +224,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         }
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                    GroupedSectionItemDivider()
 
                     ListItem(
                         onClick = {
@@ -252,7 +251,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         Text(text = stringResource(R.string.secure_screen_title))
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                    GroupedSectionItemDivider()
 
                     PlaintextPasswordsItem(
                         enabled = settings.secureScreenEnabled,
@@ -266,7 +265,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
 
             // External Integration Section
             item {
-                SettingSection(
+                GroupedSection(
                     imageVector = IntegrationInstructions,
                     title = stringResource(R.string.external_integration_section),
                 ) {
@@ -305,7 +304,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         exit = fadeOut() + shrinkVertically(),
                     ) {
                         Column {
-                            HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                            GroupedSectionItemDivider()
 
                             ListItem(
                                 onClick = { navBackStack.add(Route.ExportWifiSetupScreen) },
@@ -321,7 +320,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
 
             // Advanced Section
             item {
-                SettingSection(
+                GroupedSection(
                     imageVector = Tune,
                     title = stringResource(R.string.advanced_section),
                 ) {
@@ -359,7 +358,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         Text(text = stringResource(R.string.auto_persist_ephemeral_networks_title))
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                    GroupedSectionItemDivider()
 
                     ListItem(
                         onClick = {
@@ -386,7 +385,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         Text(text = stringResource(R.string.auto_sync_networks_title))
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                    GroupedSectionItemDivider()
 
                     ListItem(
                         onClick = {
@@ -413,7 +412,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         Text(text = stringResource(R.string.allow_cache_mode_title))
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                    GroupedSectionItemDivider()
 
                     ConnectedWifiInfoItem(mode = mode)
                 }
@@ -421,7 +420,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
 
             // Debugging Section
             item {
-                SettingSection(
+                GroupedSection(
                     imageVector = BugReport,
                     title = stringResource(R.string.debugging),
                 ) {
@@ -437,7 +436,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
 
             // About Section
             item {
-                SettingSection(
+                GroupedSection(
                     imageVector = Info,
                     title = stringResource(R.string.about_section),
                 ) {
@@ -452,7 +451,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         Text(text = stringResource(R.string.license_title))
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                    GroupedSectionItemDivider()
 
                     ListItem(
                         onClick = { uriHandler.openUri(BuildConfig.SOURCE_CODE_URL) },
@@ -463,7 +462,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         Text(text = stringResource(R.string.source_code_title))
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                    GroupedSectionItemDivider()
 
                     ListItem(
                         supportingContent = { Text(text = BuildConfig.VERSION_NAME) },
@@ -473,7 +472,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         Text(text = stringResource(R.string.version_title))
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                    GroupedSectionItemDivider()
 
                     ListItem(
                         supportingContent = { Text(text = BuildConfig.BUILD_TYPE) },
@@ -483,7 +482,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         Text(text = stringResource(R.string.build_type_title))
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.background)
+                    GroupedSectionItemDivider()
 
                     ListItem(
                         supportingContent = {

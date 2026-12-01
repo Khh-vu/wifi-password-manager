@@ -8,6 +8,7 @@
     <string name="clear">Temizle</string>
     <string name="reset">Sıfırla</string>
     <string name="back">Geri</string>
+    <string name="close">Kapat</string>
     <string name="on">Açık</string>
     <string name="off">Kapalı</string>
     <string name="warning">Uyarı</string>
@@ -15,6 +16,8 @@
     <string name="collapse_description">Daralt</string>
     <string name="state_expanded">Geniştirilmiş</string>
     <string name="state_collapsed">Daralmış</string>
+    <string name="undo">Geri al</string>
+    <string name="unknown">Bilinmiyor</string>
 
     <!-- Theme Mode -->
     <string name="theme_mode_light">Açık</string>
@@ -162,7 +165,6 @@
     <string name="more_options">Daha fazla seçenek</string>
     <string name="note_label">Not</string>
     <string name="add_note">Not ekle</string>
-    <string name="edit_note">Notu düzenle</string>
     <string name="delete_note">Notu sil</string>
     <string name="note_deleted">Not silindi</string>
     <string name="forget_action">Unut</string>
@@ -177,12 +179,28 @@
     <string name="connecting_to_message">%1$s ağına bağlanılıyor</string>
     <string name="connect_failed_message">%1$s ağına bağlanılamadı</string>
 
-    <!-- Note Screen -->
+    <!-- Network Detail Screen -->
     <string name="note_hint">Notunuzu buraya girin…</string>
-    <string name="note_title">%1$s için not</string>
-    <string name="empty_note_discarded">Boş not silindi</string>
-    <string name="note_saved">Not kaydedildi</string>
     <string name="note_save_failed">Not kaydedilemedi</string>
+    <string name="note_saving">Kaydediliyor…</string>
+    <string name="note_saved">Kaydedildi</string>
+    <string name="network_detail_randomized_mac">Rastgele MAC</string>
+    <string name="network_detail_autojoin">Otomatik katılma</string>
+    <string name="network_detail_private">Özel</string>
+    <string name="network_detail_created">Oluşturuldu</string>
+    <string name="network_detail_updated">Güncellendi</string>
+    <string name="network_detail_connection">Bağlantı</string>
+    <string name="network_detail_signal">Sinyal</string>
+    <string name="network_detail_frequency">Frekans</string>
+    <string name="network_detail_bssid">BSSID</string>
+    <string name="network_detail_signal_dbm">%1$d dBm</string>
+    <string name="network_detail_frequency_mhz">%1$d MHz</string>
+    <string name="network_detail_band_2_4_ghz">2,4 GHz</string>
+    <string name="network_detail_band_5_ghz">5 GHz</string>
+    <string name="network_detail_band_6_ghz">6 GHz</string>
+    <string name="network_detail_settings">Ağ ayarları</string>
+    <string name="network_detail_history">Geçmiş</string>
+    <string name="network_detail_app_only_description">Uygulamada saklanıyor, Android sistem ayarlarına kaydedilmedi.</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">Kurulum Bilgisi</string>

@@ -9,10 +9,11 @@ import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.ui.screen.locktimeout.LockTimeoutViewModel
 import io.github.wifi_password_manager.ui.screen.methodinspector.MethodInspectorViewModel
 import io.github.wifi_password_manager.ui.screen.network.add.AddNetworkViewModel
+import io.github.wifi_password_manager.ui.screen.network.detail.NetworkDetailViewModel
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
-import io.github.wifi_password_manager.ui.screen.note.NoteViewModel
 import io.github.wifi_password_manager.ui.screen.setting.SettingViewModel
 import kotlin.reflect.KClass
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.serialization.json.Json
 import org.koin.core.annotation.Configuration
 import org.koin.core.annotation.InjectedParam
@@ -41,8 +42,11 @@ class ViewModelModule {
         AddNetworkViewModel(wifiRepository, privilegedManager)
 
     @KoinViewModel
-    fun noteViewModel(wifiRepository: WifiRepository, @InjectedParam network: WifiNetwork) =
-        NoteViewModel(wifiRepository, network)
+    fun networkDetailViewModel(
+        wifiRepository: WifiRepository,
+        applicationScope: CoroutineScope,
+        @InjectedParam network: WifiNetwork,
+    ) = NetworkDetailViewModel(wifiRepository, applicationScope, network)
 
     @KoinViewModel
     fun settingViewModel(

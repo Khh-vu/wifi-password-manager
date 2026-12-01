@@ -8,6 +8,7 @@
     <string name="clear">مسح</string>
     <string name="reset">إعادة تعيين</string>
     <string name="back">رجوع</string>
+    <string name="close">إغلاق</string>
     <string name="on">تشغيل</string>
     <string name="off">إيقاف</string>
     <string name="warning">تحذير</string>
@@ -15,6 +16,8 @@
     <string name="collapse_description">طي</string>
     <string name="state_expanded">تم التوسيع</string>
     <string name="state_collapsed">تم الطي</string>
+    <string name="undo">تراجع</string>
+    <string name="unknown">غير معروف</string>
 
     <!-- Theme Mode -->
     <string name="theme_mode_light">فاتح</string>
@@ -166,7 +169,6 @@
     <string name="more_options">خيارات إضافية</string>
     <string name="note_label">ملاحظة</string>
     <string name="add_note">إضافة ملاحظة</string>
-    <string name="edit_note">تعديل الملاحظة</string>
     <string name="delete_note">حذف الملاحظة</string>
     <string name="note_deleted">تم حذف الملاحظة</string>
     <string name="forget_action">نسيان</string>
@@ -181,12 +183,28 @@
     <string name="connecting_to_message">جارٍ الاتصال بـ %1$s</string>
     <string name="connect_failed_message">فشل الاتصال بـ %1$s</string>
 
-    <!-- Note Screen -->
+    <!-- Network Detail Screen -->
     <string name="note_hint">أدخل ملاحظتك هنا…</string>
-    <string name="note_title">ملاحظة لـ %1$s</string>
-    <string name="empty_note_discarded">تم تجاهل الملاحظة الفارغة</string>
-    <string name="note_saved">تم حفظ الملاحظة</string>
     <string name="note_save_failed">فشل حفظ الملاحظة</string>
+    <string name="note_saving">جارٍ الحفظ…</string>
+    <string name="note_saved">تم الحفظ</string>
+    <string name="network_detail_randomized_mac">MAC عشوائي</string>
+    <string name="network_detail_autojoin">الانضمام التلقائي</string>
+    <string name="network_detail_private">خاصة</string>
+    <string name="network_detail_created">تاريخ الإنشاء</string>
+    <string name="network_detail_updated">تاريخ التحديث</string>
+    <string name="network_detail_connection">الاتصال</string>
+    <string name="network_detail_signal">الإشارة</string>
+    <string name="network_detail_frequency">التردد</string>
+    <string name="network_detail_bssid">BSSID</string>
+    <string name="network_detail_signal_dbm">%1$d dBm</string>
+    <string name="network_detail_frequency_mhz">%1$d MHz</string>
+    <string name="network_detail_band_2_4_ghz">2.4 GHz</string>
+    <string name="network_detail_band_5_ghz">5 GHz</string>
+    <string name="network_detail_band_6_ghz">6 GHz</string>
+    <string name="network_detail_settings">إعدادات الشبكة</string>
+    <string name="network_detail_history">السجل</string>
+    <string name="network_detail_app_only_description">مخزنة في التطبيق، وغير محفوظة في إعدادات نظام Android.</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">معلومات الإعداد</string>

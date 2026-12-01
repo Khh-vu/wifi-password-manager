@@ -8,6 +8,7 @@
     <string name="clear">清除</string>
     <string name="reset">重置</string>
     <string name="back">返回</string>
+    <string name="close">关闭</string>
     <string name="on">开</string>
     <string name="off">关</string>
     <string name="warning">警告</string>
@@ -15,6 +16,8 @@
     <string name="collapse_description">折叠</string>
     <string name="state_expanded">已展开</string>
     <string name="state_collapsed">已折叠</string>
+    <string name="undo">撤销</string>
+    <string name="unknown">未知</string>
 
     <!-- 主题模式 -->
     <string name="theme_mode_light">浅色</string>
@@ -161,7 +164,6 @@
     <string name="more_options">更多选项</string>
     <string name="note_label">备注</string>
     <string name="add_note">添加备注</string>
-    <string name="edit_note">编辑备注</string>
     <string name="delete_note">删除备注</string>
     <string name="note_deleted">备注已删除</string>
     <string name="forget_action">忘记</string>
@@ -178,10 +180,26 @@
 
     <!-- 备注界面 -->
     <string name="note_hint">在此输入备注…</string>
-    <string name="note_title">%1$s 的备注</string>
-    <string name="empty_note_discarded">空备注已丢弃</string>
-    <string name="note_saved">备注已保存</string>
     <string name="note_save_failed">保存备注失败</string>
+    <string name="note_saving">正在保存…</string>
+    <string name="note_saved">已保存</string>
+    <string name="network_detail_randomized_mac">随机 MAC</string>
+    <string name="network_detail_autojoin">自动连接</string>
+    <string name="network_detail_private">私有</string>
+    <string name="network_detail_created">创建时间</string>
+    <string name="network_detail_updated">更新时间</string>
+    <string name="network_detail_connection">连接</string>
+    <string name="network_detail_signal">信号</string>
+    <string name="network_detail_frequency">频率</string>
+    <string name="network_detail_bssid">BSSID</string>
+    <string name="network_detail_signal_dbm">%1$d dBm</string>
+    <string name="network_detail_frequency_mhz">%1$d MHz</string>
+    <string name="network_detail_band_2_4_ghz">2.4 GHz</string>
+    <string name="network_detail_band_5_ghz">5 GHz</string>
+    <string name="network_detail_band_6_ghz">6 GHz</string>
+    <string name="network_detail_settings">网络设置</string>
+    <string name="network_detail_history">历史记录</string>
+    <string name="network_detail_app_only_description">保存在应用中，未保存到 Android 系统设置。</string>
 
     <!-- 导出 WiFi 设置界面 -->
     <string name="export_wifi_setup_title">设置信息</string>

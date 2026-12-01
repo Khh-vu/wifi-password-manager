@@ -8,6 +8,7 @@
     <string name="clear">Очистить</string>
     <string name="reset">Сброс</string>
     <string name="back">Назад</string>
+    <string name="close">Закрыть</string>
     <string name="on">Вкл.</string>
     <string name="off">Выкл.</string>
     <string name="warning">Внимание</string>
@@ -15,6 +16,8 @@
     <string name="collapse_description">Свернуть</string>
     <string name="state_expanded">Развернуто</string>
     <string name="state_collapsed">Сворачивается</string>
+    <string name="undo">Отменить</string>
+    <string name="unknown">Неизвестно</string>
 
     <!-- Theme Mode -->
     <string name="theme_mode_light">Светлая</string>
@@ -164,7 +167,6 @@
     <string name="more_options">Другие варианты</string>
     <string name="note_label">Заметка</string>
     <string name="add_note">Добавить заметку</string>
-    <string name="edit_note">Изменить заметку</string>
     <string name="delete_note">Удалить заметку</string>
     <string name="note_deleted">Заметка удалена</string>
     <string name="forget_action">Забыть</string>
@@ -179,12 +181,28 @@
     <string name="connecting_to_message">Подключение к %1$s</string>
     <string name="connect_failed_message">Не удалось подключиться к %1$s</string>
 
-    <!-- Note Screen -->
+    <!-- Network Detail Screen -->
     <string name="note_hint">Введите вашу заметку здесь…</string>
-    <string name="note_title">Заметка для %1$s</string>
-    <string name="empty_note_discarded">Пустая заметка отклонена</string>
-    <string name="note_saved">Заметка сохранена</string>
     <string name="note_save_failed">Не удалось сохранить заметку</string>
+    <string name="note_saving">Сохранение…</string>
+    <string name="note_saved">Сохранено</string>
+    <string name="network_detail_randomized_mac">Случайный MAC</string>
+    <string name="network_detail_autojoin">Автоподключение</string>
+    <string name="network_detail_private">Личная</string>
+    <string name="network_detail_created">Создано</string>
+    <string name="network_detail_updated">Изменено</string>
+    <string name="network_detail_connection">Подключение</string>
+    <string name="network_detail_signal">Сигнал</string>
+    <string name="network_detail_frequency">Частота</string>
+    <string name="network_detail_bssid">BSSID</string>
+    <string name="network_detail_signal_dbm">%1$d дБм</string>
+    <string name="network_detail_frequency_mhz">%1$d МГц</string>
+    <string name="network_detail_band_2_4_ghz">2,4 ГГц</string>
+    <string name="network_detail_band_5_ghz">5 ГГц</string>
+    <string name="network_detail_band_6_ghz">6 ГГц</string>
+    <string name="network_detail_settings">Настройки сети</string>
+    <string name="network_detail_history">История</string>
+    <string name="network_detail_app_only_description">Хранится в приложении, не сохранена в системных настройках Android.</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">Информация о настройке</string>

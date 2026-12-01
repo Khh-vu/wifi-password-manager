@@ -47,6 +47,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -214,7 +215,11 @@ class NetworkListViewModel(
                 _uiState,
                 _networks,
                 privilegedManager.mode,
-                wifiRepository.getConnectedNetworkIdFlow().onEach { wifiRepository.refresh() },
+                wifiRepository
+                    .getConnectionInfoFlow()
+                    .map { it?.networkId ?: -1 }
+                    .distinctUntilChanged()
+                    .onEach { wifiRepository.refresh() },
                 _pendingNetwork,
             ) { ui, networks, mode, connectedNetworkId, pendingNetwork ->
                 val sorted =
@@ -268,7 +273,6 @@ class NetworkListViewModel(
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(5.seconds),
-                // Cleared by the first combined emission, which waits for the initial refresh.
                 initialValue =
                     State(isCacheMode = !privilegedManager.currentMode.hasPrivilegedAccess),
             )

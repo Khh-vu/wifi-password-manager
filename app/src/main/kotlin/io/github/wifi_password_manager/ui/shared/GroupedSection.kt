@@ -1,4 +1,4 @@
-package io.github.wifi_password_manager.ui.screen.setting.components
+package io.github.wifi_password_manager.ui.shared
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.LocalContentColor
@@ -22,10 +23,10 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.tooling.preview.datasource.LoremIpsum
 import androidx.compose.ui.unit.dp
 import io.github.wifi_password_manager.ui.icons.Info
-import io.github.wifi_password_manager.ui.theme.ScaffoldWrapper
+import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 
 @Composable
-fun SettingSection(
+fun GroupedSection(
     modifier: Modifier = Modifier,
     imageVector: ImageVector,
     title: String,
@@ -54,13 +55,21 @@ fun SettingSection(
     }
 }
 
+@Composable
+fun GroupedSectionItemDivider(modifier: Modifier = Modifier) {
+    HorizontalDivider(modifier = modifier, color = MaterialTheme.colorScheme.background)
+}
+
 @PreviewLightDark
 @Composable
-@PreviewWrapper(ScaffoldWrapper::class)
-private fun SettingBoxPreview() {
-    SettingSection(imageVector = Info, title = LoremIpsum(2).values.joinToString(" ")) {
-        ListItem(supportingContent = { Text(text = LoremIpsum(10).values.joinToString(" ")) }) {
-            Text(text = LoremIpsum(5).values.joinToString(" "))
+@PreviewWrapper(ThemeWrapper::class)
+private fun GroupedSectionPreview() {
+    GroupedSection(imageVector = Info, title = LoremIpsum(2).values.joinToString(" ")) {
+        repeat(4) {
+            ListItem(supportingContent = { Text(text = LoremIpsum(10).values.joinToString(" ")) }) {
+                Text(text = LoremIpsum(5).values.joinToString(" "))
+            }
+            GroupedSectionItemDivider()
         }
     }
 }

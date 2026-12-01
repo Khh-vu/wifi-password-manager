@@ -1,0 +1,142 @@
+package io.github.wifi_password_manager.ui.screen.network.detail
+
+import android.util.Log
+import androidx.annotation.StringRes
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.snapshotFlow
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.wifi_password_manager.R
+import io.github.wifi_password_manager.domain.model.WifiNetwork
+import io.github.wifi_password_manager.domain.repository.WifiRepository
+import io.github.wifi_password_manager.utils.UiText
+import io.github.wifi_password_manager.utils.groupBySsidAndPassword
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.WhileSubscribed
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+@OptIn(FlowPreview::class)
+class NetworkDetailViewModel(
+    private val wifiRepository: WifiRepository,
+    private val applicationScope: CoroutineScope,
+    network: WifiNetwork,
+) : ViewModel() {
+    companion object {
+        private const val TAG = "NetworkDetailViewModel"
+    }
+
+    enum class NoteStatus(@StringRes val labelResId: Int?) {
+        Idle(null),
+        Saving(R.string.note_saving),
+        Saved(R.string.note_saved),
+    }
+
+    @Immutable
+    data class State(val network: WifiNetwork, val noteStatus: NoteStatus = NoteStatus.Idle)
+
+    sealed interface Action {
+        data object SaveNote : Action
+    }
+
+    sealed interface Event {
+        data class ShowMessage(val message: UiText) : Event
+
+        data object NavigateBack : Event
+    }
+
+    private val _network = MutableStateFlow(network)
+    private val _noteStatus = MutableStateFlow(NoteStatus.Idle)
+
+    val state =
+        combine(_network, _noteStatus, ::State)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), State(network))
+
+    val connectionInfo =
+        combine(_network, wifiRepository.getConnectionInfoFlow()) { network, info ->
+                info?.takeIf { network.existInSystem && network.networkId == it.networkId }
+            }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), null)
+
+    val noteState = TextFieldState(network.note.orEmpty())
+
+    @Volatile private var savedNote: String? = network.note
+
+    private val _event = Channel<Event>()
+    val event = _event.receiveAsFlow()
+
+    init {
+        viewModelScope.launch {
+            wifiRepository.getAllNetworks().collect { networks ->
+                val live =
+                    networks.groupBySsidAndPassword().find {
+                        it.ssid == network.ssid && it.password == network.password
+                    }
+                if (live == null) {
+                    _event.send(Event.NavigateBack)
+                    return@collect
+                }
+                _network.update { live }
+                if (live.note != savedNote) {
+                    savedNote = live.note
+                    noteState.edit { replace(0, length, live.note.orEmpty()) }
+                }
+            }
+        }
+
+        viewModelScope.launch {
+            snapshotFlow { noteState.text }
+                .onEach {
+                    if (it.trim().ifBlank { null } != savedNote) {
+                        _noteStatus.update { NoteStatus.Saving }
+                    }
+                }
+                .debounce(1.seconds)
+                .collect { saveNote(it.toString()).join() }
+        }
+    }
+
+    fun onAction(action: Action) {
+        when (action) {
+            is Action.SaveNote -> saveNote(noteState.text.toString())
+        }
+    }
+
+    private fun saveNote(text: String) = applicationScope.launch {
+        val note = text.trim().ifBlank { null }
+        if (note == savedNote) {
+            _noteStatus.update { NoteStatus.Idle }
+            return@launch
+        }
+
+        val network = _network.value
+        val previous = savedNote
+        savedNote = note
+        runCatching { wifiRepository.updateNote(network.ssid, network.password, note) }
+            .onSuccess {
+                _noteStatus.update {
+                    if (noteState.text.trim().ifBlank { null } == savedNote) NoteStatus.Saved
+                    else NoteStatus.Saving
+                }
+            }
+            .onFailure {
+                Log.e(TAG, "Failed to update note", it)
+                savedNote = previous
+                _noteStatus.update { NoteStatus.Idle }
+                _event.trySend(
+                    Event.ShowMessage(UiText.StringResource(R.string.note_save_failed)),
+                )
+            }
+    }
+}

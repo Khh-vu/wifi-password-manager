@@ -6,11 +6,13 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.savedstate.serialization.SavedStateConfiguration
+import io.github.wifi_password_manager.domain.model.WifiNetwork
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.subclass
 
 val LocalNavBackStack = compositionLocalOf { NavBackStack<NavKey>() }
+val LocalBackButtonVisibility = compositionLocalOf { true }
 
 @Composable
 fun rememberAppBackStack(): NavBackStack<NavKey> =
@@ -20,11 +22,11 @@ fun rememberAppBackStack(): NavBackStack<NavKey> =
                 serializersModule = SerializersModule {
                     polymorphic(NavKey::class) {
                         subclass(Route.NetworkListScreen::class)
+                        subclass(Route.NetworkDetailScreen::class)
+                        subclass(Route.AddNetworkScreen::class)
                         subclass(Route.SettingScreen::class)
                         subclass(Route.LockTimeoutScreen::class)
                         subclass(Route.LicenseScreen::class)
-                        subclass(Route.NoteScreen::class)
-                        subclass(Route.AddNetworkScreen::class)
                         subclass(Route.ExportWifiSetupScreen::class)
                         subclass(Route.IWifiManagerMethodInspectorScreen::class)
                     }
@@ -32,3 +34,8 @@ fun rememberAppBackStack(): NavBackStack<NavKey> =
             },
         Route.NetworkListScreen,
     )
+
+fun NavBackStack<NavKey>.openNetworkDetail(network: WifiNetwork) {
+    removeAll { it is Route.NetworkDetailScreen }
+    add(Route.NetworkDetailScreen(network))
+}

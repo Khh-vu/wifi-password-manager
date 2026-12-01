@@ -121,7 +121,7 @@ open class RootWifiDataSourceImpl(context: Context) : WifiDataSource {
             Log.d(TAG, "Service not available, cannot get connection info")
             return null
         }
-        return service.connectionInfo?.toWifiInfo()
+        return service.connectionInfo?.wifiInfo
     }
 
     override suspend fun persistEphemeralNetworks() {

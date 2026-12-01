@@ -22,6 +22,7 @@ import io.github.wifi_password_manager.data.local.dao.WifiNetworkDao
 import io.github.wifi_password_manager.data.local.entity.WifiNetworkEntity
 import io.github.wifi_password_manager.data.local.entity.toDomain
 import io.github.wifi_password_manager.data.local.entity.toEntity
+import io.github.wifi_password_manager.domain.model.ConnectionInfo
 import io.github.wifi_password_manager.domain.model.ImportResult
 import io.github.wifi_password_manager.domain.model.PrivilegedMode
 import io.github.wifi_password_manager.domain.model.WifiNetwork
@@ -151,10 +152,10 @@ class WifiRepositoryImpl(
                 .copy(createdAt = now, updatedAt = now)
         }
 
-    override fun getConnectedNetworkIdFlow(): Flow<Int> {
+    override fun getConnectionInfoFlow(): Flow<ConnectionInfo?> {
         return callbackFlow {
                 suspend fun sendInfo(wifiInfo: WifiInfo?) {
-                    send(wifiInfo?.networkId ?: -1)
+                    send(wifiInfo?.let(ConnectionInfo::fromWifiInfo))
                 }
 
                 val callback =
@@ -357,15 +358,18 @@ class WifiRepositoryImpl(
 
             val connected =
                 withTimeoutOrNull(10.seconds) {
-                    getConnectedNetworkIdFlow().first { id ->
-                        getPrivilegedConfiguredNetworks()
-                            .map(WifiNetwork::fromWifiConfiguration)
-                            .any {
-                                it.networkId == id &&
-                                    it.ssid == network.ssid &&
-                                    it.password == network.password
-                            }
-                    }
+                    getConnectionInfoFlow()
+                        .map { it?.networkId ?: -1 }
+                        .distinctUntilChanged()
+                        .first { id ->
+                            getPrivilegedConfiguredNetworks()
+                                .map(WifiNetwork::fromWifiConfiguration)
+                                .any {
+                                    it.networkId == id &&
+                                        it.ssid == network.ssid &&
+                                        it.password == network.password
+                                }
+                        }
                 } != null
 
             if (!connected && same.isEmpty()) {

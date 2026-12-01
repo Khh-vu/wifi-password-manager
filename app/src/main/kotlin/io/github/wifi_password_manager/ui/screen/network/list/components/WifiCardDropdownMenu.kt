@@ -19,7 +19,7 @@ import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.WifiConnectionStatus
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.navigation.LocalNavBackStack
-import io.github.wifi_password_manager.navigation.Route
+import io.github.wifi_password_manager.navigation.openNetworkDetail
 import io.github.wifi_password_manager.ui.icons.Close
 import io.github.wifi_password_manager.ui.icons.Delete
 import io.github.wifi_password_manager.ui.icons.EditNote
@@ -141,31 +141,21 @@ fun WifiCardDropdownMenu(
         DropdownMenuGroup(
             shapes = MenuDefaults.groupShapes(shape = MenuDefaults.trailingGroupShape),
         ) {
-            DropdownMenuItem(
-                onClick = {
-                    onDismissRequest()
-                    navBackStack.add(Route.NoteScreen(network = network))
-                },
-                text = {
-                    Text(
-                        text =
-                            stringResource(
-                                if (network.note != null) R.string.edit_note else R.string.add_note,
-                            ),
-                    )
-                },
-                leadingIcon = {
-                    Icon(
-                        imageVector = EditNote,
-                        contentDescription =
-                            stringResource(
-                                if (network.note != null) R.string.edit_note else R.string.add_note,
-                            ),
-                    )
-                },
-            )
-
-            if (network.note != null) {
+            if (network.note == null) {
+                DropdownMenuItem(
+                    onClick = {
+                        onDismissRequest()
+                        navBackStack.openNetworkDetail(network)
+                    },
+                    text = { Text(text = stringResource(R.string.add_note)) },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = EditNote,
+                            contentDescription = stringResource(R.string.add_note),
+                        )
+                    },
+                )
+            } else {
                 DropdownMenuItem(
                     onClick = {
                         onDismissRequest()

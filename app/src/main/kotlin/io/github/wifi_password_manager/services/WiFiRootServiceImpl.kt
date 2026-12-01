@@ -132,7 +132,7 @@ open class WiFiRootServiceImpl(private val context: Context) : IWifiRootService.
             } else {
                 wifiManager.getConnectionInfo(user)
             }
-        return info?.let(WifiInfoParcel::fromWifiInfo)
+        return info?.let(::WifiInfoParcel)
     }
 
     override fun persistEphemeralNetworks() {

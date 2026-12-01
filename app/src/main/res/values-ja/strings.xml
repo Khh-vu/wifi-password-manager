@@ -8,6 +8,7 @@
     <string name="clear">クリア</string>
     <string name="reset">リセット</string>
     <string name="back">戻る</string>
+    <string name="close">閉じる</string>
     <string name="on">オン</string>
     <string name="off">オフ</string>
     <string name="warning">警告</string>
@@ -15,6 +16,8 @@
     <string name="collapse_description">折りたたむ</string>
     <string name="state_expanded">展開済み</string>
     <string name="state_collapsed">折りたたみ済み</string>
+    <string name="undo">元に戻す</string>
+    <string name="unknown">不明</string>
 
     <!-- Theme Mode -->
     <string name="theme_mode_light">ライト</string>
@@ -161,7 +164,6 @@
     <string name="more_options">その他のオプション</string>
     <string name="note_label">メモ</string>
     <string name="add_note">メモを追加</string>
-    <string name="edit_note">メモを編集</string>
     <string name="delete_note">メモを削除</string>
     <string name="note_deleted">メモを削除しました</string>
     <string name="forget_action">削除</string>
@@ -176,12 +178,28 @@
     <string name="connecting_to_message">%1$s に接続中…</string>
     <string name="connect_failed_message">%1$s への接続に失敗しました</string>
 
-    <!-- Note Screen -->
+    <!-- Network Detail Screen -->
     <string name="note_hint">ここにメモを入力…</string>
-    <string name="note_title">%1$s のメモ</string>
-    <string name="empty_note_discarded">空のメモは破棄されました</string>
-    <string name="note_saved">メモを保存しました</string>
     <string name="note_save_failed">メモの保存に失敗しました</string>
+    <string name="note_saving">保存中…</string>
+    <string name="note_saved">保存しました</string>
+    <string name="network_detail_randomized_mac">ランダム MAC</string>
+    <string name="network_detail_autojoin">自動接続</string>
+    <string name="network_detail_private">プライベート</string>
+    <string name="network_detail_created">作成日時</string>
+    <string name="network_detail_updated">更新日時</string>
+    <string name="network_detail_connection">接続</string>
+    <string name="network_detail_signal">信号</string>
+    <string name="network_detail_frequency">周波数</string>
+    <string name="network_detail_bssid">BSSID</string>
+    <string name="network_detail_signal_dbm">%1$d dBm</string>
+    <string name="network_detail_frequency_mhz">%1$d MHz</string>
+    <string name="network_detail_band_2_4_ghz">2.4 GHz</string>
+    <string name="network_detail_band_5_ghz">5 GHz</string>
+    <string name="network_detail_band_6_ghz">6 GHz</string>
+    <string name="network_detail_settings">ネットワーク設定</string>
+    <string name="network_detail_history">履歴</string>
+    <string name="network_detail_app_only_description">アプリ内に保存されており、Android のシステム設定には保存されていません。</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">セットアップ情報</string>

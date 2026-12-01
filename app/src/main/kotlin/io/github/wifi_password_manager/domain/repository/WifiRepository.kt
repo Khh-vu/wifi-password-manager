@@ -1,12 +1,13 @@
 package io.github.wifi_password_manager.domain.repository
 
 import android.net.wifi.WifiConfiguration
+import io.github.wifi_password_manager.domain.model.ConnectionInfo
 import io.github.wifi_password_manager.domain.model.ImportResult
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import kotlinx.coroutines.flow.Flow
 
 interface WifiRepository {
-    fun getConnectedNetworkIdFlow(): Flow<Int>
+    fun getConnectionInfoFlow(): Flow<ConnectionInfo?>
 
     fun getAllNetworks(): Flow<List<WifiNetwork>>
 

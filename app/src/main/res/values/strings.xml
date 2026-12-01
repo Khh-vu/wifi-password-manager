@@ -8,6 +8,7 @@
     <string name="clear">Clear</string>
     <string name="reset">Reset</string>
     <string name="back">Back</string>
+    <string name="close">Close</string>
     <string name="on">On</string>
     <string name="off">Off</string>
     <string name="warning">Warning</string>
@@ -15,6 +16,8 @@
     <string name="collapse_description">Collapse</string>
     <string name="state_expanded">Expanded</string>
     <string name="state_collapsed">Collapsed</string>
+    <string name="undo">Undo</string>
+    <string name="unknown">Unknown</string>
     <string name="ssid" translatable="false">SSID</string>
 
     <!-- Theme Mode -->
@@ -163,7 +166,6 @@
     <string name="more_options">More options</string>
     <string name="note_label">Note</string>
     <string name="add_note">Add note</string>
-    <string name="edit_note">Edit note</string>
     <string name="delete_note">Delete note</string>
     <string name="note_deleted">Note deleted</string>
     <string name="forget_action">Forget</string>
@@ -178,12 +180,28 @@
     <string name="connecting_to_message">Connecting to %1$s</string>
     <string name="connect_failed_message">Failed to connect to %1$s</string>
 
-    <!-- Note Screen -->
+    <!-- Network Detail Screen -->
     <string name="note_hint">Enter your note here…</string>
-    <string name="note_title">Note for %1$s</string>
-    <string name="empty_note_discarded">Empty note discarded</string>
-    <string name="note_saved">Note saved</string>
     <string name="note_save_failed">Failed to save note</string>
+    <string name="note_saving">Saving…</string>
+    <string name="note_saved">Saved</string>
+    <string name="network_detail_randomized_mac">Randomized MAC</string>
+    <string name="network_detail_autojoin">Auto-join</string>
+    <string name="network_detail_private">Private</string>
+    <string name="network_detail_created">Created</string>
+    <string name="network_detail_updated">Updated</string>
+    <string name="network_detail_connection">Connection</string>
+    <string name="network_detail_signal">Signal</string>
+    <string name="network_detail_frequency">Frequency</string>
+    <string name="network_detail_bssid">BSSID</string>
+    <string name="network_detail_signal_dbm">%1$d dBm</string>
+    <string name="network_detail_frequency_mhz">%1$d MHz</string>
+    <string name="network_detail_band_2_4_ghz">2.4 GHz</string>
+    <string name="network_detail_band_5_ghz">5 GHz</string>
+    <string name="network_detail_band_6_ghz">6 GHz</string>
+    <string name="network_detail_settings">Network settings</string>
+    <string name="network_detail_history">History</string>
+    <string name="network_detail_app_only_description">Stored in the app, not saved in Android system settings.</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">Setup Information</string>

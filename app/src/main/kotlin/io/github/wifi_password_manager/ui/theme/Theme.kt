@@ -2,11 +2,8 @@ package io.github.wifi_password_manager.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -61,19 +58,6 @@ class ThemeWrapper : PreviewWrapperProvider {
     @Composable
     override fun Wrap(content: @Composable () -> Unit) {
         WiFiPasswordManagerTheme { Surface { content() } }
-    }
-}
-
-class ScaffoldWrapper : PreviewWrapperProvider {
-    private val themeWrapper = ThemeWrapper()
-
-    @Composable
-    override fun Wrap(content: @Composable () -> Unit) {
-        themeWrapper.Wrap {
-            Scaffold { innerPadding ->
-                Box(modifier = Modifier.padding(innerPadding)) { content() }
-            }
-        }
     }
 }
 

@@ -14,7 +14,7 @@ sealed interface Route : NavKey {
 
     @Serializable data object LicenseScreen : Route, NavKey
 
-    @Serializable data class NoteScreen(val network: WifiNetwork) : Route, NavKey
+    @Serializable data class NetworkDetailScreen(val network: WifiNetwork) : Route, NavKey
 
     @Serializable data object AddNetworkScreen : Route, NavKey
 
