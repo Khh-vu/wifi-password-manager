@@ -9,7 +9,10 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,9 +29,15 @@ import io.github.wifi_password_manager.ui.UiConfig
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ThemeModeItem(themeMode: Settings.ThemeMode, onThemeModeChange: (Settings.ThemeMode) -> Unit) {
     var showBottomSheet by retain { mutableStateOf(false) }
+    val sheetState =
+        rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        )
 
     ListItem(
         onClick = { showBottomSheet = true },
@@ -42,6 +51,7 @@ fun ThemeModeItem(themeMode: Settings.ThemeMode, onThemeModeChange: (Settings.Th
 
     if (showBottomSheet) {
         ThemeModeSelectionSheet(
+            sheetState = sheetState,
             onDismiss = { showBottomSheet = false },
             themeMode = themeMode,
             onThemeModeChange = onThemeModeChange,
@@ -52,11 +62,12 @@ fun ThemeModeItem(themeMode: Settings.ThemeMode, onThemeModeChange: (Settings.Th
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThemeModeSelectionSheet(
+    sheetState: SheetState,
     onDismiss: () -> Unit,
     themeMode: Settings.ThemeMode,
     onThemeModeChange: (Settings.ThemeMode) -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(modifier = Modifier.padding(horizontal = 12.dp)) {
             Settings.ThemeMode.entries.forEach {
                 SegmentedListItem(
@@ -87,11 +98,17 @@ private fun ThemeModeItemPreview() {
     ThemeModeItem(themeMode = Settings.ThemeMode.SYSTEM, onThemeModeChange = {})
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @PreviewLightDark
 @Composable
 @PreviewWrapper(SurfaceWrapper::class)
 private fun ThemeModeSelectionSheetPreview() {
     ThemeModeSelectionSheet(
+        sheetState =
+            rememberBottomSheetState(
+                initialValue = SheetValue.Expanded,
+                enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+            ),
         onDismiss = {},
         themeMode = Settings.ThemeMode.entries.random(),
         onThemeModeChange = {},
