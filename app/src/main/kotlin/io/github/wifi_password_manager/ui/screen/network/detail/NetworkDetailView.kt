@@ -1,6 +1,7 @@
 package io.github.wifi_password_manager.ui.screen.network.detail
 
 import android.content.ClipData
+import android.os.Build
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -282,14 +283,16 @@ fun NetworkDetailView(
                     imageVector = Tune,
                     title = stringResource(R.string.network_detail_settings),
                 ) {
-                    ListItem(
-                        trailingContent = {
-                            Switch(checked = network.autojoin, onCheckedChange = null)
-                        },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
-                    ) {
-                        Text(text = stringResource(R.string.network_detail_autojoin))
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        ListItem(
+                            trailingContent = {
+                                Switch(checked = network.autojoin, onCheckedChange = null)
+                            },
+                            shapes = UiConfig.listItemShapes(),
+                            colors = UiConfig.listItemColors(),
+                        ) {
+                            Text(text = stringResource(R.string.network_detail_autojoin))
+                        }
                     }
 
                     GroupedSectionItemDivider()
