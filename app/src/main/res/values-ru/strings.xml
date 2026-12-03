@@ -9,32 +9,158 @@
     <string name="reset">Сброс</string>
     <string name="back">Назад</string>
     <string name="close">Закрыть</string>
+    <string name="undo">Отменить</string>
+    <string name="unknown">Неизвестно</string>
     <string name="on">Вкл.</string>
     <string name="off">Выкл.</string>
     <string name="warning">Внимание</string>
+    <string name="loading">Загрузка…</string>
+    <string name="grant">Предоставить</string>
+    <string name="copy_action">Копировать</string>
+    <string name="more_options">Другие варианты</string>
+    <string name="search_tooltip">Поиск</string>
+    <string name="open_settings">Открыть настройки</string>
+
+    <!-- Common: Accessibility -->
     <string name="expand_description">Развернуть</string>
     <string name="collapse_description">Свернуть</string>
     <string name="state_expanded">Развернуто</string>
     <string name="state_collapsed">Сворачивается</string>
-    <string name="undo">Отменить</string>
-    <string name="unknown">Неизвестно</string>
 
-    <!-- Theme Mode -->
-    <string name="theme_mode_light">Светлая</string>
-    <string name="theme_mode_dark">Тёмная</string>
-    <string name="theme_mode_system">Системная</string>
+    <!-- Password (shared) -->
+    <string name="password_required">Пароль требуется для шифрования и расшифровки файла</string>
+    <string name="show_password">Показать пароль</string>
+    <string name="hide_password">Скрыть пароль</string>
+    <string name="password_label">Пароль</string>
+    <string name="password_mask_character">•</string>
+    <string name="no_password">Без пароля</string>
+    <string name="copy_description">Копировать пароль WiFi</string>
 
-    <!-- Export Options -->
-    <string name="export_option_plain">Обычный (JSON)</string>
-    <string name="export_option_plain_description">Форматированный JSON. Легко читать и редактировать</string>
-    <string name="export_option_compressed">Сжатый (GZip)</string>
-    <string name="export_option_compressed_description">JSON сжатый GZip. Меньший размер файла</string>
+    <!-- WiFi Network (shared) -->
+    <string name="add_network">Добавить сеть</string>
+    <string name="security_section">Безопасность</string>
+    <string name="advanced_section">Дополнительно</string>
 
-    <!-- Network Sort and Filter -->
+    <!-- WiFi Network: Security Types -->
+    <string name="security_open">Открытая</string>
+    <string name="security_owe">Enhanced Open</string>
+    <string name="security_wpa2">WPA/WPA2</string>
+    <string name="security_wpa3">WPA3-Personal</string>
+    <string name="security_wep">WEP</string>
+
+    <!-- WiFi Network: Metered -->
+    <string name="metered_section">Лимитное подключение</string>
+    <string name="metered_auto">Автоопределение</string>
+    <string name="metered_metered">Лимитное</string>
+    <string name="metered_unmetered">Безлимитное</string>
+
+    <!-- WiFi Network: MAC Randomization -->
+    <string name="mac_randomization_section">MAC-адрес</string>
+    <string name="mac_randomization_auto">Авто</string>
+    <string name="mac_randomization_persistent">Случайный</string>
+    <string name="mac_randomization_non_persistent">Случайный для каждого подключения</string>
+    <string name="mac_randomization_none">MAC устройства</string>
+    <string name="network_randomized_mac">Случайный MAC</string>
+
+    <!-- WiFi Network: Attributes -->
+    <string name="hidden_network">Скрытая сеть</string>
+    <string name="network_autojoin">Автоподключение</string>
+    <string name="network_private">Личная</string>
+
+    <!-- WiFi Network: Save Location -->
+    <string name="filter_app_only">Только в приложении</string>
+    <string name="import_to_device">Устройство и приложение</string>
+    <string name="import_to_app">Только в приложении</string>
+    <string name="network_app_only_description">Хранится в приложении, не сохранена в системных настройках Android.</string>
+
+    <!-- WiFi Network: Note -->
+    <string name="note_label">Заметка</string>
+    <string name="note_deleted">Заметка удалена</string>
+    <string name="note_hint">Введите вашу заметку здесь…</string>
+
+    <!-- WiFi Network: Signal -->
+    <string name="network_signal">Сигнал</string>
+    <string name="network_signal_dbm">%1$d дБм</string>
+    <string name="network_frequency">Частота</string>
+    <string name="network_frequency_mhz">%1$d МГц</string>
+    <string name="network_band_2_4_ghz">2,4 ГГц</string>
+    <string name="network_band_5_ghz">5 ГГц</string>
+    <string name="network_band_6_ghz">6 ГГц</string>
+
+    <!-- WiFi Network: Timestamps -->
+    <string name="network_created">Создано</string>
+    <string name="network_updated">Изменено</string>
+
+    <!-- WiFi Network: Card -->
+    <string name="show_wifi_qr_code">Показать QR-код WiFi</string>
+    <string name="wifi_qr_code">QR-код WiFi</string>
+    <string name="add_note">Добавить заметку</string>
+    <string name="delete_note">Удалить заметку</string>
+
+    <!-- WiFi Network: Connection -->
+    <string name="connecting_status">Подключение…</string>
+    <string name="connect_action">Подключить</string>
+    <string name="disconnect_action">Отключить</string>
+    <string name="connected_to_message">Подключено к %1$s</string>
+    <string name="disconnected_from_message">Отключено от %1$s</string>
+    <string name="connecting_to_message">Подключение к %1$s</string>
+    <string name="connect_failed_message">Не удалось подключиться к %1$s</string>
+
+    <!-- App Lock (shared) -->
+    <string name="app_lock_required">Для доступа используйте блокировку экрана</string>
+    <string name="app_lock_too_many_attempts">Слишком много попыток. Попробуйте позже.</string>
+    <string name="app_lock_permanently_locked">Биометрия заблокирована. Используйте пароль устройства.</string>
+    <string name="app_lock_authentication_failed">Ошибка аутентификации.</string>
+    <string name="app_lock_disabled">Блокировка экрана удалена. Блокировка приложения отключена.</string>
+
+    <!-- Lock Timeout (shared) -->
+    <string name="lock_timeout_title">Тайм-аут блокировки</string>
+    <string name="lock_timeout_description">Время в фоне до блокировки приложения</string>
+    <string name="lock_timeout_immediately">Сразу</string>
+    <string name="lock_timeout_never">Никогда</string>
+    <string name="lock_timeout_value">Длительность</string>
+    <string name="lock_timeout_unit_seconds">Секунды</string>
+    <string name="lock_timeout_unit_minutes">Минуты</string>
+    <string name="lock_timeout_custom">Другое</string>
+
+    <!-- Lock Screen -->
+    <string name="lock_title">Приложение заблокировано</string>
+    <string name="lock_description">Приложение заблокировано</string>
+    <string name="unlock">Разблокировать</string>
+
+    <!-- No Access Screen -->
+    <string name="no_access_title">Требуется привилегированный доступ</string>
+    <string name="no_access_description">Этому приложению требуется Shizuku или root-доступ для чтения паролей WiFi. Пожалуйста, предоставьте привилегированный доступ для продолжения.</string>
+    <string name="android10_limitation_title">Ограничение Android 10</string>
+    <string name="android10_limitation_message">На Android 10 читать сохранённые сети могут только root или Shizuku, запущенный от имени root или system (uid 0 или 1000). Shizuku, запущенный через ADB, работает от имени shell (uid 2000) и не имеет нужных прав.</string>
+    <string name="continue_in_cache_mode">Продолжить в режиме кэширования</string>
+    <string name="grant_access">Предоставить доступ</string>
+
+    <!-- Shizuku Permission Dialog -->
+    <string name="shizuku_required_title">Требуется Shizuku</string>
+    <string name="shizuku_required_message">Для работы приложения необходим Shizuku. Если он установлен, пожалуйста, запустите его. В противном случае установите Shizuku.</string>
+    <string name="open_shizuku">Открыть Shizuku</string>
+    <string name="install_shizuku">Установить Shizuku</string>
+
+    <!-- Network List Screen -->
+    <plurals name="network_list_title">
+        <item quantity="one">%d сеть</item>
+        <item quantity="few">%d сети</item>
+        <item quantity="many">%d сетей</item>
+        <item quantity="other">%d сети</item>
+    </plurals>
+    <string name="network_list_title_empty">Нет сетей</string>
+    <string name="search_hint">Поиск по SSID или заметке</string>
+    <string name="refresh_description">Обновить</string>
+    <string name="scroll_to_top_description">Наверх</string>
+    <string name="no_networks_found">Сети WiFi не найдены</string>
+    <string name="no_networks_available">На этом устройстве нет сохранённых сетей WiFi</string>
+    <string name="refresh_success">Обновлено успешно</string>
+
+    <!-- Network List: Sort and Filter -->
     <string name="sort_filter_title">Сортировка и фильтр</string>
     <string name="filter_location">Расположение</string>
     <string name="filter_on_device">На устройстве</string>
-    <string name="filter_app_only">Только в приложении</string>
     <string name="filter_attributes">Атрибуты</string>
     <string name="filter_has_note">Есть заметка</string>
     <string name="filter_hidden">Скрытая</string>
@@ -46,94 +172,110 @@
     <string name="sort_updated">Время изменения</string>
     <string name="sort_time_hint">Отслеживается приложением, а не системой. Может быть неточным.</string>
 
-    <!-- No Access Screen -->
-    <string name="no_access_title">Требуется привилегированный доступ</string>
-    <string name="no_access_description">Этому приложению требуется Shizuku или root-доступ для чтения паролей WiFi. Пожалуйста, предоставьте привилегированный доступ для продолжения.</string>
-    <string name="android10_limitation_title">Ограничение Android 10</string>
-    <string name="android10_limitation_message">На Android 10 читать сохранённые сети могут только root или Shizuku, запущенный от имени root или system (uid 0 или 1000). Shizuku, запущенный через ADB, работает от имени shell (uid 2000) и не имеет нужных прав.</string>
-    <string name="continue_in_cache_mode">Продолжить в режиме кэширования</string>
-    <string name="grant_access">Предоставить доступ</string>
+    <!-- Network List: Import -->
+    <string name="import_action">Импортировать сети</string>
+    <string name="import_password_title">Введите пароль</string>
+    <string name="import_password_description">Этот файл зашифрован. Введите пароль для расшифровки.</string>
+    <string name="import_mode_title">Импортировать в</string>
+    <string name="import_to_device_description">Сохранить сети на устройстве. Другие пароли для той же сети останутся в приложении.</string>
+    <string name="import_to_app_description">Хранить сети в приложении. Устройство не изменяется.</string>
+    <string name="no_network_to_import">Сети для импорта не найдены</string>
+    <string name="import_to_device_success">Импортировано на устройство и в приложение</string>
+    <string name="import_to_app_success">Импортировано в приложение</string>
+    <string name="import_device_rejected_some">Устройство не приняло некоторые сети.</string>
+    <string name="import_already_saved">Все сети уже сохранены</string>
+    <string name="import_networks_failed">Ошибка при импорте сетей</string>
+    <string name="invalid_json">Невозможно использовать выбранный файл JSON</string>
+    <string name="wrong_password">Расшифровка не удалась. Неправильный пароль?</string>
 
-    <!-- Lock Screen -->
-    <string name="lock_title">Приложение заблокировано</string>
-    <string name="lock_description">Приложение заблокировано</string>
-    <string name="unlock">Разблокировать</string>
+    <!-- Network List: Export -->
+    <string name="export_action">Экспортировать сети</string>
+    <string name="export_format">Формат</string>
+    <string name="encrypt_export">Зашифровать экспорт</string>
+    <string name="export_option_plain">Обычный (JSON)</string>
+    <string name="export_option_plain_description">Форматированный JSON. Легко читать и редактировать</string>
+    <string name="export_option_compressed">Сжатый (GZip)</string>
+    <string name="export_option_compressed_description">JSON сжатый GZip. Меньший размер файла</string>
+    <string name="export_networks_success">Сети успешно экспортированы</string>
+    <string name="export_networks_failed">Ошибка при экспорте сетей</string>
+    <string name="no_network_to_export">Нет доступных сетей для экспорта</string>
+    <string name="scan_wifi_qr">Сканировать QR-код</string>
+    <string name="scan_wifi_qr_unsupported">Сканер QR-кодов недоступен на этом устройстве</string>
 
-    <!-- Network List Screen -->
-    <plurals name="network_list_title">
-        <item quantity="one">%d сеть</item>
-        <item quantity="few">%d сети</item>
-        <item quantity="many">%d сетей</item>
-        <item quantity="other">%d сети</item>
-    </plurals>
-    <string name="network_list_title_empty">Нет сетей</string>
-    <string name="search_hint">Поиск по SSID или заметке</string>
-    <string name="search_tooltip">Поиск</string>
-    <string name="refresh_description">Обновить</string>
-    <string name="scroll_to_top_description">Наверх</string>
-    <string name="no_networks_found">Сети WiFi не найдены</string>
-    <string name="no_networks_available">На этом устройстве нет сохранённых сетей WiFi</string>
+    <!-- Network List: Forget -->
+    <string name="forget_action">Забыть</string>
+    <string name="forgot_message">Забыто: %1$s</string>
+    <string name="forget_all_title">Забыть все сети</string>
+    <string name="forget_all_confirmation_title">Забыть все сети?</string>
+    <string name="forget_all_confirmation_message">Это безвозвратно удалит все сохранённые сети WiFi с этого устройства. Это действие нельзя отменить.</string>
+    <string name="forget_all_clear_cache">Также удалить сети из кэша</string>
+    <string name="forget_confirmation_title">Забыть эту сеть?</string>
+    <string name="forget_confirmation_message">Это безвозвратно удалит сеть «%1$s» с этого устройства.</string>
+    <string name="forget_success">Все сети успешно удалены</string>
+    <string name="forget_failed">Не удалось удалить все сети</string>
+    <string name="no_network_to_forget">Сети для удаления не найдены</string>
+
+    <!-- Network Detail Screen -->
+    <string name="network_detail_connection">Подключение</string>
+    <string name="network_detail_settings">Настройки сети</string>
+    <string name="network_detail_history">История</string>
+    <string name="note_save_failed">Не удалось сохранить заметку</string>
+    <string name="note_saving">Сохранение…</string>
+    <string name="note_saved">Сохранено</string>
+
+    <!-- Add Network Screen -->
+    <string name="ssid_error">SSID должен быть от 1 до 32 байт</string>
+    <string name="password_error_wpa2">Пароль должен содержать от 8 до 63 символов</string>
+    <string name="password_error_wpa3">Пароль должен содержать от 1 до 63 символов</string>
+    <string name="password_error_empty">Пароль не может быть пустым</string>
+    <string name="note_optional">Заметка (необязательно)</string>
+    <string name="save_to_section">Сохранить в</string>
+    <string name="network_already_saved">Эта сеть уже сохранена</string>
+    <string name="network_added">Сеть добавлена</string>
+    <string name="network_saved_app_only">Сохранено только в приложении. Устройство не приняло сеть.</string>
+    <string name="network_add_failed">Не удалось добавить сеть</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Настройки</string>
-    <string name="settings_tooltip">Настройки</string>
 
-    <!-- Language Section -->
+    <!-- Settings: Language -->
     <string name="language_title">Язык</string>
     <string name="language_description">Изменить язык приложения</string>
     <string name="language_system_default">Системный по умолчанию</string>
 
-    <!-- Appearance Section -->
+    <!-- Settings: Appearance -->
     <string name="appearance_section">Внешний вид</string>
     <string name="app_theme_title">Тема приложения</string>
     <string name="app_theme_description">Изменить внешний вид приложения</string>
+    <string name="theme_mode_light">Светлая</string>
+    <string name="theme_mode_dark">Тёмная</string>
+    <string name="theme_mode_system">Системная</string>
     <string name="material_you_title">Material You</string>
     <string name="pure_black_theme_title">Чёрная тема</string>
     <string name="pure_black_theme_description">Использовать чисто чёрный фон в тёмной теме</string>
     <string name="bottom_search_bar_title">Нижняя строка поиска</string>
     <string name="search_bar_at_bottom_description">Показывать строку поиска над клавиатурой</string>
 
-    <!-- Import & Export Section -->
-    <string name="import_action">Импортировать сети</string>
-    <string name="export_action">Экспортировать сети</string>
-    <string name="export_format">Формат</string>
-    <string name="encrypt_export">Зашифровать экспорт</string>
-    <string name="password">Пароль</string>
-    <string name="password_required">Пароль требуется для шифрования и расшифровки файла</string>
-    <string name="show_password">Показать пароль</string>
-    <string name="hide_password">Скрыть пароль</string>
+    <!-- Settings: Security -->
+    <string name="app_lock_title">Блокировка приложения</string>
+    <string name="app_lock_description">Запрашивать блокировку экрана при входе</string>
+    <string name="app_lock_disable_title">Подтвердите личность для отключения блокировки</string>
+    <string name="app_lock_enable_title">Подтвердите личность для включения блокировки</string>
+    <string name="lock_screen_required_title">Требуется блокировка экрана</string>
+    <string name="lock_screen_required_message">Чтобы использовать блокировку приложения, сначала необходимо настроить блокировку экрана на вашем устройстве.</string>
+    <string name="secure_screen_title">Защита экрана</string>
+    <string name="secure_screen_description">Блокировать скриншоты и скрывать содержимое на небезопасных экранах</string>
 
-    <!-- External App Integration Section -->
+    <!-- Settings: External App Integration -->
     <string name="external_integration_section">Внешняя интеграция приложений</string>
     <string name="allow_insecure_receiver_title">Разрешить небезопасный приёмник</string>
     <string name="allow_insecure_receiver_description">Разрешить внешним приложениям отправлять intents в это приложение</string>
     <string name="export_wifi_action">Экспорт WiFi</string>
 
-    <!-- Security Section -->
-    <string name="security_section">Безопасность</string>
-    <string name="app_lock_title">Блокировка приложения</string>
-    <string name="app_lock_description">Запрашивать блокировку экрана при входе</string>
-    <string name="app_lock_disable_title">Подтвердите личность для отключения блокировки</string>
-    <string name="app_lock_enable_title">Подтвердите личность для включения блокировки</string>
-    <string name="lock_timeout_title">Тайм-аут блокировки</string>
-    <string name="lock_timeout_description">Время в фоне до блокировки приложения</string>
-    <string name="lock_timeout_immediately">Сразу</string>
-    <string name="lock_timeout_never">Никогда</string>
-    <string name="lock_timeout_value">Длительность</string>
-    <string name="lock_timeout_unit_seconds">Секунды</string>
-    <string name="lock_timeout_unit_minutes">Минуты</string>
-    <string name="lock_timeout_custom">Другое</string>
-    <string name="secure_screen_title">Защита экрана</string>
-    <string name="secure_screen_description">Блокировать скриншоты и скрывать содержимое на небезопасных экранах</string>
-    <string name="lock_screen_required_title">Требуется блокировка экрана</string>
-    <string name="lock_screen_required_message">Чтобы использовать блокировку приложения, сначала необходимо настроить блокировку экрана на вашем устройстве.</string>
-    <string name="open_settings">Открыть настройки</string>
-
-    <!-- Advanced Section -->
-    <string name="advanced_section">Дополнительно</string>
-    <string name="forget_all_title">Забыть все сети</string>
+    <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">Показывать пароли в открытом виде</string>
     <string name="plaintext_passwords_description">Отображать пароли WiFi в открытом виде</string>
+    <string name="require_secure_screen">Требуется защита экрана</string>
     <string name="auto_persist_ephemeral_networks_title">Автосохранение временных сетей</string>
     <string name="auto_persist_ephemeral_networks_description">Автоматически сохранять временные сети, которые иначе были бы забыты после отключения (может вызвать разрывы соединения)</string>
     <string name="auto_sync_networks_title">Автообновление списка сетей</string>
@@ -141,10 +283,17 @@
     <string name="allow_cache_mode_title">Разрешить режим кэширования</string>
     <string name="allow_cache_mode_description">Разрешите приложению работать без Shizuku или root-прав. Привилегированные функции будут отключены, а данные WiFi будут считываться из кэша.</string>
 
-    <!-- Debugging Section -->
+    <!-- Settings: Connected WiFi Info -->
+    <string name="show_connected_wifi">Показать подключённый WiFi</string>
+    <string name="connected_wifi_active">Активно</string>
+    <string name="connected_wifi_active_with_access">Активно (используется доступ %1$s)</string>
+    <string name="location_permission_required">Требуется разрешение на геолокацию</string>
+    <string name="location_services_disabled">Службы геолокации отключены</string>
+
+    <!-- Settings: Debugging -->
     <string name="debugging">Отладка</string>
 
-    <!-- About Section -->
+    <!-- Settings: About -->
     <string name="about_section">О приложении</string>
     <string name="license_title">Лицензия</string>
     <string name="license_description">Просмотреть лицензии открытого ПО</string>
@@ -152,57 +301,6 @@
     <string name="version_title">Версия</string>
     <string name="build_type_title">Тип сборки</string>
     <string name="about_device">Об устройстве</string>
-
-    <!-- Quick Settings Tiles -->
-    <string name="auto_persist">Автосохранение</string>
-
-    <!-- WiFi Card -->
-    <string name="copy_action">Копировать</string>
-    <string name="copy_description">Копировать пароль WiFi</string>
-    <string name="password_label">Пароль</string>
-    <string name="password_mask_character">•</string>
-    <string name="no_password">Без пароля</string>
-    <string name="show_wifi_qr_code">Показать QR-код WiFi</string>
-    <string name="wifi_qr_code">QR-код WiFi</string>
-    <string name="more_options">Другие варианты</string>
-    <string name="note_label">Заметка</string>
-    <string name="add_note">Добавить заметку</string>
-    <string name="delete_note">Удалить заметку</string>
-    <string name="note_deleted">Заметка удалена</string>
-    <string name="forget_action">Забыть</string>
-    <string name="forgot_message">Забыто: %1$s</string>
-
-    <!-- WiFi Connection -->
-    <string name="connecting_status">Подключение…</string>
-    <string name="connect_action">Подключить</string>
-    <string name="disconnect_action">Отключить</string>
-    <string name="connected_to_message">Подключено к %1$s</string>
-    <string name="disconnected_from_message">Отключено от %1$s</string>
-    <string name="connecting_to_message">Подключение к %1$s</string>
-    <string name="connect_failed_message">Не удалось подключиться к %1$s</string>
-
-    <!-- Network Detail Screen -->
-    <string name="note_hint">Введите вашу заметку здесь…</string>
-    <string name="note_save_failed">Не удалось сохранить заметку</string>
-    <string name="note_saving">Сохранение…</string>
-    <string name="note_saved">Сохранено</string>
-    <string name="network_detail_randomized_mac">Случайный MAC</string>
-    <string name="network_detail_autojoin">Автоподключение</string>
-    <string name="network_detail_private">Личная</string>
-    <string name="network_detail_created">Создано</string>
-    <string name="network_detail_updated">Изменено</string>
-    <string name="network_detail_connection">Подключение</string>
-    <string name="network_detail_signal">Сигнал</string>
-    <string name="network_detail_frequency">Частота</string>
-    <string name="network_detail_bssid">BSSID</string>
-    <string name="network_detail_signal_dbm">%1$d дБм</string>
-    <string name="network_detail_frequency_mhz">%1$d МГц</string>
-    <string name="network_detail_band_2_4_ghz">2,4 ГГц</string>
-    <string name="network_detail_band_5_ghz">5 ГГц</string>
-    <string name="network_detail_band_6_ghz">6 ГГц</string>
-    <string name="network_detail_settings">Настройки сети</string>
-    <string name="network_detail_history">История</string>
-    <string name="network_detail_app_only_description">Хранится в приложении, не сохранена в системных настройках Android.</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">Информация о настройке</string>
@@ -222,97 +320,10 @@
     <string name="export_methods_success">Методы успешно экспортированы</string>
     <string name="export_methods_failed">Ошибка при экспорте методов</string>
 
-    <!-- Add Network Screen -->
-    <string name="add_network">Добавить сеть</string>
-    <string name="ssid_error">SSID должен быть от 1 до 32 байт</string>
-    <string name="password_error_wpa2">Пароль должен содержать от 8 до 63 символов</string>
-    <string name="password_error_wpa3">Пароль должен содержать от 1 до 63 символов</string>
-    <string name="password_error_empty">Пароль не может быть пустым</string>
-    <string name="note_optional">Заметка (необязательно)</string>
-    <string name="hidden_network">Скрытая сеть</string>
-    <string name="save_to_section">Сохранить в</string>
-    <string name="scan_wifi_qr">Сканировать QR-код</string>
-    <string name="scan_wifi_qr_unsupported">Сканер QR-кодов недоступен на этом устройстве</string>
-    <string name="metered_section">Лимитное подключение</string>
-    <string name="metered_auto">Автоопределение</string>
-    <string name="metered_metered">Лимитное</string>
-    <string name="metered_unmetered">Безлимитное</string>
-    <string name="mac_randomization_section">MAC-адрес</string>
-    <string name="mac_randomization_auto">Авто</string>
-    <string name="mac_randomization_persistent">Случайный</string>
-    <string name="mac_randomization_non_persistent">Случайный для каждого подключения</string>
-    <string name="mac_randomization_none">MAC устройства</string>
-    <string name="network_already_saved">Эта сеть уже сохранена</string>
-    <string name="network_added">Сеть добавлена</string>
-    <string name="network_saved_app_only">Сохранено только в приложении. Устройство не приняло сеть.</string>
-    <string name="network_add_failed">Не удалось добавить сеть</string>
-
-    <!-- Security Types -->
-    <string name="security_open">Открытая</string>
-    <string name="security_owe">Enhanced Open</string>
-    <string name="security_wpa2">WPA/WPA2</string>
-    <string name="security_wpa3">WPA3-Personal</string>
-    <string name="security_wep">WEP</string>
-
-    <!-- Shizuku Permission Dialog -->
-    <string name="shizuku_required_title">Требуется Shizuku</string>
-    <string name="shizuku_required_message">Для работы приложения необходим Shizuku. Если он установлен, пожалуйста, запустите его. В противном случае установите Shizuku.</string>
-    <string name="open_shizuku">Открыть Shizuku</string>
-    <string name="install_shizuku">Установить Shizuku</string>
-
     <!-- Method Inspector Error Dialog -->
     <string name="method_inspector_error_title">Ошибка сигнатуры метода</string>
     <string name="method_inspector_error_message">Системная служба WiFi этого устройства использует сигнатуру метода, которую приложение не поддерживает. Пожалуйста, скопируйте отчёт ниже и отправьте его разработчику, чтобы это можно было исправить в будущем обновлении.</string>
 
-    <!-- Forget All Networks Confirmation Dialog -->
-    <string name="forget_all_confirmation_title">Забыть все сети?</string>
-    <string name="forget_all_confirmation_message">Это безвозвратно удалит все сохранённые сети WiFi с этого устройства. Это действие нельзя отменить.</string>
-    <string name="forget_all_clear_cache">Также удалить сети из кэша</string>
-
-    <!-- Forget Network Confirmation Dialog -->
-    <string name="forget_confirmation_title">Забыть эту сеть?</string>
-    <string name="forget_confirmation_message">Это безвозвратно удалит сеть «%1$s» с этого устройства.</string>
-
-    <!-- Import Password Dialog -->
-    <string name="import_password_title">Введите пароль</string>
-    <string name="import_password_description">Этот файл зашифрован. Введите пароль для расшифровки.</string>
-
-    <!-- Import Mode Dialog -->
-    <string name="import_mode_title">Импортировать в</string>
-    <string name="import_to_device">Устройство и приложение</string>
-    <string name="import_to_device_description">Сохранить сети на устройстве. Другие пароли для той же сети останутся в приложении.</string>
-    <string name="import_to_app">Только в приложении</string>
-    <string name="import_to_app_description">Хранить сети в приложении. Устройство не изменяется.</string>
-
-    <!-- Messages -->
-    <string name="loading">Загрузка…</string>
-    <string name="refresh_success">Обновлено успешно</string>
-    <string name="no_network_to_import">Сети для импорта не найдены</string>
-    <string name="import_to_device_success">Импортировано на устройство и в приложение</string>
-    <string name="import_to_app_success">Импортировано в приложение</string>
-    <string name="import_device_rejected_some">Устройство не приняло некоторые сети.</string>
-    <string name="import_already_saved">Все сети уже сохранены</string>
-    <string name="import_networks_failed">Ошибка при импорте сетей</string>
-    <string name="export_networks_success">Сети успешно экспортированы</string>
-    <string name="export_networks_failed">Ошибка при экспорте сетей</string>
-    <string name="forget_success">Все сети успешно удалены</string>
-    <string name="forget_failed">Не удалось удалить все сети</string>
-    <string name="no_network_to_forget">Сети для удаления не найдены</string>
-    <string name="no_network_to_export">Нет доступных сетей для экспорта</string>
-    <string name="invalid_json">Невозможно использовать выбранный файл JSON</string>
-    <string name="wrong_password">Расшифровка не удалась. Неправильный пароль?</string>
-    <string name="app_lock_required">Для доступа используйте блокировку экрана</string>
-    <string name="app_lock_too_many_attempts">Слишком много попыток. Попробуйте позже.</string>
-    <string name="app_lock_permanently_locked">Биометрия заблокирована. Используйте пароль устройства.</string>
-    <string name="app_lock_authentication_failed">Ошибка аутентификации.</string>
-    <string name="app_lock_disabled">Блокировка экрана удалена. Блокировка приложения отключена.</string>
-    <string name="require_secure_screen">Требуется защита экрана</string>
-
-    <!-- Connected WiFi Info -->
-    <string name="show_connected_wifi">Показать подключённый WiFi</string>
-    <string name="connected_wifi_active">Активно</string>
-    <string name="connected_wifi_active_with_access">Активно (используется доступ %1$s)</string>
-    <string name="location_permission_required">Требуется разрешение на геолокацию</string>
-    <string name="location_services_disabled">Службы геолокации отключены</string>
-    <string name="grant">Предоставить</string>
+    <!-- Quick Settings Tiles -->
+    <string name="auto_persist">Автосохранение</string>
 </resources>

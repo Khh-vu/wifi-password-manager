@@ -105,7 +105,7 @@ fun NetworkListTopBar(
                             TooltipIconButton(
                                 onClick = { navBackStack.add(Route.SettingScreen) },
                                 imageVector = Settings,
-                                tooltip = stringResource(R.string.settings_tooltip),
+                                tooltip = stringResource(R.string.settings_title),
                                 positioning = TooltipAnchorPosition.Below,
                             )
                         },

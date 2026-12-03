@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">WiFi Password Manager</string>
 
-    <!-- 通用 -->
+    <!-- Common -->
     <string name="cancel">取消</string>
     <string name="ok">确定</string>
     <string name="save">保存</string>
@@ -9,32 +9,155 @@
     <string name="reset">重置</string>
     <string name="back">返回</string>
     <string name="close">关闭</string>
+    <string name="undo">撤销</string>
+    <string name="unknown">未知</string>
     <string name="on">开</string>
     <string name="off">关</string>
     <string name="warning">警告</string>
+    <string name="loading">加载中…</string>
+    <string name="grant">授予</string>
+    <string name="copy_action">复制</string>
+    <string name="more_options">更多选项</string>
+    <string name="search_tooltip">搜索</string>
+    <string name="open_settings">打开设置</string>
+
+    <!-- Common: Accessibility -->
     <string name="expand_description">展开</string>
     <string name="collapse_description">折叠</string>
     <string name="state_expanded">已展开</string>
     <string name="state_collapsed">已折叠</string>
-    <string name="undo">撤销</string>
-    <string name="unknown">未知</string>
 
-    <!-- 主题模式 -->
-    <string name="theme_mode_light">浅色</string>
-    <string name="theme_mode_dark">深色</string>
-    <string name="theme_mode_system">跟随系统</string>
+    <!-- Password (shared) -->
+    <string name="password_required">加密和解密文件需要密码</string>
+    <string name="show_password">显示密码</string>
+    <string name="hide_password">隐藏密码</string>
+    <string name="password_label">密码</string>
+    <string name="password_mask_character">•</string>
+    <string name="no_password">无密码</string>
+    <string name="copy_description">复制 WiFi 密码</string>
 
-    <!-- 导出选项 -->
-    <string name="export_option_plain">纯文本 (JSON)</string>
-    <string name="export_option_plain_description">格式化输出的 JSON，便于阅读和编辑</string>
-    <string name="export_option_compressed">压缩 (GZip)</string>
-    <string name="export_option_compressed_description">GZip 压缩的 JSON，文件体积更小</string>
+    <!-- WiFi Network (shared) -->
+    <string name="add_network">添加网络</string>
+    <string name="security_section">安全</string>
+    <string name="advanced_section">高级</string>
 
-    <!-- Network Sort and Filter -->
+    <!-- WiFi Network: Security Types -->
+    <string name="security_open">无</string>
+    <string name="security_owe">增强开放</string>
+    <string name="security_wpa2">WPA/WPA2</string>
+    <string name="security_wpa3">WPA3-个人版</string>
+    <string name="security_wep">WEP</string>
+
+    <!-- WiFi Network: Metered -->
+    <string name="metered_section">按流量计费</string>
+    <string name="metered_auto">自动检测</string>
+    <string name="metered_metered">按流量计费</string>
+    <string name="metered_unmetered">不按流量计费</string>
+
+    <!-- WiFi Network: MAC Randomization -->
+    <string name="mac_randomization_section">MAC 地址</string>
+    <string name="mac_randomization_auto">自动</string>
+    <string name="mac_randomization_persistent">随机 MAC</string>
+    <string name="mac_randomization_non_persistent">每次连接随机</string>
+    <string name="mac_randomization_none">设备 MAC</string>
+    <string name="network_randomized_mac">随机 MAC</string>
+
+    <!-- WiFi Network: Attributes -->
+    <string name="hidden_network">隐藏网络</string>
+    <string name="network_autojoin">自动连接</string>
+    <string name="network_private">私有</string>
+
+    <!-- WiFi Network: Save Location -->
+    <string name="filter_app_only">仅应用内</string>
+    <string name="import_to_device">设备和应用</string>
+    <string name="import_to_app">仅应用内</string>
+    <string name="network_app_only_description">保存在应用中，未保存到 Android 系统设置。</string>
+
+    <!-- WiFi Network: Note -->
+    <string name="note_label">备注</string>
+    <string name="note_deleted">备注已删除</string>
+    <string name="note_hint">在此输入备注…</string>
+
+    <!-- WiFi Network: Signal -->
+    <string name="network_signal">信号</string>
+    <string name="network_signal_dbm">%1$d dBm</string>
+    <string name="network_frequency">频率</string>
+    <string name="network_frequency_mhz">%1$d MHz</string>
+    <string name="network_band_2_4_ghz">2.4 GHz</string>
+    <string name="network_band_5_ghz">5 GHz</string>
+    <string name="network_band_6_ghz">6 GHz</string>
+
+    <!-- WiFi Network: Timestamps -->
+    <string name="network_created">创建时间</string>
+    <string name="network_updated">更新时间</string>
+
+    <!-- WiFi Network: Card -->
+    <string name="show_wifi_qr_code">显示 WiFi 二维码</string>
+    <string name="wifi_qr_code">WiFi 二维码</string>
+    <string name="add_note">添加备注</string>
+    <string name="delete_note">删除备注</string>
+
+    <!-- WiFi Network: Connection -->
+    <string name="connecting_status">正在连接…</string>
+    <string name="connect_action">连接</string>
+    <string name="disconnect_action">断开连接</string>
+    <string name="connected_to_message">已连接到 %1$s</string>
+    <string name="disconnected_from_message">已断开与 %1$s 的连接</string>
+    <string name="connecting_to_message">正在连接到 %1$s</string>
+    <string name="connect_failed_message">连接到 %1$s 失败</string>
+
+    <!-- App Lock (shared) -->
+    <string name="app_lock_required">请输入屏幕锁以访问</string>
+    <string name="app_lock_too_many_attempts">尝试次数过多，请稍后再试。</string>
+    <string name="app_lock_permanently_locked">生物识别已锁定，请使用设备凭据。</string>
+    <string name="app_lock_authentication_failed">身份验证失败。</string>
+    <string name="app_lock_disabled">屏幕锁已被移除，应用锁定已禁用。</string>
+
+    <!-- Lock Timeout (shared) -->
+    <string name="lock_timeout_title">锁定超时</string>
+    <string name="lock_timeout_description">应用在后台多久后锁定</string>
+    <string name="lock_timeout_immediately">立即</string>
+    <string name="lock_timeout_never">从不</string>
+    <string name="lock_timeout_value">时长</string>
+    <string name="lock_timeout_unit_seconds">秒</string>
+    <string name="lock_timeout_unit_minutes">分钟</string>
+    <string name="lock_timeout_custom">自定义</string>
+
+    <!-- Lock Screen -->
+    <string name="lock_title">应用已锁定</string>
+    <string name="lock_description">应用已被锁定</string>
+    <string name="unlock">解锁</string>
+
+    <!-- No Access Screen -->
+    <string name="no_access_title">需要特权访问</string>
+    <string name="no_access_description">此应用需要 Shizuku 或 root 权限才能读取 WiFi 密码。请授予特权访问以继续使用。</string>
+    <string name="android10_limitation_title">Android 10 限制</string>
+    <string name="android10_limitation_message">在 Android 10 上，只有 root 或以 root 或 system 身份（uid 0 或 1000）运行的 Shizuku 才能读取已保存的网络。通过 ADB 启动的 Shizuku 以 shell 身份（uid 2000）运行，没有所需的权限。</string>
+    <string name="continue_in_cache_mode">以缓存模式继续</string>
+    <string name="grant_access">授予访问权限</string>
+
+    <!-- Shizuku Permission Dialog -->
+    <string name="shizuku_required_title">需要 Shizuku</string>
+    <string name="shizuku_required_message">使用此应用需要 Shizuku。如果您已安装 Shizuku，请启动它。否则，请安装 Shizuku。</string>
+    <string name="open_shizuku">打开 Shizuku</string>
+    <string name="install_shizuku">安装 Shizuku</string>
+
+    <!-- Network List Screen -->
+    <plurals name="network_list_title">
+        <item quantity="other">%d 个网络</item>
+    </plurals>
+    <string name="network_list_title_empty">无网络</string>
+    <string name="search_hint">按 SSID 或备注搜索</string>
+    <string name="refresh_description">刷新</string>
+    <string name="scroll_to_top_description">回到顶部</string>
+    <string name="no_networks_found">未找到 WiFi 网络</string>
+    <string name="no_networks_available">此设备上没有已保存的 WiFi 网络</string>
+    <string name="refresh_success">刷新成功</string>
+
+    <!-- Network List: Sort and Filter -->
     <string name="sort_filter_title">排序和过滤器</string>
     <string name="filter_location">位置</string>
     <string name="filter_on_device">设备上</string>
-    <string name="filter_app_only">仅应用内</string>
     <string name="filter_attributes">属性</string>
     <string name="filter_has_note">有备注</string>
     <string name="filter_hidden">隐藏</string>
@@ -46,91 +169,110 @@
     <string name="sort_updated">更新时间</string>
     <string name="sort_time_hint">由本应用记录，非系统提供，可能不准确。</string>
 
-    <!-- 无权限访问界面 -->
-    <string name="no_access_title">需要特权访问</string>
-    <string name="no_access_description">此应用需要 Shizuku 或 root 权限才能读取 WiFi 密码。请授予特权访问以继续使用。</string>
-    <string name="android10_limitation_title">Android 10 限制</string>
-    <string name="android10_limitation_message">在 Android 10 上，只有 root 或以 root 或 system 身份（uid 0 或 1000）运行的 Shizuku 才能读取已保存的网络。通过 ADB 启动的 Shizuku 以 shell 身份（uid 2000）运行，没有所需的权限。</string>
-    <string name="continue_in_cache_mode">以缓存模式继续</string>
-    <string name="grant_access">授予访问权限</string>
+    <!-- Network List: Import -->
+    <string name="import_action">导入网络</string>
+    <string name="import_password_title">输入密码</string>
+    <string name="import_password_description">此文件已加密。请输入密码以解密。</string>
+    <string name="import_mode_title">导入到</string>
+    <string name="import_to_device_description">将网络保存到设备。同一网络的其他密码会保留在应用内。</string>
+    <string name="import_to_app_description">仅在应用内保存网络，不更改设备。</string>
+    <string name="no_network_to_import">未找到可导入的网络</string>
+    <string name="import_to_device_success">已导入到设备和应用</string>
+    <string name="import_to_app_success">已导入到应用</string>
+    <string name="import_device_rejected_some">设备未接受部分网络。</string>
+    <string name="import_already_saved">所有网络均已保存</string>
+    <string name="import_networks_failed">网络导入失败</string>
+    <string name="invalid_json">无法使用所选 JSON 文件</string>
+    <string name="wrong_password">解密失败。密码错误？</string>
 
-    <!-- 锁定界面 -->
-    <string name="lock_title">应用已锁定</string>
-    <string name="lock_description">应用已被锁定</string>
-    <string name="unlock">解锁</string>
+    <!-- Network List: Export -->
+    <string name="export_action">导出网络</string>
+    <string name="export_format">格式</string>
+    <string name="encrypt_export">加密导出</string>
+    <string name="export_option_plain">纯文本 (JSON)</string>
+    <string name="export_option_plain_description">格式化输出的 JSON，便于阅读和编辑</string>
+    <string name="export_option_compressed">压缩 (GZip)</string>
+    <string name="export_option_compressed_description">GZip 压缩的 JSON，文件体积更小</string>
+    <string name="export_networks_success">网络导出成功</string>
+    <string name="export_networks_failed">网络导出失败</string>
+    <string name="no_network_to_export">没有可导出的网络</string>
+    <string name="scan_wifi_qr">扫描二维码</string>
+    <string name="scan_wifi_qr_unsupported">此设备不支持二维码扫描</string>
 
-    <!-- 网络列表界面 -->
-    <plurals name="network_list_title">
-        <item quantity="other">%d 个网络</item>
-    </plurals>
-    <string name="network_list_title_empty">无网络</string>
-    <string name="search_hint">按 SSID 或备注搜索</string>
-    <string name="search_tooltip">搜索</string>
-    <string name="refresh_description">刷新</string>
-    <string name="scroll_to_top_description">回到顶部</string>
-    <string name="no_networks_found">未找到 WiFi 网络</string>
-    <string name="no_networks_available">此设备上没有已保存的 WiFi 网络</string>
+    <!-- Network List: Forget -->
+    <string name="forget_action">忘记</string>
+    <string name="forgot_message">已忘记 %1$s</string>
+    <string name="forget_all_title">忘记所有网络</string>
+    <string name="forget_all_confirmation_title">忘记所有网络？</string>
+    <string name="forget_all_confirmation_message">此操作将从本设备永久移除所有已保存的 WiFi 网络。此操作不可撤销。</string>
+    <string name="forget_all_clear_cache">同时从缓存中移除网络</string>
+    <string name="forget_confirmation_title">忘记此网络？</string>
+    <string name="forget_confirmation_message">此操作将从本设备永久移除“%1$s”。</string>
+    <string name="forget_success">已成功忘记所有网络</string>
+    <string name="forget_failed">忘记所有网络失败</string>
+    <string name="no_network_to_forget">未找到可忘记的网络</string>
 
-    <!-- 设置界面 -->
+    <!-- Network Detail Screen -->
+    <string name="network_detail_connection">连接</string>
+    <string name="network_detail_settings">网络设置</string>
+    <string name="network_detail_history">历史记录</string>
+    <string name="note_save_failed">保存备注失败</string>
+    <string name="note_saving">正在保存…</string>
+    <string name="note_saved">已保存</string>
+
+    <!-- Add Network Screen -->
+    <string name="ssid_error">SSID 长度须为 1–32 字节</string>
+    <string name="password_error_wpa2">密码须为 8–63 个字符</string>
+    <string name="password_error_wpa3">密码须为 1–63 个字符</string>
+    <string name="password_error_empty">密码不能为空</string>
+    <string name="note_optional">备注（可选）</string>
+    <string name="save_to_section">保存到</string>
+    <string name="network_already_saved">此网络已保存</string>
+    <string name="network_added">已添加网络</string>
+    <string name="network_saved_app_only">仅保存在应用内。设备未接受此网络。</string>
+    <string name="network_add_failed">无法添加网络</string>
+
+    <!-- Settings Screen -->
     <string name="settings_title">设置</string>
-    <string name="settings_tooltip">设置</string>
 
-    <!-- 语言部分 -->
+    <!-- Settings: Language -->
     <string name="language_title">语言</string>
     <string name="language_description">更改应用语言</string>
     <string name="language_system_default">系统默认</string>
 
-    <!-- 外观部分 -->
+    <!-- Settings: Appearance -->
     <string name="appearance_section">外观</string>
     <string name="app_theme_title">应用主题</string>
     <string name="app_theme_description">更改应用外观</string>
+    <string name="theme_mode_light">浅色</string>
+    <string name="theme_mode_dark">深色</string>
+    <string name="theme_mode_system">跟随系统</string>
     <string name="material_you_title">Material You</string>
     <string name="pure_black_theme_title">纯黑主题</string>
     <string name="pure_black_theme_description">在深色主题中使用纯黑背景</string>
     <string name="bottom_search_bar_title">底部搜索栏</string>
     <string name="search_bar_at_bottom_description">在键盘上方显示搜索栏</string>
 
-    <!-- 导入与导出部分 -->
-    <string name="import_action">导入网络</string>
-    <string name="export_action">导出网络</string>
-    <string name="export_format">格式</string>
-    <string name="encrypt_export">加密导出</string>
-    <string name="password">密码</string>
-    <string name="password_required">加密和解密文件需要密码</string>
-    <string name="show_password">显示密码</string>
-    <string name="hide_password">隐藏密码</string>
+    <!-- Settings: Security -->
+    <string name="app_lock_title">应用锁定</string>
+    <string name="app_lock_description">打开应用需要屏幕锁定</string>
+    <string name="app_lock_disable_title">验证身份以禁用应用锁定</string>
+    <string name="app_lock_enable_title">验证身份以启用应用锁定</string>
+    <string name="lock_screen_required_title">需要屏幕锁定</string>
+    <string name="lock_screen_required_message">要使用应用锁定功能，您需要先在设备上设置屏幕锁定。</string>
+    <string name="secure_screen_title">安全屏幕</string>
+    <string name="secure_screen_description">屏蔽截图并防止在不安全的屏幕上显示</string>
 
-    <!-- 外部应用集成部分 -->
+    <!-- Settings: External App Integration -->
     <string name="external_integration_section">外部应用集成</string>
     <string name="allow_insecure_receiver_title">允许不安全的接收器</string>
     <string name="allow_insecure_receiver_description">允许外部应用向此应用发送意图</string>
     <string name="export_wifi_action">导出 WiFi</string>
 
-    <!-- 安全部分 -->
-    <string name="security_section">安全</string>
-    <string name="app_lock_title">应用锁定</string>
-    <string name="app_lock_description">打开应用需要屏幕锁定</string>
-    <string name="app_lock_disable_title">验证身份以禁用应用锁定</string>
-    <string name="app_lock_enable_title">验证身份以启用应用锁定</string>
-    <string name="lock_timeout_title">锁定超时</string>
-    <string name="lock_timeout_description">应用在后台多久后锁定</string>
-    <string name="lock_timeout_immediately">立即</string>
-    <string name="lock_timeout_never">从不</string>
-    <string name="lock_timeout_value">时长</string>
-    <string name="lock_timeout_unit_seconds">秒</string>
-    <string name="lock_timeout_unit_minutes">分钟</string>
-    <string name="lock_timeout_custom">自定义</string>
-    <string name="secure_screen_title">安全屏幕</string>
-    <string name="secure_screen_description">屏蔽截图并防止在不安全的屏幕上显示</string>
-    <string name="lock_screen_required_title">需要屏幕锁定</string>
-    <string name="lock_screen_required_message">要使用应用锁定功能，您需要先在设备上设置屏幕锁定。</string>
-    <string name="open_settings">打开设置</string>
-
-    <!-- 高级部分 -->
-    <string name="advanced_section">高级</string>
-    <string name="forget_all_title">忘记所有网络</string>
+    <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">显示明文密码</string>
     <string name="plaintext_passwords_description">以明文显示 WiFi 密码</string>
+    <string name="require_secure_screen">需要安全屏幕</string>
     <string name="auto_persist_ephemeral_networks_title">自动保留临时网络</string>
     <string name="auto_persist_ephemeral_networks_description">自动保存临时网络，使其不会在断开连接后被忘记（可能导致断连）</string>
     <string name="auto_sync_networks_title">自动更新网络列表</string>
@@ -138,10 +280,17 @@
     <string name="allow_cache_mode_title">允许缓存模式</string>
     <string name="allow_cache_mode_description">允许应用在无 Shizuku 或 root 权限时运行。特权功能将被禁用，WiFi 数据将从缓存中读取。</string>
 
-    <!-- 调试部分 -->
+    <!-- Settings: Connected WiFi Info -->
+    <string name="show_connected_wifi">显示已连接的 WiFi</string>
+    <string name="connected_wifi_active">活跃</string>
+    <string name="connected_wifi_active_with_access">活跃（使用 %1$s 访问）</string>
+    <string name="location_permission_required">需要位置权限</string>
+    <string name="location_services_disabled">位置服务已关闭</string>
+
+    <!-- Settings: Debugging -->
     <string name="debugging">调试</string>
 
-    <!-- 关于部分 -->
+    <!-- Settings: About -->
     <string name="about_section">关于</string>
     <string name="license_title">许可证</string>
     <string name="license_description">查看开源许可证</string>
@@ -150,64 +299,13 @@
     <string name="build_type_title">构建类型</string>
     <string name="about_device">关于设备</string>
 
-    <!-- 快捷设置磁贴 -->
-    <string name="auto_persist">自动保留</string>
-
-    <!-- WiFi 卡片 -->
-    <string name="copy_action">复制</string>
-    <string name="copy_description">复制 WiFi 密码</string>
-    <string name="password_label">密码</string>
-    <string name="password_mask_character">•</string>
-    <string name="no_password">无密码</string>
-    <string name="show_wifi_qr_code">显示 WiFi 二维码</string>
-    <string name="wifi_qr_code">WiFi 二维码</string>
-    <string name="more_options">更多选项</string>
-    <string name="note_label">备注</string>
-    <string name="add_note">添加备注</string>
-    <string name="delete_note">删除备注</string>
-    <string name="note_deleted">备注已删除</string>
-    <string name="forget_action">忘记</string>
-    <string name="forgot_message">已忘记 %1$s</string>
-
-    <!-- WiFi Connection -->
-    <string name="connecting_status">正在连接…</string>
-    <string name="connect_action">连接</string>
-    <string name="disconnect_action">断开连接</string>
-    <string name="connected_to_message">已连接到 %1$s</string>
-    <string name="disconnected_from_message">已断开与 %1$s 的连接</string>
-    <string name="connecting_to_message">正在连接到 %1$s</string>
-    <string name="connect_failed_message">连接到 %1$s 失败</string>
-
-    <!-- 备注界面 -->
-    <string name="note_hint">在此输入备注…</string>
-    <string name="note_save_failed">保存备注失败</string>
-    <string name="note_saving">正在保存…</string>
-    <string name="note_saved">已保存</string>
-    <string name="network_detail_randomized_mac">随机 MAC</string>
-    <string name="network_detail_autojoin">自动连接</string>
-    <string name="network_detail_private">私有</string>
-    <string name="network_detail_created">创建时间</string>
-    <string name="network_detail_updated">更新时间</string>
-    <string name="network_detail_connection">连接</string>
-    <string name="network_detail_signal">信号</string>
-    <string name="network_detail_frequency">频率</string>
-    <string name="network_detail_bssid">BSSID</string>
-    <string name="network_detail_signal_dbm">%1$d dBm</string>
-    <string name="network_detail_frequency_mhz">%1$d MHz</string>
-    <string name="network_detail_band_2_4_ghz">2.4 GHz</string>
-    <string name="network_detail_band_5_ghz">5 GHz</string>
-    <string name="network_detail_band_6_ghz">6 GHz</string>
-    <string name="network_detail_settings">网络设置</string>
-    <string name="network_detail_history">历史记录</string>
-    <string name="network_detail_app_only_description">保存在应用中，未保存到 Android 系统设置。</string>
-
-    <!-- 导出 WiFi 设置界面 -->
+    <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">设置信息</string>
     <string name="export_wifi_extra_format_hint">导出格式：\'plain\'（JSON）或 \'compressed\'（GZip）。默认为 \'plain\'。</string>
     <string name="export_wifi_extra_password_hint">用于加密导出文件的可选密码。如果提供，文件扩展名将以 \'.bin\' 结尾。</string>
     <string name="export_wifi_extra_filename_hint">可选文件名（不含扩展名）。默认为时间戳。</string>
 
-    <!-- 方法检查器界面 -->
+    <!-- Method Inspector Screen -->
     <string name="method_inspector_search_hint">搜索方法…</string>
     <plurals name="method_inspector_title">
         <item quantity="other">%d 个方法</item>
@@ -216,97 +314,10 @@
     <string name="export_methods_success">方法导出成功</string>
     <string name="export_methods_failed">方法导出失败</string>
 
-    <!-- Add Network Screen -->
-    <string name="add_network">添加网络</string>
-    <string name="ssid_error">SSID 长度须为 1–32 字节</string>
-    <string name="password_error_wpa2">密码须为 8–63 个字符</string>
-    <string name="password_error_wpa3">密码须为 1–63 个字符</string>
-    <string name="password_error_empty">密码不能为空</string>
-    <string name="note_optional">备注（可选）</string>
-    <string name="hidden_network">隐藏网络</string>
-    <string name="save_to_section">保存到</string>
-    <string name="scan_wifi_qr">扫描二维码</string>
-    <string name="scan_wifi_qr_unsupported">此设备不支持二维码扫描</string>
-    <string name="metered_section">按流量计费</string>
-    <string name="metered_auto">自动检测</string>
-    <string name="metered_metered">按流量计费</string>
-    <string name="metered_unmetered">不按流量计费</string>
-    <string name="mac_randomization_section">MAC 地址</string>
-    <string name="mac_randomization_auto">自动</string>
-    <string name="mac_randomization_persistent">随机 MAC</string>
-    <string name="mac_randomization_non_persistent">每次连接随机</string>
-    <string name="mac_randomization_none">设备 MAC</string>
-    <string name="network_already_saved">此网络已保存</string>
-    <string name="network_added">已添加网络</string>
-    <string name="network_saved_app_only">仅保存在应用内。设备未接受此网络。</string>
-    <string name="network_add_failed">无法添加网络</string>
-
-    <!-- 安全类型 -->
-    <string name="security_open">无</string>
-    <string name="security_owe">增强开放</string>
-    <string name="security_wpa2">WPA/WPA2</string>
-    <string name="security_wpa3">WPA3-个人版</string>
-    <string name="security_wep">WEP</string>
-
-    <!-- Shizuku 权限对话框 -->
-    <string name="shizuku_required_title">需要 Shizuku</string>
-    <string name="shizuku_required_message">使用此应用需要 Shizuku。如果您已安装 Shizuku，请启动它。否则，请安装 Shizuku。</string>
-    <string name="open_shizuku">打开 Shizuku</string>
-    <string name="install_shizuku">安装 Shizuku</string>
-
-    <!-- 方法检查器错误对话框 -->
+    <!-- Method Inspector Error Dialog -->
     <string name="method_inspector_error_title">方法签名错误</string>
     <string name="method_inspector_error_message">此设备的 WiFi 系统服务使用了本应用不支持的方法签名。请复制下方的报告并发送给开发者，以便在未来的更新中修复此问题。</string>
 
-    <!-- 忘记所有网络确认对话框 -->
-    <string name="forget_all_confirmation_title">忘记所有网络？</string>
-    <string name="forget_all_confirmation_message">此操作将从本设备永久移除所有已保存的 WiFi 网络。此操作不可撤销。</string>
-    <string name="forget_all_clear_cache">同时从缓存中移除网络</string>
-
-    <!-- Forget Network Confirmation Dialog -->
-    <string name="forget_confirmation_title">忘记此网络？</string>
-    <string name="forget_confirmation_message">此操作将从本设备永久移除“%1$s”。</string>
-
-    <!-- 导入密码对话框 -->
-    <string name="import_password_title">输入密码</string>
-    <string name="import_password_description">此文件已加密。请输入密码以解密。</string>
-
-    <!-- Import Mode Dialog -->
-    <string name="import_mode_title">导入到</string>
-    <string name="import_to_device">设备和应用</string>
-    <string name="import_to_device_description">将网络保存到设备。同一网络的其他密码会保留在应用内。</string>
-    <string name="import_to_app">仅应用内</string>
-    <string name="import_to_app_description">仅在应用内保存网络，不更改设备。</string>
-
-    <!-- 消息提示 -->
-    <string name="loading">加载中…</string>
-    <string name="refresh_success">刷新成功</string>
-    <string name="no_network_to_import">未找到可导入的网络</string>
-    <string name="import_to_device_success">已导入到设备和应用</string>
-    <string name="import_to_app_success">已导入到应用</string>
-    <string name="import_device_rejected_some">设备未接受部分网络。</string>
-    <string name="import_already_saved">所有网络均已保存</string>
-    <string name="import_networks_failed">网络导入失败</string>
-    <string name="export_networks_success">网络导出成功</string>
-    <string name="export_networks_failed">网络导出失败</string>
-    <string name="forget_success">已成功忘记所有网络</string>
-    <string name="forget_failed">忘记所有网络失败</string>
-    <string name="no_network_to_forget">未找到可忘记的网络</string>
-    <string name="no_network_to_export">没有可导出的网络</string>
-    <string name="invalid_json">无法使用所选 JSON 文件</string>
-    <string name="wrong_password">解密失败。密码错误？</string>
-    <string name="app_lock_required">请输入屏幕锁以访问</string>
-    <string name="app_lock_too_many_attempts">尝试次数过多，请稍后再试。</string>
-    <string name="app_lock_permanently_locked">生物识别已锁定，请使用设备凭据。</string>
-    <string name="app_lock_authentication_failed">身份验证失败。</string>
-    <string name="app_lock_disabled">屏幕锁已被移除，应用锁定已禁用。</string>
-    <string name="require_secure_screen">需要安全屏幕</string>
-
-    <!-- Connected WiFi Info -->
-    <string name="show_connected_wifi">显示已连接的 WiFi</string>
-    <string name="connected_wifi_active">活跃</string>
-    <string name="connected_wifi_active_with_access">活跃（使用 %1$s 访问）</string>
-    <string name="location_permission_required">需要位置权限</string>
-    <string name="location_services_disabled">位置服务已关闭</string>
-    <string name="grant">授予</string>
+    <!-- Quick Settings Tiles -->
+    <string name="auto_persist">自动保留</string>
 </resources>

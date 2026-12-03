@@ -9,32 +9,155 @@
     <string name="reset">リセット</string>
     <string name="back">戻る</string>
     <string name="close">閉じる</string>
+    <string name="undo">元に戻す</string>
+    <string name="unknown">不明</string>
     <string name="on">オン</string>
     <string name="off">オフ</string>
     <string name="warning">警告</string>
+    <string name="loading">読み込み中…</string>
+    <string name="grant">許可</string>
+    <string name="copy_action">コピー</string>
+    <string name="more_options">その他のオプション</string>
+    <string name="search_tooltip">検索</string>
+    <string name="open_settings">設定を開く</string>
+
+    <!-- Common: Accessibility -->
     <string name="expand_description">展開</string>
     <string name="collapse_description">折りたたむ</string>
     <string name="state_expanded">展開済み</string>
     <string name="state_collapsed">折りたたみ済み</string>
-    <string name="undo">元に戻す</string>
-    <string name="unknown">不明</string>
 
-    <!-- Theme Mode -->
-    <string name="theme_mode_light">ライト</string>
-    <string name="theme_mode_dark">ダーク</string>
-    <string name="theme_mode_system">システム</string>
+    <!-- Password (shared) -->
+    <string name="password_required">ファイルの暗号化と復号にパスワードが必要です</string>
+    <string name="show_password">パスワードを表示</string>
+    <string name="hide_password">パスワードを非表示</string>
+    <string name="password_label">パスワード</string>
+    <string name="password_mask_character">•</string>
+    <string name="no_password">パスワードなし</string>
+    <string name="copy_description">WiFiパスワードをコピー</string>
 
-    <!-- Export Options -->
-    <string name="export_option_plain">プレーン（JSON）</string>
-    <string name="export_option_plain_description">整形済みJSON。読みやすく編集しやすい</string>
-    <string name="export_option_compressed">圧縮（GZip）</string>
-    <string name="export_option_compressed_description">GZip圧縮されたJSON。ファイルサイズが小さい</string>
+    <!-- WiFi Network (shared) -->
+    <string name="add_network">ネットワークを追加</string>
+    <string name="security_section">セキュリティ</string>
+    <string name="advanced_section">詳細設定</string>
 
-    <!-- Network Sort and Filter -->
+    <!-- WiFi Network: Security Types -->
+    <string name="security_open">なし</string>
+    <string name="security_owe">Enhanced Open</string>
+    <string name="security_wpa2">WPA/WPA2</string>
+    <string name="security_wpa3">WPA3-Personal</string>
+    <string name="security_wep">WEP</string>
+
+    <!-- WiFi Network: Metered -->
+    <string name="metered_section">従量制</string>
+    <string name="metered_auto">自動検出</string>
+    <string name="metered_metered">従量制</string>
+    <string name="metered_unmetered">定額制</string>
+
+    <!-- WiFi Network: MAC Randomization -->
+    <string name="mac_randomization_section">MAC アドレス</string>
+    <string name="mac_randomization_auto">自動</string>
+    <string name="mac_randomization_persistent">ランダム MAC</string>
+    <string name="mac_randomization_non_persistent">接続ごとにランダム</string>
+    <string name="mac_randomization_none">デバイスの MAC</string>
+    <string name="network_randomized_mac">ランダム MAC</string>
+
+    <!-- WiFi Network: Attributes -->
+    <string name="hidden_network">非表示のネットワーク</string>
+    <string name="network_autojoin">自動接続</string>
+    <string name="network_private">プライベート</string>
+
+    <!-- WiFi Network: Save Location -->
+    <string name="filter_app_only">アプリ内のみ</string>
+    <string name="import_to_device">端末とアプリ</string>
+    <string name="import_to_app">アプリ内のみ</string>
+    <string name="network_app_only_description">アプリ内に保存されており、Android のシステム設定には保存されていません。</string>
+
+    <!-- WiFi Network: Note -->
+    <string name="note_label">メモ</string>
+    <string name="note_deleted">メモを削除しました</string>
+    <string name="note_hint">ここにメモを入力…</string>
+
+    <!-- WiFi Network: Signal -->
+    <string name="network_signal">信号</string>
+    <string name="network_signal_dbm">%1$d dBm</string>
+    <string name="network_frequency">周波数</string>
+    <string name="network_frequency_mhz">%1$d MHz</string>
+    <string name="network_band_2_4_ghz">2.4 GHz</string>
+    <string name="network_band_5_ghz">5 GHz</string>
+    <string name="network_band_6_ghz">6 GHz</string>
+
+    <!-- WiFi Network: Timestamps -->
+    <string name="network_created">作成日時</string>
+    <string name="network_updated">更新日時</string>
+
+    <!-- WiFi Network: Card -->
+    <string name="show_wifi_qr_code">WiFi QRコードを表示</string>
+    <string name="wifi_qr_code">WiFi QRコード</string>
+    <string name="add_note">メモを追加</string>
+    <string name="delete_note">メモを削除</string>
+
+    <!-- WiFi Network: Connection -->
+    <string name="connecting_status">接続中…</string>
+    <string name="connect_action">接続</string>
+    <string name="disconnect_action">切断</string>
+    <string name="connected_to_message">%1$s に接続しました</string>
+    <string name="disconnected_from_message">%1$s から切断しました</string>
+    <string name="connecting_to_message">%1$s に接続中…</string>
+    <string name="connect_failed_message">%1$s への接続に失敗しました</string>
+
+    <!-- App Lock (shared) -->
+    <string name="app_lock_required">アクセスするには画面ロックを入力してください</string>
+    <string name="app_lock_too_many_attempts">試行回数が多すぎます。後でもう一度お試しください。</string>
+    <string name="app_lock_permanently_locked">生体認証がロックされています。デバイスの認証情報を使用してください。</string>
+    <string name="app_lock_authentication_failed">認証に失敗しました。</string>
+    <string name="app_lock_disabled">画面ロックが削除されました。アプリロックが無効になりました。</string>
+
+    <!-- Lock Timeout (shared) -->
+    <string name="lock_timeout_title">ロックまでの時間</string>
+    <string name="lock_timeout_description">バックグラウンドからロックされるまでの時間</string>
+    <string name="lock_timeout_immediately">すぐに</string>
+    <string name="lock_timeout_never">なし</string>
+    <string name="lock_timeout_value">時間</string>
+    <string name="lock_timeout_unit_seconds">秒</string>
+    <string name="lock_timeout_unit_minutes">分</string>
+    <string name="lock_timeout_custom">カスタム</string>
+
+    <!-- Lock Screen -->
+    <string name="lock_title">アプリがロックされています</string>
+    <string name="lock_description">アプリはロックされています</string>
+    <string name="unlock">ロック解除</string>
+
+    <!-- No Access Screen -->
+    <string name="no_access_title">特権アクセスが必要</string>
+    <string name="no_access_description">このアプリはWiFiパスワードを読み取るためにShizukuまたはrootアクセスが必要です。続行するには特権アクセスを許可してください。</string>
+    <string name="android10_limitation_title">Android 10 の制限</string>
+    <string name="android10_limitation_message">Android 10 では、保存済みネットワークを読み取れるのは root、または root か system（uid 0 または 1000）として実行中の Shizuku のみです。ADB で起動した Shizuku は shell（uid 2000）として実行されるため、必要な権限がありません。</string>
+    <string name="continue_in_cache_mode">キャッシュモードで続行</string>
+    <string name="grant_access">アクセスを許可</string>
+
+    <!-- Shizuku Permission Dialog -->
+    <string name="shizuku_required_title">Shizukuが必要</string>
+    <string name="shizuku_required_message">このアプリを使用するにはShizukuが必要です。Shizukuがインストールされている場合は起動してください。インストールされていない場合はShizukuをインストールしてください。</string>
+    <string name="open_shizuku">Shizukuを開く</string>
+    <string name="install_shizuku">Shizukuをインストール</string>
+
+    <!-- Network List Screen -->
+    <plurals name="network_list_title">
+        <item quantity="other">%d件のネットワーク</item>
+    </plurals>
+    <string name="network_list_title_empty">ネットワークなし</string>
+    <string name="search_hint">SSIDまたはメモで検索</string>
+    <string name="refresh_description">更新</string>
+    <string name="scroll_to_top_description">先頭へスクロール</string>
+    <string name="no_networks_found">WiFiネットワークが見つかりません</string>
+    <string name="no_networks_available">このデバイスに保存済みWiFiネットワークはありません</string>
+    <string name="refresh_success">更新しました</string>
+
+    <!-- Network List: Sort and Filter -->
     <string name="sort_filter_title">並べ替えとフィルター</string>
     <string name="filter_location">保存場所</string>
     <string name="filter_on_device">端末内</string>
-    <string name="filter_app_only">アプリ内のみ</string>
     <string name="filter_attributes">属性</string>
     <string name="filter_has_note">メモあり</string>
     <string name="filter_hidden">非表示</string>
@@ -46,91 +169,110 @@
     <string name="sort_updated">更新日時</string>
     <string name="sort_time_hint">システムではなくこのアプリが記録しています。不正確な場合があります。</string>
 
-    <!-- No Access Screen -->
-    <string name="no_access_title">特権アクセスが必要</string>
-    <string name="no_access_description">このアプリはWiFiパスワードを読み取るためにShizukuまたはrootアクセスが必要です。続行するには特権アクセスを許可してください。</string>
-    <string name="android10_limitation_title">Android 10 の制限</string>
-    <string name="android10_limitation_message">Android 10 では、保存済みネットワークを読み取れるのは root、または root か system（uid 0 または 1000）として実行中の Shizuku のみです。ADB で起動した Shizuku は shell（uid 2000）として実行されるため、必要な権限がありません。</string>
-    <string name="continue_in_cache_mode">キャッシュモードで続行</string>
-    <string name="grant_access">アクセスを許可</string>
+    <!-- Network List: Import -->
+    <string name="import_action">ネットワークをインポート</string>
+    <string name="import_password_title">パスワードを入力</string>
+    <string name="import_password_description">このファイルは暗号化されています。復号するためにパスワードを入力してください。</string>
+    <string name="import_mode_title">インポート先</string>
+    <string name="import_to_device_description">ネットワークを端末に保存します。同じネットワークの他のパスワードはアプリ内に残ります。</string>
+    <string name="import_to_app_description">ネットワークをアプリ内に保存します。端末は変更されません。</string>
+    <string name="no_network_to_import">インポートするネットワークが見つかりません</string>
+    <string name="import_to_device_success">デバイスとアプリにインポートしました</string>
+    <string name="import_to_app_success">アプリにインポートしました</string>
+    <string name="import_device_rejected_some">一部のネットワークがデバイスに受け入れられませんでした。</string>
+    <string name="import_already_saved">すべてのネットワークは保存済みです</string>
+    <string name="import_networks_failed">ネットワークのインポートに失敗しました</string>
+    <string name="invalid_json">選択したJSONファイルを使用できません</string>
+    <string name="wrong_password">復号に失敗しました。パスワードが間違っていますか？</string>
 
-    <!-- Lock Screen -->
-    <string name="lock_title">アプリがロックされています</string>
-    <string name="lock_description">アプリはロックされています</string>
-    <string name="unlock">ロック解除</string>
+    <!-- Network List: Export -->
+    <string name="export_action">ネットワークをエクスポート</string>
+    <string name="export_format">フォーマット</string>
+    <string name="encrypt_export">エクスポートを暗号化</string>
+    <string name="export_option_plain">プレーン（JSON）</string>
+    <string name="export_option_plain_description">整形済みJSON。読みやすく編集しやすい</string>
+    <string name="export_option_compressed">圧縮（GZip）</string>
+    <string name="export_option_compressed_description">GZip圧縮されたJSON。ファイルサイズが小さい</string>
+    <string name="export_networks_success">ネットワークをエクスポートしました</string>
+    <string name="export_networks_failed">ネットワークのエクスポートに失敗しました</string>
+    <string name="no_network_to_export">エクスポートできるネットワークがありません</string>
+    <string name="scan_wifi_qr">QR コードをスキャン</string>
+    <string name="scan_wifi_qr_unsupported">この端末では QR スキャナーを利用できません</string>
 
-    <!-- Network List Screen -->
-    <plurals name="network_list_title">
-        <item quantity="other">%d件のネットワーク</item>
-    </plurals>
-    <string name="network_list_title_empty">ネットワークなし</string>
-    <string name="search_hint">SSIDまたはメモで検索</string>
-    <string name="search_tooltip">検索</string>
-    <string name="refresh_description">更新</string>
-    <string name="scroll_to_top_description">先頭へスクロール</string>
-    <string name="no_networks_found">WiFiネットワークが見つかりません</string>
-    <string name="no_networks_available">このデバイスに保存済みWiFiネットワークはありません</string>
+    <!-- Network List: Forget -->
+    <string name="forget_action">削除</string>
+    <string name="forgot_message">%1$s を削除しました</string>
+    <string name="forget_all_title">すべてのネットワークを削除</string>
+    <string name="forget_all_confirmation_title">すべてのネットワークを削除しますか？</string>
+    <string name="forget_all_confirmation_message">このデバイスから保存済みWiFiネットワークがすべて完全に削除されます。この操作は取り消せません。</string>
+    <string name="forget_all_clear_cache">キャッシュからもネットワークを削除</string>
+    <string name="forget_confirmation_title">このネットワークを削除しますか？</string>
+    <string name="forget_confirmation_message">このデバイスから「%1$s」が完全に削除されます。</string>
+    <string name="forget_success">すべてのネットワークを削除しました</string>
+    <string name="forget_failed">すべてのネットワークの削除に失敗しました</string>
+    <string name="no_network_to_forget">削除するネットワークが見つかりません</string>
+
+    <!-- Network Detail Screen -->
+    <string name="network_detail_connection">接続</string>
+    <string name="network_detail_settings">ネットワーク設定</string>
+    <string name="network_detail_history">履歴</string>
+    <string name="note_save_failed">メモの保存に失敗しました</string>
+    <string name="note_saving">保存中…</string>
+    <string name="note_saved">保存しました</string>
+
+    <!-- Add Network Screen -->
+    <string name="ssid_error">SSID は 1～32 バイトにしてください</string>
+    <string name="password_error_wpa2">パスワードは 8～63 文字にしてください</string>
+    <string name="password_error_wpa3">パスワードは 1～63 文字にしてください</string>
+    <string name="password_error_empty">パスワードを入力してください</string>
+    <string name="note_optional">メモ（任意）</string>
+    <string name="save_to_section">保存先</string>
+    <string name="network_already_saved">このネットワークは保存済みです</string>
+    <string name="network_added">ネットワークを追加しました</string>
+    <string name="network_saved_app_only">アプリ内にのみ保存しました。端末に受け入れられませんでした。</string>
+    <string name="network_add_failed">ネットワークを追加できませんでした</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">設定</string>
-    <string name="settings_tooltip">設定</string>
 
-    <!-- Language Section -->
+    <!-- Settings: Language -->
     <string name="language_title">言語</string>
     <string name="language_description">アプリの言語を変更する</string>
     <string name="language_system_default">システムデフォルト</string>
 
-    <!-- Appearance Section -->
+    <!-- Settings: Appearance -->
     <string name="appearance_section">外観</string>
     <string name="app_theme_title">アプリテーマ</string>
     <string name="app_theme_description">アプリの外観を変更する</string>
+    <string name="theme_mode_light">ライト</string>
+    <string name="theme_mode_dark">ダーク</string>
+    <string name="theme_mode_system">システム</string>
     <string name="material_you_title">Material You</string>
     <string name="pure_black_theme_title">ピュアブラックテーマ</string>
     <string name="pure_black_theme_description">ダークテーマで純黒の背景を使用</string>
     <string name="bottom_search_bar_title">下部の検索バー</string>
     <string name="search_bar_at_bottom_description">キーボードの上に検索バーを表示</string>
 
-    <!-- Import & Export Section -->
-    <string name="import_action">ネットワークをインポート</string>
-    <string name="export_action">ネットワークをエクスポート</string>
-    <string name="export_format">フォーマット</string>
-    <string name="encrypt_export">エクスポートを暗号化</string>
-    <string name="password">パスワード</string>
-    <string name="password_required">ファイルの暗号化と復号にパスワードが必要です</string>
-    <string name="show_password">パスワードを表示</string>
-    <string name="hide_password">パスワードを非表示</string>
+    <!-- Settings: Security -->
+    <string name="app_lock_title">アプリロック</string>
+    <string name="app_lock_description">アプリを開く際に画面ロックを要求する</string>
+    <string name="app_lock_disable_title">アプリロックを無効にするために認証する</string>
+    <string name="app_lock_enable_title">アプリロックを有効にするために認証する</string>
+    <string name="lock_screen_required_title">画面ロックが必要</string>
+    <string name="lock_screen_required_message">アプリロックを使用するには、まずデバイスに画面ロックを設定する必要があります。</string>
+    <string name="secure_screen_title">セキュア画面</string>
+    <string name="secure_screen_description">スクリーンショットをブロックし、安全でない画面への表示を防ぐ</string>
 
-    <!-- External App Integration Section -->
+    <!-- Settings: External App Integration -->
     <string name="external_integration_section">外部アプリ連携</string>
     <string name="allow_insecure_receiver_title">安全でないレシーバーを許可</string>
     <string name="allow_insecure_receiver_description">外部アプリがこのアプリにインテントを送信できるようにします</string>
     <string name="export_wifi_action">WiFiをエクスポート</string>
 
-    <!-- Security Section -->
-    <string name="security_section">セキュリティ</string>
-    <string name="app_lock_title">アプリロック</string>
-    <string name="app_lock_description">アプリを開く際に画面ロックを要求する</string>
-    <string name="app_lock_disable_title">アプリロックを無効にするために認証する</string>
-    <string name="app_lock_enable_title">アプリロックを有効にするために認証する</string>
-    <string name="lock_timeout_title">ロックまでの時間</string>
-    <string name="lock_timeout_description">バックグラウンドからロックされるまでの時間</string>
-    <string name="lock_timeout_immediately">すぐに</string>
-    <string name="lock_timeout_never">なし</string>
-    <string name="lock_timeout_value">時間</string>
-    <string name="lock_timeout_unit_seconds">秒</string>
-    <string name="lock_timeout_unit_minutes">分</string>
-    <string name="lock_timeout_custom">カスタム</string>
-    <string name="secure_screen_title">セキュア画面</string>
-    <string name="secure_screen_description">スクリーンショットをブロックし、安全でない画面への表示を防ぐ</string>
-    <string name="lock_screen_required_title">画面ロックが必要</string>
-    <string name="lock_screen_required_message">アプリロックを使用するには、まずデバイスに画面ロックを設定する必要があります。</string>
-    <string name="open_settings">設定を開く</string>
-
-    <!-- Advanced Section -->
-    <string name="advanced_section">詳細設定</string>
-    <string name="forget_all_title">すべてのネットワークを削除</string>
+    <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">パスワードをプレーンテキストで表示</string>
     <string name="plaintext_passwords_description">WiFiパスワードをプレーンテキストで表示します</string>
+    <string name="require_secure_screen">セキュア画面が必要</string>
     <string name="auto_persist_ephemeral_networks_title">一時ネットワークを自動保存</string>
     <string name="auto_persist_ephemeral_networks_description">切断後に削除される一時ネットワークを自動的に保存します（切断が発生することがあります）</string>
     <string name="auto_sync_networks_title">ネットワークリストを自動更新</string>
@@ -138,10 +280,17 @@
     <string name="allow_cache_mode_title">キャッシュモードを許可</string>
     <string name="allow_cache_mode_description">Shizukuまたはrootなしでアプリを実行できます。特権機能は無効になり、WiFiデータはキャッシュから読み込まれます。</string>
 
-    <!-- Debugging Section -->
+    <!-- Settings: Connected WiFi Info -->
+    <string name="show_connected_wifi">接続中のWiFiを表示</string>
+    <string name="connected_wifi_active">アクティブ</string>
+    <string name="connected_wifi_active_with_access">アクティブ（%1$s アクセスを使用）</string>
+    <string name="location_permission_required">位置情報の権限が必要です</string>
+    <string name="location_services_disabled">位置情報サービスが無効です</string>
+
+    <!-- Settings: Debugging -->
     <string name="debugging">デバッグ</string>
 
-    <!-- About Section -->
+    <!-- Settings: About -->
     <string name="about_section">このアプリについて</string>
     <string name="license_title">ライセンス</string>
     <string name="license_description">オープンソースライセンスを表示</string>
@@ -149,57 +298,6 @@
     <string name="version_title">バージョン</string>
     <string name="build_type_title">ビルドタイプ</string>
     <string name="about_device">デバイスについて</string>
-
-    <!-- Quick Settings Tiles -->
-    <string name="auto_persist">自動保存</string>
-
-    <!-- WiFi Card -->
-    <string name="copy_action">コピー</string>
-    <string name="copy_description">WiFiパスワードをコピー</string>
-    <string name="password_label">パスワード</string>
-    <string name="password_mask_character">•</string>
-    <string name="no_password">パスワードなし</string>
-    <string name="show_wifi_qr_code">WiFi QRコードを表示</string>
-    <string name="wifi_qr_code">WiFi QRコード</string>
-    <string name="more_options">その他のオプション</string>
-    <string name="note_label">メモ</string>
-    <string name="add_note">メモを追加</string>
-    <string name="delete_note">メモを削除</string>
-    <string name="note_deleted">メモを削除しました</string>
-    <string name="forget_action">削除</string>
-    <string name="forgot_message">%1$s を削除しました</string>
-
-    <!-- WiFi Connection -->
-    <string name="connecting_status">接続中…</string>
-    <string name="connect_action">接続</string>
-    <string name="disconnect_action">切断</string>
-    <string name="connected_to_message">%1$s に接続しました</string>
-    <string name="disconnected_from_message">%1$s から切断しました</string>
-    <string name="connecting_to_message">%1$s に接続中…</string>
-    <string name="connect_failed_message">%1$s への接続に失敗しました</string>
-
-    <!-- Network Detail Screen -->
-    <string name="note_hint">ここにメモを入力…</string>
-    <string name="note_save_failed">メモの保存に失敗しました</string>
-    <string name="note_saving">保存中…</string>
-    <string name="note_saved">保存しました</string>
-    <string name="network_detail_randomized_mac">ランダム MAC</string>
-    <string name="network_detail_autojoin">自動接続</string>
-    <string name="network_detail_private">プライベート</string>
-    <string name="network_detail_created">作成日時</string>
-    <string name="network_detail_updated">更新日時</string>
-    <string name="network_detail_connection">接続</string>
-    <string name="network_detail_signal">信号</string>
-    <string name="network_detail_frequency">周波数</string>
-    <string name="network_detail_bssid">BSSID</string>
-    <string name="network_detail_signal_dbm">%1$d dBm</string>
-    <string name="network_detail_frequency_mhz">%1$d MHz</string>
-    <string name="network_detail_band_2_4_ghz">2.4 GHz</string>
-    <string name="network_detail_band_5_ghz">5 GHz</string>
-    <string name="network_detail_band_6_ghz">6 GHz</string>
-    <string name="network_detail_settings">ネットワーク設定</string>
-    <string name="network_detail_history">履歴</string>
-    <string name="network_detail_app_only_description">アプリ内に保存されており、Android のシステム設定には保存されていません。</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">セットアップ情報</string>
@@ -216,97 +314,10 @@
     <string name="export_methods_success">メソッドをエクスポートしました</string>
     <string name="export_methods_failed">メソッドのエクスポートに失敗しました</string>
 
-    <!-- Add Network Screen -->
-    <string name="add_network">ネットワークを追加</string>
-    <string name="ssid_error">SSID は 1～32 バイトにしてください</string>
-    <string name="password_error_wpa2">パスワードは 8～63 文字にしてください</string>
-    <string name="password_error_wpa3">パスワードは 1～63 文字にしてください</string>
-    <string name="password_error_empty">パスワードを入力してください</string>
-    <string name="note_optional">メモ（任意）</string>
-    <string name="hidden_network">非表示のネットワーク</string>
-    <string name="save_to_section">保存先</string>
-    <string name="scan_wifi_qr">QR コードをスキャン</string>
-    <string name="scan_wifi_qr_unsupported">この端末では QR スキャナーを利用できません</string>
-    <string name="metered_section">従量制</string>
-    <string name="metered_auto">自動検出</string>
-    <string name="metered_metered">従量制</string>
-    <string name="metered_unmetered">定額制</string>
-    <string name="mac_randomization_section">MAC アドレス</string>
-    <string name="mac_randomization_auto">自動</string>
-    <string name="mac_randomization_persistent">ランダム MAC</string>
-    <string name="mac_randomization_non_persistent">接続ごとにランダム</string>
-    <string name="mac_randomization_none">デバイスの MAC</string>
-    <string name="network_already_saved">このネットワークは保存済みです</string>
-    <string name="network_added">ネットワークを追加しました</string>
-    <string name="network_saved_app_only">アプリ内にのみ保存しました。端末に受け入れられませんでした。</string>
-    <string name="network_add_failed">ネットワークを追加できませんでした</string>
-
-    <!-- Security Types -->
-    <string name="security_open">なし</string>
-    <string name="security_owe">Enhanced Open</string>
-    <string name="security_wpa2">WPA/WPA2</string>
-    <string name="security_wpa3">WPA3-Personal</string>
-    <string name="security_wep">WEP</string>
-
-    <!-- Shizuku Permission Dialog -->
-    <string name="shizuku_required_title">Shizukuが必要</string>
-    <string name="shizuku_required_message">このアプリを使用するにはShizukuが必要です。Shizukuがインストールされている場合は起動してください。インストールされていない場合はShizukuをインストールしてください。</string>
-    <string name="open_shizuku">Shizukuを開く</string>
-    <string name="install_shizuku">Shizukuをインストール</string>
-
     <!-- Method Inspector Error Dialog -->
     <string name="method_inspector_error_title">メソッドシグネチャエラー</string>
     <string name="method_inspector_error_message">この端末のWiFiシステムサービスは、このアプリが対応していないメソッドシグネチャを使用しています。下のレポートをコピーして開発者に送信してください。今後のアップデートで修正されます。</string>
 
-    <!-- Forget All Networks Confirmation Dialog -->
-    <string name="forget_all_confirmation_title">すべてのネットワークを削除しますか？</string>
-    <string name="forget_all_confirmation_message">このデバイスから保存済みWiFiネットワークがすべて完全に削除されます。この操作は取り消せません。</string>
-    <string name="forget_all_clear_cache">キャッシュからもネットワークを削除</string>
-
-    <!-- Forget Network Confirmation Dialog -->
-    <string name="forget_confirmation_title">このネットワークを削除しますか？</string>
-    <string name="forget_confirmation_message">このデバイスから「%1$s」が完全に削除されます。</string>
-
-    <!-- Import Password Dialog -->
-    <string name="import_password_title">パスワードを入力</string>
-    <string name="import_password_description">このファイルは暗号化されています。復号するためにパスワードを入力してください。</string>
-
-    <!-- Import Mode Dialog -->
-    <string name="import_mode_title">インポート先</string>
-    <string name="import_to_device">端末とアプリ</string>
-    <string name="import_to_device_description">ネットワークを端末に保存します。同じネットワークの他のパスワードはアプリ内に残ります。</string>
-    <string name="import_to_app">アプリ内のみ</string>
-    <string name="import_to_app_description">ネットワークをアプリ内に保存します。端末は変更されません。</string>
-
-    <!-- Messages -->
-    <string name="loading">読み込み中…</string>
-    <string name="refresh_success">更新しました</string>
-    <string name="no_network_to_import">インポートするネットワークが見つかりません</string>
-    <string name="import_to_device_success">デバイスとアプリにインポートしました</string>
-    <string name="import_to_app_success">アプリにインポートしました</string>
-    <string name="import_device_rejected_some">一部のネットワークがデバイスに受け入れられませんでした。</string>
-    <string name="import_already_saved">すべてのネットワークは保存済みです</string>
-    <string name="import_networks_failed">ネットワークのインポートに失敗しました</string>
-    <string name="export_networks_success">ネットワークをエクスポートしました</string>
-    <string name="export_networks_failed">ネットワークのエクスポートに失敗しました</string>
-    <string name="forget_success">すべてのネットワークを削除しました</string>
-    <string name="forget_failed">すべてのネットワークの削除に失敗しました</string>
-    <string name="no_network_to_forget">削除するネットワークが見つかりません</string>
-    <string name="no_network_to_export">エクスポートできるネットワークがありません</string>
-    <string name="invalid_json">選択したJSONファイルを使用できません</string>
-    <string name="wrong_password">復号に失敗しました。パスワードが間違っていますか？</string>
-    <string name="app_lock_required">アクセスするには画面ロックを入力してください</string>
-    <string name="app_lock_too_many_attempts">試行回数が多すぎます。後でもう一度お試しください。</string>
-    <string name="app_lock_permanently_locked">生体認証がロックされています。デバイスの認証情報を使用してください。</string>
-    <string name="app_lock_authentication_failed">認証に失敗しました。</string>
-    <string name="app_lock_disabled">画面ロックが削除されました。アプリロックが無効になりました。</string>
-    <string name="require_secure_screen">セキュア画面が必要</string>
-
-    <!-- Connected WiFi Info -->
-    <string name="show_connected_wifi">接続中のWiFiを表示</string>
-    <string name="connected_wifi_active">アクティブ</string>
-    <string name="connected_wifi_active_with_access">アクティブ（%1$s アクセスを使用）</string>
-    <string name="location_permission_required">位置情報の権限が必要です</string>
-    <string name="location_services_disabled">位置情報サービスが無効です</string>
-    <string name="grant">許可</string>
+    <!-- Quick Settings Tiles -->
+    <string name="auto_persist">自動保存</string>
 </resources>

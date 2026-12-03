@@ -9,32 +9,156 @@
     <string name="reset">Sıfırla</string>
     <string name="back">Geri</string>
     <string name="close">Kapat</string>
+    <string name="undo">Geri al</string>
+    <string name="unknown">Bilinmiyor</string>
     <string name="on">Açık</string>
     <string name="off">Kapalı</string>
     <string name="warning">Uyarı</string>
+    <string name="loading">Yükleniyor…</string>
+    <string name="grant">İzin Ver</string>
+    <string name="copy_action">Kopyala</string>
+    <string name="more_options">Daha fazla seçenek</string>
+    <string name="search_tooltip">Ara</string>
+    <string name="open_settings">Ayarlar\'ı Aç</string>
+
+    <!-- Common: Accessibility -->
     <string name="expand_description">Genişlet</string>
     <string name="collapse_description">Daralt</string>
     <string name="state_expanded">Geniştirilmiş</string>
     <string name="state_collapsed">Daralmış</string>
-    <string name="undo">Geri al</string>
-    <string name="unknown">Bilinmiyor</string>
 
-    <!-- Theme Mode -->
-    <string name="theme_mode_light">Açık</string>
-    <string name="theme_mode_dark">Koyu</string>
-    <string name="theme_mode_system">Sistem</string>
+    <!-- Password (shared) -->
+    <string name="password_required">Dosyayı şifrelemek ve şifresini çözmek için parola gereklidir</string>
+    <string name="show_password">Parolayı göster</string>
+    <string name="hide_password">Parolayı gizle</string>
+    <string name="password_label">Şifre</string>
+    <string name="password_mask_character">•</string>
+    <string name="no_password">Şifre yok</string>
+    <string name="copy_description">WiFi Şifresini kopyala</string>
 
-    <!-- Export Options -->
-    <string name="export_option_plain">Düz (JSON)</string>
-    <string name="export_option_plain_description">Güzel biçimlendirilmiş JSON. Okuması ve düzenlemesi kolay</string>
-    <string name="export_option_compressed">Sıkıştırılmış (GZip)</string>
-    <string name="export_option_compressed_description">GZip sıkıştırılmış JSON. Daha küçük dosya boyutu</string>
+    <!-- WiFi Network (shared) -->
+    <string name="add_network">Ağ ekle</string>
+    <string name="security_section">Güvenlik</string>
+    <string name="advanced_section">Gelişmiş</string>
 
-    <!-- Network Sort and Filter -->
+    <!-- WiFi Network: Security Types -->
+    <string name="security_open">Yok</string>
+    <string name="security_owe">Gelişmiş Açık</string>
+    <string name="security_wpa2">WPA/WPA2</string>
+    <string name="security_wpa3">WPA3-Kişisel</string>
+    <string name="security_wep">WEP</string>
+
+    <!-- WiFi Network: Metered -->
+    <string name="metered_section">Sayaçlı bağlantı</string>
+    <string name="metered_auto">Otomatik algıla</string>
+    <string name="metered_metered">Sayaçlı</string>
+    <string name="metered_unmetered">Sayaçsız</string>
+
+    <!-- WiFi Network: MAC Randomization -->
+    <string name="mac_randomization_section">MAC adresi</string>
+    <string name="mac_randomization_auto">Otomatik</string>
+    <string name="mac_randomization_persistent">Rastgele MAC</string>
+    <string name="mac_randomization_non_persistent">Her bağlantıda rastgele</string>
+    <string name="mac_randomization_none">Cihaz MAC\'i</string>
+    <string name="network_randomized_mac">Rastgele MAC</string>
+
+    <!-- WiFi Network: Attributes -->
+    <string name="hidden_network">Gizli ağ</string>
+    <string name="network_autojoin">Otomatik katılma</string>
+    <string name="network_private">Özel</string>
+
+    <!-- WiFi Network: Save Location -->
+    <string name="filter_app_only">Yalnızca uygulamada</string>
+    <string name="import_to_device">Cihaz ve uygulama</string>
+    <string name="import_to_app">Yalnızca uygulama</string>
+    <string name="network_app_only_description">Uygulamada saklanıyor, Android sistem ayarlarına kaydedilmedi.</string>
+
+    <!-- WiFi Network: Note -->
+    <string name="note_label">Not</string>
+    <string name="note_deleted">Not silindi</string>
+    <string name="note_hint">Notunuzu buraya girin…</string>
+
+    <!-- WiFi Network: Signal -->
+    <string name="network_signal">Sinyal</string>
+    <string name="network_signal_dbm">%1$d dBm</string>
+    <string name="network_frequency">Frekans</string>
+    <string name="network_frequency_mhz">%1$d MHz</string>
+    <string name="network_band_2_4_ghz">2,4 GHz</string>
+    <string name="network_band_5_ghz">5 GHz</string>
+    <string name="network_band_6_ghz">6 GHz</string>
+
+    <!-- WiFi Network: Timestamps -->
+    <string name="network_created">Oluşturuldu</string>
+    <string name="network_updated">Güncellendi</string>
+
+    <!-- WiFi Network: Card -->
+    <string name="show_wifi_qr_code">WiFi QR Kodunu göster</string>
+    <string name="wifi_qr_code">WiFi QR Kodu</string>
+    <string name="add_note">Not ekle</string>
+    <string name="delete_note">Notu sil</string>
+
+    <!-- WiFi Network: Connection -->
+    <string name="connecting_status">Bağlanıyor…</string>
+    <string name="connect_action">Bağlan</string>
+    <string name="disconnect_action">Bağlantıyı kes</string>
+    <string name="connected_to_message">%1$s ağına bağlanıldı</string>
+    <string name="disconnected_from_message">%1$s ağının bağlantısı kesildi</string>
+    <string name="connecting_to_message">%1$s ağına bağlanılıyor</string>
+    <string name="connect_failed_message">%1$s ağına bağlanılamadı</string>
+
+    <!-- App Lock (shared) -->
+    <string name="app_lock_required">Erişim sağlamak için ekran kilidinizi girin</string>
+    <string name="app_lock_too_many_attempts">Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.</string>
+    <string name="app_lock_permanently_locked">Biyometrik kilit aktif. Cihaz kimlik bilgilerini kullanın.</string>
+    <string name="app_lock_authentication_failed">Kimlik doğrulama başarısız.</string>
+    <string name="app_lock_disabled">Ekran kilidi kaldırıldı. Uygulama kilidi devre dışı bırakıldı.</string>
+
+    <!-- Lock Timeout (shared) -->
+    <string name="lock_timeout_title">Kilit Zaman Aşımı</string>
+    <string name="lock_timeout_description">Kilitlenmeden önce arka planda geçen süre</string>
+    <string name="lock_timeout_immediately">Hemen</string>
+    <string name="lock_timeout_never">Asla</string>
+    <string name="lock_timeout_value">Süre</string>
+    <string name="lock_timeout_unit_seconds">Saniye</string>
+    <string name="lock_timeout_unit_minutes">Dakika</string>
+    <string name="lock_timeout_custom">Özel</string>
+
+    <!-- Lock Screen -->
+    <string name="lock_title">Uygulama Kilitli</string>
+    <string name="lock_description">Uygulama kilitlendi</string>
+    <string name="unlock">Kilidi Aç</string>
+
+    <!-- No Access Screen -->
+    <string name="no_access_title">Ayrıcalıklı Erişim Gereklidir</string>
+    <string name="no_access_description">Bu uygulama, WiFi şifrelerini okuyabilmek için Shizuku veya root erişimi gerektirir. Devam etmek için lütfen ayrıcalıklı erişim izni verin.</string>
+    <string name="android10_limitation_title">Android 10 sınırlaması</string>
+    <string name="android10_limitation_message">Android 10\'da kayıtlı ağları yalnızca root veya root ya da system (uid 0 veya 1000) olarak çalışan Shizuku okuyabilir. ADB ile başlatılan Shizuku shell (uid 2000) olarak çalışır ve gerekli izne sahip değildir.</string>
+    <string name="continue_in_cache_mode">Önbellek Modunda Devam Et</string>
+    <string name="grant_access">Erişim Ver</string>
+
+    <!-- Shizuku Permission Dialog -->
+    <string name="shizuku_required_title">Shizuku Gerekli</string>
+    <string name="shizuku_required_message">Bu uygulamayı kullanmak için Shizuku gereklidir. Eğer Shizuku yüklüyse, lütfen başlatın. Yüklü değilse, lütfen Shizuku\'yu yükleyin.</string>
+    <string name="open_shizuku">Shizuku\'yu aç</string>
+    <string name="install_shizuku">Shizuku\'yu yükle</string>
+
+    <!-- Network List Screen -->
+    <plurals name="network_list_title">
+        <item quantity="one">%d Ağ</item>
+        <item quantity="other">%d Ağ</item>
+    </plurals>
+    <string name="network_list_title_empty">Ağ yok</string>
+    <string name="search_hint">SSID veya Not\'a Göre Ara</string>
+    <string name="refresh_description">Yenile</string>
+    <string name="scroll_to_top_description">Başa dön</string>
+    <string name="no_networks_found">Hiçbir WiFi ağı bulunamadı</string>
+    <string name="no_networks_available">Bu cihazda kayıtlı WiFi ağı bulunmamaktadır</string>
+    <string name="refresh_success">Yenileme başarılı</string>
+
+    <!-- Network List: Sort and Filter -->
     <string name="sort_filter_title">Sırala ve filtrele</string>
     <string name="filter_location">Konum</string>
     <string name="filter_on_device">Cihazda</string>
-    <string name="filter_app_only">Yalnızca uygulamada</string>
     <string name="filter_attributes">Özellikler</string>
     <string name="filter_has_note">Notlu</string>
     <string name="filter_hidden">Gizli</string>
@@ -46,92 +170,110 @@
     <string name="sort_updated">Güncellenme zamanı</string>
     <string name="sort_time_hint">Sistem değil, bu uygulama kaydeder. Hatalı olabilir.</string>
 
-    <!-- No Access Screen -->
-    <string name="no_access_title">Ayrıcalıklı Erişim Gereklidir</string>
-    <string name="no_access_description">Bu uygulama, WiFi şifrelerini okuyabilmek için Shizuku veya root erişimi gerektirir. Devam etmek için lütfen ayrıcalıklı erişim izni verin.</string>
-    <string name="android10_limitation_title">Android 10 sınırlaması</string>
-    <string name="android10_limitation_message">Android 10\'da kayıtlı ağları yalnızca root veya root ya da system (uid 0 veya 1000) olarak çalışan Shizuku okuyabilir. ADB ile başlatılan Shizuku shell (uid 2000) olarak çalışır ve gerekli izne sahip değildir.</string>
-    <string name="continue_in_cache_mode">Önbellek Modunda Devam Et</string>
-    <string name="grant_access">Erişim Ver</string>
+    <!-- Network List: Import -->
+    <string name="import_action">Ağları içe aktar</string>
+    <string name="import_password_title">Parolayı girin</string>
+    <string name="import_password_description">Bu dosya şifrelenmiştir. Şifreyi çözmek için parolayı girin.</string>
+    <string name="import_mode_title">İçe aktarma hedefi</string>
+    <string name="import_to_device_description">Ağları cihaza kaydet. Aynı ağın diğer parolaları uygulamada kalır.</string>
+    <string name="import_to_app_description">Ağları uygulamada tut. Cihaz değiştirilmez.</string>
+    <string name="no_network_to_import">İçe aktarılacak ağ bulunamadı</string>
+    <string name="import_to_device_success">Cihaza ve uygulamaya içe aktarıldı</string>
+    <string name="import_to_app_success">Uygulamaya içe aktarıldı</string>
+    <string name="import_device_rejected_some">Cihaz bazı ağları kabul etmedi.</string>
+    <string name="import_already_saved">Tüm ağlar zaten kayıtlı</string>
+    <string name="import_networks_failed">Ağların içe aktarılması başarısız</string>
+    <string name="invalid_json">Seçilen JSON dosyası kullanılamıyor</string>
+    <string name="wrong_password">Şifre çözme başarısız oldu. Yanlış parola mı girdiniz?</string>
 
-    <!-- Lock Screen -->
-    <string name="lock_title">Uygulama Kilitli</string>
-    <string name="lock_description">Uygulama kilitlendi</string>
-    <string name="unlock">Kilidi Aç</string>
+    <!-- Network List: Export -->
+    <string name="export_action">Ağları dışa aktar</string>
+    <string name="export_format">Biçim</string>
+    <string name="encrypt_export">Dışa aktarmayı şifrele</string>
+    <string name="export_option_plain">Düz (JSON)</string>
+    <string name="export_option_plain_description">Güzel biçimlendirilmiş JSON. Okuması ve düzenlemesi kolay</string>
+    <string name="export_option_compressed">Sıkıştırılmış (GZip)</string>
+    <string name="export_option_compressed_description">GZip sıkıştırılmış JSON. Daha küçük dosya boyutu</string>
+    <string name="export_networks_success">Ağlar başarıyla dışa aktarıldı</string>
+    <string name="export_networks_failed">Ağları dışa aktarma başarısız</string>
+    <string name="no_network_to_export">Dışa aktarılabilecek ağ yok</string>
+    <string name="scan_wifi_qr">QR kodu tara</string>
+    <string name="scan_wifi_qr_unsupported">Bu cihazda QR tarayıcı kullanılamıyor</string>
 
-    <!-- Network List Screen -->
-    <plurals name="network_list_title">
-        <item quantity="one">%d Ağ</item>
-        <item quantity="other">%d Ağ</item>
-    </plurals>
-    <string name="network_list_title_empty">Ağ yok</string>
-    <string name="search_hint">SSID veya Not\'a Göre Ara</string>
-    <string name="search_tooltip">Ara</string>
-    <string name="refresh_description">Yenile</string>
-    <string name="scroll_to_top_description">Başa dön</string>
-    <string name="no_networks_found">Hiçbir WiFi ağı bulunamadı</string>
-    <string name="no_networks_available">Bu cihazda kayıtlı WiFi ağı bulunmamaktadır</string>
+    <!-- Network List: Forget -->
+    <string name="forget_action">Unut</string>
+    <string name="forgot_message">%1$s unutuldu</string>
+    <string name="forget_all_title">Tüm ağları unut</string>
+    <string name="forget_all_confirmation_title">Tüm ağlar unutulsun mu?</string>
+    <string name="forget_all_confirmation_message">Bu, cihazdaki tüm kayıtlı WiFi ağlarını kalıcı olarak silecektir. Bu işlem geri alınamaz.</string>
+    <string name="forget_all_clear_cache">Ağları önbellekten de kaldır</string>
+    <string name="forget_confirmation_title">Bu ağ unutulsun mu?</string>
+    <string name="forget_confirmation_message">Bu, cihazdaki \"%1$s\" ağını kalıcı olarak silecektir.</string>
+    <string name="forget_success">Tüm ağlar başarıyla unutuldu</string>
+    <string name="forget_failed">Tüm ağları unutma başarısız</string>
+    <string name="no_network_to_forget">Unutulacak ağ bulunamadı</string>
+
+    <!-- Network Detail Screen -->
+    <string name="network_detail_connection">Bağlantı</string>
+    <string name="network_detail_settings">Ağ ayarları</string>
+    <string name="network_detail_history">Geçmiş</string>
+    <string name="note_save_failed">Not kaydedilemedi</string>
+    <string name="note_saving">Kaydediliyor…</string>
+    <string name="note_saved">Kaydedildi</string>
+
+    <!-- Add Network Screen -->
+    <string name="ssid_error">SSID 1–32 bayt olmalıdır</string>
+    <string name="password_error_wpa2">Parola 8–63 karakter olmalıdır</string>
+    <string name="password_error_wpa3">Parola 1–63 karakter olmalıdır</string>
+    <string name="password_error_empty">Parola boş olamaz</string>
+    <string name="note_optional">Not (isteğe bağlı)</string>
+    <string name="save_to_section">Kaydetme hedefi</string>
+    <string name="network_already_saved">Bu ağ zaten kayıtlı</string>
+    <string name="network_added">Ağ eklendi</string>
+    <string name="network_saved_app_only">Yalnızca uygulamaya kaydedildi. Cihaz ağı kabul etmedi.</string>
+    <string name="network_add_failed">Ağ eklenemedi</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Ayarlar</string>
-    <string name="settings_tooltip">Ayarlar</string>
 
-    <!-- Language Section -->
+    <!-- Settings: Language -->
     <string name="language_title">Dil</string>
     <string name="language_description">Uygulama dilini değiştir</string>
     <string name="language_system_default">Sistem varsayılanı</string>
 
-    <!-- Appearance Section -->
+    <!-- Settings: Appearance -->
     <string name="appearance_section">Görünüm</string>
     <string name="app_theme_title">Uygulama Teması</string>
     <string name="app_theme_description">Uygulama görünümünü değiştir</string>
+    <string name="theme_mode_light">Açık</string>
+    <string name="theme_mode_dark">Koyu</string>
+    <string name="theme_mode_system">Sistem</string>
     <string name="material_you_title">Material You</string>
     <string name="pure_black_theme_title">Saf siyah tema</string>
     <string name="pure_black_theme_description">Koyu temada saf siyah arka plan kullan</string>
     <string name="bottom_search_bar_title">Alt arama çubuğu</string>
     <string name="search_bar_at_bottom_description">Arama çubuğunu klavyenin üstünde göster</string>
 
-    <!-- Import & Export Section -->
-    <string name="import_action">Ağları içe aktar</string>
-    <string name="export_action">Ağları dışa aktar</string>
-    <string name="export_format">Biçim</string>
-    <string name="encrypt_export">Dışa aktarmayı şifrele</string>
-    <string name="password">Parola</string>
-    <string name="password_required">Dosyayı şifrelemek ve şifresini çözmek için parola gereklidir</string>
-    <string name="show_password">Parolayı göster</string>
-    <string name="hide_password">Parolayı gizle</string>
+    <!-- Settings: Security -->
+    <string name="app_lock_title">Uygulamayı Kilitle</string>
+    <string name="app_lock_description">Uygulamayı açmak için ekran kilidi gereklidir</string>
+    <string name="app_lock_disable_title">Uygulama Kilidini devre dışı bırakmak için kimlik doğrulaması yapın</string>
+    <string name="app_lock_enable_title">Uygulama Kilidini etkinleştirmek için kimlik doğrulaması yapın</string>
+    <string name="lock_screen_required_title">Kilit Ekranı Gerekli</string>
+    <string name="lock_screen_required_message">Uygulama Kilidi\'ni kullanmak için öncelikle cihazınızda bir ekran kilidi ayarlamanız gerekir.</string>
+    <string name="secure_screen_title">Güvenli Ekran</string>
+    <string name="secure_screen_description">Ekran görüntüsü alımını engelleyin ve güvenli olmayan ekranlarda görüntülenmesini önleyin</string>
 
-    <!-- External App Integration Section -->
+    <!-- Settings: External App Integration -->
     <string name="external_integration_section">Harici Uygulama Entegrasyonu</string>
     <string name="allow_insecure_receiver_title">Güvensiz Alıcıya İzin Ver</string>
     <string name="allow_insecure_receiver_description">Harici uygulamaların bu uygulamaya istek göndermesine izin verir</string>
     <string name="export_wifi_action">WiFi\'ı Dışa Aktar</string>
 
-    <!-- Security Section -->
-    <string name="security_section">Güvenlik</string>
-    <string name="app_lock_title">Uygulamayı Kilitle</string>
-    <string name="app_lock_description">Uygulamayı açmak için ekran kilidi gereklidir</string>
-    <string name="app_lock_disable_title">Uygulama Kilidini devre dışı bırakmak için kimlik doğrulaması yapın</string>
-    <string name="app_lock_enable_title">Uygulama Kilidini etkinleştirmek için kimlik doğrulaması yapın</string>
-    <string name="lock_timeout_title">Kilit Zaman Aşımı</string>
-    <string name="lock_timeout_description">Kilitlenmeden önce arka planda geçen süre</string>
-    <string name="lock_timeout_immediately">Hemen</string>
-    <string name="lock_timeout_never">Asla</string>
-    <string name="lock_timeout_value">Süre</string>
-    <string name="lock_timeout_unit_seconds">Saniye</string>
-    <string name="lock_timeout_unit_minutes">Dakika</string>
-    <string name="lock_timeout_custom">Özel</string>
-    <string name="secure_screen_title">Güvenli Ekran</string>
-    <string name="secure_screen_description">Ekran görüntüsü alımını engelleyin ve güvenli olmayan ekranlarda görüntülenmesini önleyin</string>
-    <string name="lock_screen_required_title">Kilit Ekranı Gerekli</string>
-    <string name="lock_screen_required_message">Uygulama Kilidi\'ni kullanmak için öncelikle cihazınızda bir ekran kilidi ayarlamanız gerekir.</string>
-    <string name="open_settings">Ayarlar\'ı Aç</string>
-
-    <!-- Advanced Section -->
-    <string name="advanced_section">Gelişmiş</string>
-    <string name="forget_all_title">Tüm ağları unut</string>
+    <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">Düz Metin Şifreleri Göster</string>
     <string name="plaintext_passwords_description">WiFi şifrelerini düz metin şeklinde görüntüle</string>
+    <string name="require_secure_screen">Güvenli Ekran Gereklidir</string>
     <string name="auto_persist_ephemeral_networks_title">Geçici ağları otomatik hatırla</string>
     <string name="auto_persist_ephemeral_networks_description">Bağlantı kesildikten sonra unutulabilecek geçici ağları otomatik olarak kaydedin (bağlantı kesintilerine neden olabilir)</string>
     <string name="auto_sync_networks_title">Ağ listesini otomatik güncelle</string>
@@ -139,10 +281,17 @@
     <string name="allow_cache_mode_title">Önbellek moduna izin ver</string>
     <string name="allow_cache_mode_description">Uygulamanın Shizuku veya root erişimi olmadan çalışmasına izin verir. Ayrıcalıklı işlevler devre dışı bırakılacak ve WiFi verileri önbellekten okunacaktır.</string>
 
-    <!-- Debugging Section -->
+    <!-- Settings: Connected WiFi Info -->
+    <string name="show_connected_wifi">Bağlı WiFi\'ı Göster</string>
+    <string name="connected_wifi_active">Aktif</string>
+    <string name="connected_wifi_active_with_access">Aktif (%1$s erişimi kullanılıyor)</string>
+    <string name="location_permission_required">Konum izni gerekli</string>
+    <string name="location_services_disabled">Konum servisleri devre dışı</string>
+
+    <!-- Settings: Debugging -->
     <string name="debugging">Hata Ayıklama</string>
 
-    <!-- About Section -->
+    <!-- Settings: About -->
     <string name="about_section">Hakkında</string>
     <string name="license_title">Lisans</string>
     <string name="license_description">Açık kaynak lisansları görüntüle</string>
@@ -150,57 +299,6 @@
     <string name="version_title">Sürüm</string>
     <string name="build_type_title">Yapı Türü</string>
     <string name="about_device">Cihaz hakkında</string>
-
-    <!-- Quick Settings Tiles -->
-    <string name="auto_persist">Otomatik hatırla</string>
-
-    <!-- WiFi Card -->
-    <string name="copy_action">Kopyala</string>
-    <string name="copy_description">WiFi Şifresini kopyala</string>
-    <string name="password_label">Şifre</string>
-    <string name="password_mask_character">•</string>
-    <string name="no_password">Şifre yok</string>
-    <string name="show_wifi_qr_code">WiFi QR Kodunu göster</string>
-    <string name="wifi_qr_code">WiFi QR Kodu</string>
-    <string name="more_options">Daha fazla seçenek</string>
-    <string name="note_label">Not</string>
-    <string name="add_note">Not ekle</string>
-    <string name="delete_note">Notu sil</string>
-    <string name="note_deleted">Not silindi</string>
-    <string name="forget_action">Unut</string>
-    <string name="forgot_message">%1$s unutuldu</string>
-
-    <!-- WiFi Connection -->
-    <string name="connecting_status">Bağlanıyor…</string>
-    <string name="connect_action">Bağlan</string>
-    <string name="disconnect_action">Bağlantıyı kes</string>
-    <string name="connected_to_message">%1$s ağına bağlanıldı</string>
-    <string name="disconnected_from_message">%1$s ağının bağlantısı kesildi</string>
-    <string name="connecting_to_message">%1$s ağına bağlanılıyor</string>
-    <string name="connect_failed_message">%1$s ağına bağlanılamadı</string>
-
-    <!-- Network Detail Screen -->
-    <string name="note_hint">Notunuzu buraya girin…</string>
-    <string name="note_save_failed">Not kaydedilemedi</string>
-    <string name="note_saving">Kaydediliyor…</string>
-    <string name="note_saved">Kaydedildi</string>
-    <string name="network_detail_randomized_mac">Rastgele MAC</string>
-    <string name="network_detail_autojoin">Otomatik katılma</string>
-    <string name="network_detail_private">Özel</string>
-    <string name="network_detail_created">Oluşturuldu</string>
-    <string name="network_detail_updated">Güncellendi</string>
-    <string name="network_detail_connection">Bağlantı</string>
-    <string name="network_detail_signal">Sinyal</string>
-    <string name="network_detail_frequency">Frekans</string>
-    <string name="network_detail_bssid">BSSID</string>
-    <string name="network_detail_signal_dbm">%1$d dBm</string>
-    <string name="network_detail_frequency_mhz">%1$d MHz</string>
-    <string name="network_detail_band_2_4_ghz">2,4 GHz</string>
-    <string name="network_detail_band_5_ghz">5 GHz</string>
-    <string name="network_detail_band_6_ghz">6 GHz</string>
-    <string name="network_detail_settings">Ağ ayarları</string>
-    <string name="network_detail_history">Geçmiş</string>
-    <string name="network_detail_app_only_description">Uygulamada saklanıyor, Android sistem ayarlarına kaydedilmedi.</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">Kurulum Bilgisi</string>
@@ -218,97 +316,10 @@
     <string name="export_methods_success">Metotlar başarıyla dışa aktarıldı</string>
     <string name="export_methods_failed">Metotları dışa aktarma başarısız</string>
 
-    <!-- Add Network Screen -->
-    <string name="add_network">Ağ ekle</string>
-    <string name="ssid_error">SSID 1–32 bayt olmalıdır</string>
-    <string name="password_error_wpa2">Parola 8–63 karakter olmalıdır</string>
-    <string name="password_error_wpa3">Parola 1–63 karakter olmalıdır</string>
-    <string name="password_error_empty">Parola boş olamaz</string>
-    <string name="note_optional">Not (isteğe bağlı)</string>
-    <string name="hidden_network">Gizli ağ</string>
-    <string name="save_to_section">Kaydetme hedefi</string>
-    <string name="scan_wifi_qr">QR kodu tara</string>
-    <string name="scan_wifi_qr_unsupported">Bu cihazda QR tarayıcı kullanılamıyor</string>
-    <string name="metered_section">Sayaçlı bağlantı</string>
-    <string name="metered_auto">Otomatik algıla</string>
-    <string name="metered_metered">Sayaçlı</string>
-    <string name="metered_unmetered">Sayaçsız</string>
-    <string name="mac_randomization_section">MAC adresi</string>
-    <string name="mac_randomization_auto">Otomatik</string>
-    <string name="mac_randomization_persistent">Rastgele MAC</string>
-    <string name="mac_randomization_non_persistent">Her bağlantıda rastgele</string>
-    <string name="mac_randomization_none">Cihaz MAC\'i</string>
-    <string name="network_already_saved">Bu ağ zaten kayıtlı</string>
-    <string name="network_added">Ağ eklendi</string>
-    <string name="network_saved_app_only">Yalnızca uygulamaya kaydedildi. Cihaz ağı kabul etmedi.</string>
-    <string name="network_add_failed">Ağ eklenemedi</string>
-
-    <!-- Security Types -->
-    <string name="security_open">Yok</string>
-    <string name="security_owe">Gelişmiş Açık</string>
-    <string name="security_wpa2">WPA/WPA2</string>
-    <string name="security_wpa3">WPA3-Kişisel</string>
-    <string name="security_wep">WEP</string>
-
-    <!-- Shizuku Permission Dialog -->
-    <string name="shizuku_required_title">Shizuku Gerekli</string>
-    <string name="shizuku_required_message">Bu uygulamayı kullanmak için Shizuku gereklidir. Eğer Shizuku yüklüyse, lütfen başlatın. Yüklü değilse, lütfen Shizuku\'yu yükleyin.</string>
-    <string name="open_shizuku">Shizuku\'yu aç</string>
-    <string name="install_shizuku">Shizuku\'yu yükle</string>
-
     <!-- Method Inspector Error Dialog -->
     <string name="method_inspector_error_title">Metod İmzası Hatası</string>
     <string name="method_inspector_error_message">Bu cihazın WiFi sistem hizmeti, bu uygulamanın desteklemediği bir metod imzası kullanıyor. Gelecekteki bir güncellemede düzeltilebilmesi için lütfen aşağıdaki raporu kopyalayıp geliştiriciye gönderin.</string>
 
-    <!-- Forget All Networks Confirmation Dialog -->
-    <string name="forget_all_confirmation_title">Tüm ağlar unutulsun mu?</string>
-    <string name="forget_all_confirmation_message">Bu, cihazdaki tüm kayıtlı WiFi ağlarını kalıcı olarak silecektir. Bu işlem geri alınamaz.</string>
-    <string name="forget_all_clear_cache">Ağları önbellekten de kaldır</string>
-
-    <!-- Forget Network Confirmation Dialog -->
-    <string name="forget_confirmation_title">Bu ağ unutulsun mu?</string>
-    <string name="forget_confirmation_message">Bu, cihazdaki \"%1$s\" ağını kalıcı olarak silecektir.</string>
-
-    <!-- Import Password Dialog -->
-    <string name="import_password_title">Parolayı girin</string>
-    <string name="import_password_description">Bu dosya şifrelenmiştir. Şifreyi çözmek için parolayı girin.</string>
-
-    <!-- Import Mode Dialog -->
-    <string name="import_mode_title">İçe aktarma hedefi</string>
-    <string name="import_to_device">Cihaz ve uygulama</string>
-    <string name="import_to_device_description">Ağları cihaza kaydet. Aynı ağın diğer parolaları uygulamada kalır.</string>
-    <string name="import_to_app">Yalnızca uygulama</string>
-    <string name="import_to_app_description">Ağları uygulamada tut. Cihaz değiştirilmez.</string>
-
-    <!-- Messages -->
-    <string name="loading">Yükleniyor…</string>
-    <string name="refresh_success">Yenileme başarılı</string>
-    <string name="no_network_to_import">İçe aktarılacak ağ bulunamadı</string>
-    <string name="import_to_device_success">Cihaza ve uygulamaya içe aktarıldı</string>
-    <string name="import_to_app_success">Uygulamaya içe aktarıldı</string>
-    <string name="import_device_rejected_some">Cihaz bazı ağları kabul etmedi.</string>
-    <string name="import_already_saved">Tüm ağlar zaten kayıtlı</string>
-    <string name="import_networks_failed">Ağların içe aktarılması başarısız</string>
-    <string name="export_networks_success">Ağlar başarıyla dışa aktarıldı</string>
-    <string name="export_networks_failed">Ağları dışa aktarma başarısız</string>
-    <string name="forget_success">Tüm ağlar başarıyla unutuldu</string>
-    <string name="forget_failed">Tüm ağları unutma başarısız</string>
-    <string name="no_network_to_forget">Unutulacak ağ bulunamadı</string>
-    <string name="no_network_to_export">Dışa aktarılabilecek ağ yok</string>
-    <string name="invalid_json">Seçilen JSON dosyası kullanılamıyor</string>
-    <string name="wrong_password">Şifre çözme başarısız oldu. Yanlış parola mı girdiniz?</string>
-    <string name="app_lock_required">Erişim sağlamak için ekran kilidinizi girin</string>
-    <string name="app_lock_too_many_attempts">Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.</string>
-    <string name="app_lock_permanently_locked">Biyometrik kilit aktif. Cihaz kimlik bilgilerini kullanın.</string>
-    <string name="app_lock_authentication_failed">Kimlik doğrulama başarısız.</string>
-    <string name="app_lock_disabled">Ekran kilidi kaldırıldı. Uygulama kilidi devre dışı bırakıldı.</string>
-    <string name="require_secure_screen">Güvenli Ekran Gereklidir</string>
-
-    <!-- Connected WiFi Info -->
-    <string name="show_connected_wifi">Bağlı WiFi\'ı Göster</string>
-    <string name="connected_wifi_active">Aktif</string>
-    <string name="connected_wifi_active_with_access">Aktif (%1$s erişimi kullanılıyor)</string>
-    <string name="location_permission_required">Konum izni gerekli</string>
-    <string name="location_services_disabled">Konum servisleri devre dışı</string>
-    <string name="grant">İzin Ver</string>
+    <!-- Quick Settings Tiles -->
+    <string name="auto_persist">Otomatik hatırla</string>
 </resources>

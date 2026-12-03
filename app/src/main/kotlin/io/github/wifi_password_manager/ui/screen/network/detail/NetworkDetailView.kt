@@ -164,12 +164,7 @@ fun NetworkDetailView(
                                 Icon(imageVector = Info, contentDescription = null)
                             },
                             supportingContent = {
-                                Text(
-                                    text =
-                                        stringResource(
-                                            R.string.network_detail_app_only_description,
-                                        ),
-                                )
+                                Text(text = stringResource(R.string.network_app_only_description))
                             },
                             verticalAlignment = Alignment.CenterVertically,
                             shapes = UiConfig.listItemShapes(),
@@ -217,14 +212,14 @@ fun NetworkDetailView(
                                 Text(
                                     text =
                                         connectionInfo.rssi?.let {
-                                            stringResource(R.string.network_detail_signal_dbm, it)
+                                            stringResource(R.string.network_signal_dbm, it)
                                         } ?: unknown,
                                 )
                             },
                             shapes = UiConfig.listItemShapes(),
                             colors = UiConfig.listItemColors(),
                         ) {
-                            Text(text = stringResource(R.string.network_detail_signal))
+                            Text(text = stringResource(R.string.network_signal))
                         }
 
                         GroupedSectionItemDivider()
@@ -240,22 +235,22 @@ fun NetworkDetailView(
                                             freq == null -> unknown
                                             !showGHz -> {
                                                 stringResource(
-                                                    R.string.network_detail_frequency_mhz,
+                                                    R.string.network_frequency_mhz,
                                                     freq,
                                                 )
                                             }
                                             freq in 2400..2500 -> {
-                                                stringResource(R.string.network_detail_band_2_4_ghz)
+                                                stringResource(R.string.network_band_2_4_ghz)
                                             }
                                             freq in 4900..5900 -> {
-                                                stringResource(R.string.network_detail_band_5_ghz)
+                                                stringResource(R.string.network_band_5_ghz)
                                             }
                                             freq in 5925..7125 -> {
-                                                stringResource(R.string.network_detail_band_6_ghz)
+                                                stringResource(R.string.network_band_6_ghz)
                                             }
                                             else -> {
                                                 stringResource(
-                                                    R.string.network_detail_frequency_mhz,
+                                                    R.string.network_frequency_mhz,
                                                     freq,
                                                 )
                                             }
@@ -265,13 +260,13 @@ fun NetworkDetailView(
                             shapes = UiConfig.listItemShapes(),
                             colors = UiConfig.listItemColors(),
                         ) {
-                            Text(text = stringResource(R.string.network_detail_frequency))
+                            Text(text = stringResource(R.string.network_frequency))
                         }
 
                         GroupedSectionItemDivider()
 
                         CopyableItem(
-                            label = stringResource(R.string.network_detail_bssid),
+                            label = stringResource(R.string.network_bssid),
                             value = connectionInfo.bssid,
                         )
                     }
@@ -291,7 +286,7 @@ fun NetworkDetailView(
                             shapes = UiConfig.listItemShapes(),
                             colors = UiConfig.listItemColors(),
                         ) {
-                            Text(text = stringResource(R.string.network_detail_autojoin))
+                            Text(text = stringResource(R.string.network_autojoin))
                         }
                     }
 
@@ -304,7 +299,7 @@ fun NetworkDetailView(
                         shapes = UiConfig.listItemShapes(),
                         colors = UiConfig.listItemColors(),
                     ) {
-                        Text(text = stringResource(R.string.network_detail_private))
+                        Text(text = stringResource(R.string.network_private))
                     }
 
                     GroupedSectionItemDivider()
@@ -358,7 +353,7 @@ fun NetworkDetailView(
                     GroupedSectionItemDivider()
 
                     CopyableItem(
-                        label = stringResource(R.string.network_detail_randomized_mac),
+                        label = stringResource(R.string.network_randomized_mac),
                         value = network.randomizedMacAddress,
                     )
                 }
@@ -380,7 +375,7 @@ fun NetworkDetailView(
                         shapes = UiConfig.listItemShapes(),
                         colors = UiConfig.listItemColors(),
                     ) {
-                        Text(text = stringResource(R.string.network_detail_created))
+                        Text(text = stringResource(R.string.network_created))
                     }
 
                     GroupedSectionItemDivider()
@@ -396,7 +391,7 @@ fun NetworkDetailView(
                         shapes = UiConfig.listItemShapes(),
                         colors = UiConfig.listItemColors(),
                     ) {
-                        Text(text = stringResource(R.string.network_detail_updated))
+                        Text(text = stringResource(R.string.network_updated))
                     }
                 }
             }

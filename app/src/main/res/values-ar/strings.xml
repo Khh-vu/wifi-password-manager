@@ -9,42 +9,124 @@
     <string name="reset">إعادة تعيين</string>
     <string name="back">رجوع</string>
     <string name="close">إغلاق</string>
+    <string name="undo">تراجع</string>
+    <string name="unknown">غير معروف</string>
     <string name="on">تشغيل</string>
     <string name="off">إيقاف</string>
     <string name="warning">تحذير</string>
+    <string name="loading">جارِ التحميل…</string>
+    <string name="grant">منح</string>
+    <string name="copy_action">نسخ</string>
+    <string name="more_options">خيارات إضافية</string>
+    <string name="search_tooltip">بحث</string>
+    <string name="open_settings">فتح الإعدادات</string>
+
+    <!-- Common: Accessibility -->
     <string name="expand_description">توسيع</string>
     <string name="collapse_description">طي</string>
     <string name="state_expanded">تم التوسيع</string>
     <string name="state_collapsed">تم الطي</string>
-    <string name="undo">تراجع</string>
-    <string name="unknown">غير معروف</string>
 
-    <!-- Theme Mode -->
-    <string name="theme_mode_light">فاتح</string>
-    <string name="theme_mode_dark">داكن</string>
-    <string name="theme_mode_system">النظام</string>
+    <!-- Password (shared) -->
+    <string name="password_required">كلمة المرور مطلوبة لتشفير وفك تشفير الملف</string>
+    <string name="show_password">إظهار كلمة المرور</string>
+    <string name="hide_password">إخفاء كلمة المرور</string>
+    <string name="password_label">كلمة المرور</string>
+    <string name="password_mask_character">•</string>
+    <string name="no_password">لا توجد كلمة مرور</string>
+    <string name="copy_description">نسخ كلمة مرور WiFi</string>
 
-    <!-- Export Options -->
-    <string name="export_option_plain">عادي (JSON)</string>
-    <string name="export_option_plain_description">تنسيق JSON مرتب. سهل القراءة والتعديل</string>
-    <string name="export_option_compressed">مضغوط (GZip)</string>
-    <string name="export_option_compressed_description">ملف JSON مضغوط بصيغة GZip. حجم ملف أصغر</string>
+    <!-- WiFi Network (shared) -->
+    <string name="add_network">إضافة شبكة</string>
+    <string name="security_section">الأمان</string>
+    <string name="advanced_section">متقدم</string>
 
-    <!-- Network Sort and Filter -->
-    <string name="sort_filter_title">الترتيب والتصفية</string>
-    <string name="filter_location">الموقع</string>
-    <string name="filter_on_device">على الجهاز</string>
+    <!-- WiFi Network: Security Types -->
+    <string name="security_open">لا يوجد</string>
+    <string name="security_owe">فتح محسن (Enhanced Open)</string>
+    <string name="security_wpa2">WPA/WPA2</string>
+    <string name="security_wpa3">WPA3-Personal</string>
+    <string name="security_wep">WEP</string>
+
+    <!-- WiFi Network: Metered -->
+    <string name="metered_section">الاستخدام المحدود</string>
+    <string name="metered_auto">اكتشاف تلقائي</string>
+    <string name="metered_metered">محدود</string>
+    <string name="metered_unmetered">غير محدود</string>
+
+    <!-- WiFi Network: MAC Randomization -->
+    <string name="mac_randomization_section">عنوان MAC</string>
+    <string name="mac_randomization_auto">تلقائي</string>
+    <string name="mac_randomization_persistent">MAC عشوائي</string>
+    <string name="mac_randomization_non_persistent">عشوائي لكل اتصال</string>
+    <string name="mac_randomization_none">MAC الجهاز</string>
+    <string name="network_randomized_mac">MAC عشوائي</string>
+
+    <!-- WiFi Network: Attributes -->
+    <string name="hidden_network">شبكة مخفية</string>
+    <string name="network_autojoin">الانضمام التلقائي</string>
+    <string name="network_private">خاصة</string>
+
+    <!-- WiFi Network: Save Location -->
     <string name="filter_app_only">في التطبيق فقط</string>
-    <string name="filter_attributes">الخصائص</string>
-    <string name="filter_has_note">لديها ملاحظة</string>
-    <string name="filter_hidden">مخفية</string>
-    <string name="sort_by">ترتيب حسب</string>
-    <string name="sort_direction">اتجاه الترتيب</string>
-    <string name="sort_asc">تصاعدي</string>
-    <string name="sort_desc">تنازلي</string>
-    <string name="sort_created">تاريخ الإنشاء</string>
-    <string name="sort_updated">تاريخ التحديث</string>
-    <string name="sort_time_hint">يتتبعها التطبيق وليس النظام، وقد تكون غير دقيقة.</string>
+    <string name="import_to_device">الجهاز والتطبيق</string>
+    <string name="import_to_app">التطبيق فقط</string>
+    <string name="network_app_only_description">مخزنة في التطبيق، وغير محفوظة في إعدادات نظام Android.</string>
+
+    <!-- WiFi Network: Note -->
+    <string name="note_label">ملاحظة</string>
+    <string name="note_deleted">تم حذف الملاحظة</string>
+    <string name="note_hint">أدخل ملاحظتك هنا…</string>
+
+    <!-- WiFi Network: Signal -->
+    <string name="network_signal">الإشارة</string>
+    <string name="network_signal_dbm">%1$d dBm</string>
+    <string name="network_frequency">التردد</string>
+    <string name="network_frequency_mhz">%1$d MHz</string>
+    <string name="network_band_2_4_ghz">2.4 GHz</string>
+    <string name="network_band_5_ghz">5 GHz</string>
+    <string name="network_band_6_ghz">6 GHz</string>
+
+    <!-- WiFi Network: Timestamps -->
+    <string name="network_created">تاريخ الإنشاء</string>
+    <string name="network_updated">تاريخ التحديث</string>
+
+    <!-- WiFi Network: Card -->
+    <string name="show_wifi_qr_code">إظهار رمز QR لشبكة WiFi</string>
+    <string name="wifi_qr_code">رمز QR لشبكة WiFi</string>
+    <string name="add_note">إضافة ملاحظة</string>
+    <string name="delete_note">حذف الملاحظة</string>
+
+    <!-- WiFi Network: Connection -->
+    <string name="connecting_status">جارٍ الاتصال…</string>
+    <string name="connect_action">اتصال</string>
+    <string name="disconnect_action">قطع الاتصال</string>
+    <string name="connected_to_message">تم الاتصال بـ %1$s</string>
+    <string name="disconnected_from_message">تم قطع الاتصال بـ %1$s</string>
+    <string name="connecting_to_message">جارٍ الاتصال بـ %1$s</string>
+    <string name="connect_failed_message">فشل الاتصال بـ %1$s</string>
+
+    <!-- App Lock (shared) -->
+    <string name="app_lock_required">أدخل قفل الشاشة للوصول</string>
+    <string name="app_lock_too_many_attempts">محاولات كثيرة جداً. حاول مرة أخرى لاحقاً.</string>
+    <string name="app_lock_permanently_locked">تم قفل المصادقة البيومترية. استخدم بيانات اعتماد الجهاز.</string>
+    <string name="app_lock_authentication_failed">فشلت المصادقة.</string>
+    <string name="app_lock_disabled">تمت إزالة قفل الشاشة. تم تعطيل قفل التطبيق.</string>
+
+    <!-- Lock Timeout (shared) -->
+    <string name="lock_timeout_title">مهلة القفل</string>
+    <string name="lock_timeout_description">المدة في الخلفية قبل قفل التطبيق</string>
+    <string name="lock_timeout_immediately">فوراً</string>
+    <string name="lock_timeout_never">أبداً</string>
+    <string name="lock_timeout_value">المدة</string>
+    <string name="lock_timeout_unit_seconds">ثوانٍ</string>
+    <string name="lock_timeout_unit_minutes">دقائق</string>
+    <string name="lock_timeout_custom">مخصص</string>
+
+    <!-- Lock Screen -->
+    <string name="lock_title">التطبيق مقفل</string>
+    <string name="lock_description">التطبيق مقفل</string>
+    <string name="unlock">إلغاء القفل</string>
 
     <!-- No Access Screen -->
     <string name="no_access_title">مطلوب صلاحيات متقدمة</string>
@@ -54,10 +136,11 @@
     <string name="continue_in_cache_mode">المتابعة في وضع التخزين المؤقت</string>
     <string name="grant_access">منح الصلاحية</string>
 
-    <!-- Lock Screen -->
-    <string name="lock_title">التطبيق مقفل</string>
-    <string name="lock_description">التطبيق مقفل</string>
-    <string name="unlock">إلغاء القفل</string>
+    <!-- Shizuku Permission Dialog -->
+    <string name="shizuku_required_title">مطلوب Shizuku</string>
+    <string name="shizuku_required_message">تطبيق Shizuku مطلوب لاستخدام هذا التطبيق. إذا كان Shizuku مثبتاً لديك، يرجى تشغيله. خلاف ذلك، يرجى تثبيت Shizuku.</string>
+    <string name="open_shizuku">فتح Shizuku</string>
+    <string name="install_shizuku">تثبيت Shizuku</string>
 
     <!-- Network List Screen -->
     <plurals name="network_list_title">
@@ -70,72 +153,131 @@
     </plurals>
     <string name="network_list_title_empty">لا توجد شبكات</string>
     <string name="search_hint">البحث بواسطة SSID أو ملاحظة</string>
-    <string name="search_tooltip">بحث</string>
     <string name="refresh_description">تحديث</string>
     <string name="scroll_to_top_description">العودة إلى الأعلى</string>
     <string name="no_networks_found">لم يتم العثور على شبكات WiFi</string>
     <string name="no_networks_available">لا توجد شبكات WiFi محفوظة متاحة على هذا الجهاز</string>
+    <string name="refresh_success">تم التحديث بنجاح</string>
+
+    <!-- Network List: Sort and Filter -->
+    <string name="sort_filter_title">الترتيب والتصفية</string>
+    <string name="filter_location">الموقع</string>
+    <string name="filter_on_device">على الجهاز</string>
+    <string name="filter_attributes">الخصائص</string>
+    <string name="filter_has_note">لديها ملاحظة</string>
+    <string name="filter_hidden">مخفية</string>
+    <string name="sort_by">ترتيب حسب</string>
+    <string name="sort_direction">اتجاه الترتيب</string>
+    <string name="sort_asc">تصاعدي</string>
+    <string name="sort_desc">تنازلي</string>
+    <string name="sort_created">تاريخ الإنشاء</string>
+    <string name="sort_updated">تاريخ التحديث</string>
+    <string name="sort_time_hint">يتتبعها التطبيق وليس النظام، وقد تكون غير دقيقة.</string>
+
+    <!-- Network List: Import -->
+    <string name="import_action">استيراد الشبكات</string>
+    <string name="import_password_title">إدخال كلمة المرور</string>
+    <string name="import_password_description">هذا الملف مشفر. أدخل كلمة المرور لفك تشفيره.</string>
+    <string name="import_mode_title">الاستيراد إلى</string>
+    <string name="import_to_device_description">حفظ الشبكات على الجهاز. تبقى كلمات المرور الأخرى للشبكة نفسها في التطبيق.</string>
+    <string name="import_to_app_description">الاحتفاظ بالشبكات في التطبيق. لا يتم تغيير الجهاز.</string>
+    <string name="no_network_to_import">لم يتم العثور على شبكات لاستيرادها</string>
+    <string name="import_to_device_success">تم الاستيراد إلى الجهاز والتطبيق</string>
+    <string name="import_to_app_success">تم الاستيراد إلى التطبيق</string>
+    <string name="import_device_rejected_some">لم يقبل الجهاز بعض الشبكات.</string>
+    <string name="import_already_saved">جميع الشبكات محفوظة بالفعل</string>
+    <string name="import_networks_failed">فشل استيراد الشبكات</string>
+    <string name="invalid_json">تعذر استخدام ملف JSON المحدد</string>
+    <string name="wrong_password">فشل فك التشفير. هل كلمة المرور خاطئة؟</string>
+
+    <!-- Network List: Export -->
+    <string name="export_action">تصدير الشبكات</string>
+    <string name="export_format">التنسيق</string>
+    <string name="encrypt_export">تشفير التصدير</string>
+    <string name="export_option_plain">عادي (JSON)</string>
+    <string name="export_option_plain_description">تنسيق JSON مرتب. سهل القراءة والتعديل</string>
+    <string name="export_option_compressed">مضغوط (GZip)</string>
+    <string name="export_option_compressed_description">ملف JSON مضغوط بصيغة GZip. حجم ملف أصغر</string>
+    <string name="export_networks_success">تم تصدير الشبكات بنجاح</string>
+    <string name="export_networks_failed">فشل تصدير الشبكات</string>
+    <string name="no_network_to_export">لا توجد شبكات متاحة لتصديرها</string>
+    <string name="scan_wifi_qr">مسح رمز QR</string>
+    <string name="scan_wifi_qr_unsupported">ماسح رمز QR غير متاح على هذا الجهاز</string>
+
+    <!-- Network List: Forget -->
+    <string name="forget_action">نسيان</string>
+    <string name="forgot_message">تم نسيان %1$s</string>
+    <string name="forget_all_title">نسيان جميع الشبكات</string>
+    <string name="forget_all_confirmation_title">نسيان جميع الشبكات؟</string>
+    <string name="forget_all_confirmation_message">سيؤدي هذا إلى إزالة جميع شبكات WiFi المحفوظة بشكل دائم من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="forget_all_clear_cache">إزالة الشبكات من ذاكرة التخزين المؤقت أيضًا</string>
+    <string name="forget_confirmation_title">نسيان هذه الشبكة؟</string>
+    <string name="forget_confirmation_message">سيؤدي هذا إلى إزالة \"%1$s\" بشكل دائم من هذا الجهاز.</string>
+    <string name="forget_success">تم نسيان جميع الشبكات بنجاح</string>
+    <string name="forget_failed">فشل نسيان جميع الشبكات</string>
+    <string name="no_network_to_forget">لم يتم العثور على شبكات لنسيانها</string>
+
+    <!-- Network Detail Screen -->
+    <string name="network_detail_connection">الاتصال</string>
+    <string name="network_detail_settings">إعدادات الشبكة</string>
+    <string name="network_detail_history">السجل</string>
+    <string name="note_save_failed">فشل حفظ الملاحظة</string>
+    <string name="note_saving">جارٍ الحفظ…</string>
+    <string name="note_saved">تم الحفظ</string>
+
+    <!-- Add Network Screen -->
+    <string name="ssid_error">يجب أن يكون SSID من 1 إلى 32 بايت</string>
+    <string name="password_error_wpa2">يجب أن تتكون كلمة المرور من 8 إلى 63 حرفًا</string>
+    <string name="password_error_wpa3">يجب أن تتكون كلمة المرور من 1 إلى 63 حرفًا</string>
+    <string name="password_error_empty">لا يمكن أن تكون كلمة المرور فارغة</string>
+    <string name="note_optional">ملاحظة (اختياري)</string>
+    <string name="save_to_section">الحفظ في</string>
+    <string name="network_already_saved">هذه الشبكة محفوظة بالفعل</string>
+    <string name="network_added">تمت إضافة الشبكة</string>
+    <string name="network_saved_app_only">تم الحفظ في التطبيق فقط. لم يقبل الجهاز الشبكة.</string>
+    <string name="network_add_failed">تعذّرت إضافة الشبكة</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">الإعدادات</string>
-    <string name="settings_tooltip">الإعدادات</string>
 
-    <!-- Language Section -->
+    <!-- Settings: Language -->
     <string name="language_title">اللغة</string>
     <string name="language_description">تغيير لغة التطبيق</string>
     <string name="language_system_default">النظام الافتراضي</string>
 
-    <!-- Appearance Section -->
+    <!-- Settings: Appearance -->
     <string name="appearance_section">المظهر</string>
     <string name="app_theme_title">سمة التطبيق</string>
     <string name="app_theme_description">تغيير مظهر التطبيق</string>
+    <string name="theme_mode_light">فاتح</string>
+    <string name="theme_mode_dark">داكن</string>
+    <string name="theme_mode_system">النظام</string>
     <string name="material_you_title">Material You</string>
     <string name="pure_black_theme_title">سمة سوداء خالصة</string>
     <string name="pure_black_theme_description">استخدام خلفية سوداء خالصة للسمة الداكنة</string>
     <string name="bottom_search_bar_title">شريط البحث السفلي</string>
     <string name="search_bar_at_bottom_description">عرض شريط البحث فوق لوحة المفاتيح</string>
 
-    <!-- Import & Export Section -->
-    <string name="import_action">استيراد الشبكات</string>
-    <string name="export_action">تصدير الشبكات</string>
-    <string name="export_format">التنسيق</string>
-    <string name="encrypt_export">تشفير التصدير</string>
-    <string name="password">كلمة المرور</string>
-    <string name="password_required">كلمة المرور مطلوبة لتشفير وفك تشفير الملف</string>
-    <string name="show_password">إظهار كلمة المرور</string>
-    <string name="hide_password">إخفاء كلمة المرور</string>
+    <!-- Settings: Security -->
+    <string name="app_lock_title">قفل التطبيق</string>
+    <string name="app_lock_description">طلب قفل الشاشة لفتح التطبيق</string>
+    <string name="app_lock_disable_title">قم بالمصادقة لتعطيل قفل التطبيق</string>
+    <string name="app_lock_enable_title">قم بالمصادقة لتمكين قفل التطبيق</string>
+    <string name="lock_screen_required_title">مطلوب قفل الشاشة</string>
+    <string name="lock_screen_required_message">لاستخدام قفل التطبيق، يجب عليك إعداد قفل شاشة على جهازك أولاً.</string>
+    <string name="secure_screen_title">شاشة آمنة</string>
+    <string name="secure_screen_description">حظر لقطات الشاشة ومنع العرض على الشاشات غير الآمنة</string>
 
-    <!-- External App Integration Section -->
+    <!-- Settings: External App Integration -->
     <string name="external_integration_section">تكامل التطبيقات الخارجية</string>
     <string name="allow_insecure_receiver_title">السماح بالمستقبِل غير الآمن</string>
     <string name="allow_insecure_receiver_description">يسمح للتطبيقات الخارجية بإرسال نوايا (Intents) إلى هذا التطبيق</string>
     <string name="export_wifi_action">تصدير WiFi</string>
 
-    <!-- Security Section -->
-    <string name="security_section">الأمان</string>
-    <string name="app_lock_title">قفل التطبيق</string>
-    <string name="app_lock_description">طلب قفل الشاشة لفتح التطبيق</string>
-    <string name="app_lock_disable_title">قم بالمصادقة لتعطيل قفل التطبيق</string>
-    <string name="app_lock_enable_title">قم بالمصادقة لتمكين قفل التطبيق</string>
-    <string name="lock_timeout_title">مهلة القفل</string>
-    <string name="lock_timeout_description">المدة في الخلفية قبل قفل التطبيق</string>
-    <string name="lock_timeout_immediately">فوراً</string>
-    <string name="lock_timeout_never">أبداً</string>
-    <string name="lock_timeout_value">المدة</string>
-    <string name="lock_timeout_unit_seconds">ثوانٍ</string>
-    <string name="lock_timeout_unit_minutes">دقائق</string>
-    <string name="lock_timeout_custom">مخصص</string>
-    <string name="secure_screen_title">شاشة آمنة</string>
-    <string name="secure_screen_description">حظر لقطات الشاشة ومنع العرض على الشاشات غير الآمنة</string>
-    <string name="lock_screen_required_title">مطلوب قفل الشاشة</string>
-    <string name="lock_screen_required_message">لاستخدام قفل التطبيق، يجب عليك إعداد قفل شاشة على جهازك أولاً.</string>
-    <string name="open_settings">فتح الإعدادات</string>
-
-    <!-- Advanced Section -->
-    <string name="advanced_section">متقدم</string>
-    <string name="forget_all_title">نسيان جميع الشبكات</string>
+    <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">إظهار كلمات المرور كنص عادي</string>
     <string name="plaintext_passwords_description">عرض كلمات مرور WiFi كنص عادي</string>
+    <string name="require_secure_screen">مطلوب شاشة آمنة</string>
     <string name="auto_persist_ephemeral_networks_title">حفظ الشبكات المؤقتة تلقائياً</string>
     <string name="auto_persist_ephemeral_networks_description">حفظ الشبكات المؤقتة تلقائياً والتي سيتم نسيانها خلاف ذلك بعد قطع الاتصال (قد يتسبب ذلك في انقطاع الاتصال)</string>
     <string name="auto_sync_networks_title">تحديث قائمة الشبكات تلقائياً</string>
@@ -143,10 +285,17 @@
     <string name="allow_cache_mode_title">السماح بوضع التخزين المؤقت</string>
     <string name="allow_cache_mode_description">السماح للتطبيق بالعمل بدون Shizuku أو Root. سيتم تعطيل الوظائف التي تتطلب صلاحيات متقدمة وستتم قراءة بيانات WiFi من ذاكرة التخزين المؤقت.</string>
 
-    <!-- Debugging Section -->
+    <!-- Settings: Connected WiFi Info -->
+    <string name="show_connected_wifi">إظهار شبكة WiFi المتصلة</string>
+    <string name="connected_wifi_active">نشط</string>
+    <string name="connected_wifi_active_with_access">نشط (باستخدام صلاحية %1$s)</string>
+    <string name="location_permission_required">إذن الموقع مطلوب</string>
+    <string name="location_services_disabled">خدمات الموقع معطلة</string>
+
+    <!-- Settings: Debugging -->
     <string name="debugging">تصحيح الأخطاء</string>
 
-    <!-- About Section -->
+    <!-- Settings: About -->
     <string name="about_section">حول</string>
     <string name="license_title">الترخيص</string>
     <string name="license_description">عرض تراخيص المصادر المفتوحة</string>
@@ -154,57 +303,6 @@
     <string name="version_title">الإصدار</string>
     <string name="build_type_title">نوع البناء</string>
     <string name="about_device">حول الجهاز</string>
-
-    <!-- Quick Settings Tiles -->
-    <string name="auto_persist">حفظ تلقائي</string>
-
-    <!-- WiFi Card -->
-    <string name="copy_action">نسخ</string>
-    <string name="copy_description">نسخ كلمة مرور WiFi</string>
-    <string name="password_label">كلمة المرور</string>
-    <string name="password_mask_character">•</string>
-    <string name="no_password">لا توجد كلمة مرور</string>
-    <string name="show_wifi_qr_code">إظهار رمز QR لشبكة WiFi</string>
-    <string name="wifi_qr_code">رمز QR لشبكة WiFi</string>
-    <string name="more_options">خيارات إضافية</string>
-    <string name="note_label">ملاحظة</string>
-    <string name="add_note">إضافة ملاحظة</string>
-    <string name="delete_note">حذف الملاحظة</string>
-    <string name="note_deleted">تم حذف الملاحظة</string>
-    <string name="forget_action">نسيان</string>
-    <string name="forgot_message">تم نسيان %1$s</string>
-
-    <!-- WiFi Connection -->
-    <string name="connecting_status">جارٍ الاتصال…</string>
-    <string name="connect_action">اتصال</string>
-    <string name="disconnect_action">قطع الاتصال</string>
-    <string name="connected_to_message">تم الاتصال بـ %1$s</string>
-    <string name="disconnected_from_message">تم قطع الاتصال بـ %1$s</string>
-    <string name="connecting_to_message">جارٍ الاتصال بـ %1$s</string>
-    <string name="connect_failed_message">فشل الاتصال بـ %1$s</string>
-
-    <!-- Network Detail Screen -->
-    <string name="note_hint">أدخل ملاحظتك هنا…</string>
-    <string name="note_save_failed">فشل حفظ الملاحظة</string>
-    <string name="note_saving">جارٍ الحفظ…</string>
-    <string name="note_saved">تم الحفظ</string>
-    <string name="network_detail_randomized_mac">MAC عشوائي</string>
-    <string name="network_detail_autojoin">الانضمام التلقائي</string>
-    <string name="network_detail_private">خاصة</string>
-    <string name="network_detail_created">تاريخ الإنشاء</string>
-    <string name="network_detail_updated">تاريخ التحديث</string>
-    <string name="network_detail_connection">الاتصال</string>
-    <string name="network_detail_signal">الإشارة</string>
-    <string name="network_detail_frequency">التردد</string>
-    <string name="network_detail_bssid">BSSID</string>
-    <string name="network_detail_signal_dbm">%1$d dBm</string>
-    <string name="network_detail_frequency_mhz">%1$d MHz</string>
-    <string name="network_detail_band_2_4_ghz">2.4 GHz</string>
-    <string name="network_detail_band_5_ghz">5 GHz</string>
-    <string name="network_detail_band_6_ghz">6 GHz</string>
-    <string name="network_detail_settings">إعدادات الشبكة</string>
-    <string name="network_detail_history">السجل</string>
-    <string name="network_detail_app_only_description">مخزنة في التطبيق، وغير محفوظة في إعدادات نظام Android.</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">معلومات الإعداد</string>
@@ -226,97 +324,10 @@
     <string name="export_methods_success">تم تصدير الدوال بنجاح</string>
     <string name="export_methods_failed">فشل تصدير الدوال</string>
 
-    <!-- Add Network Screen -->
-    <string name="add_network">إضافة شبكة</string>
-    <string name="ssid_error">يجب أن يكون SSID من 1 إلى 32 بايت</string>
-    <string name="password_error_wpa2">يجب أن تتكون كلمة المرور من 8 إلى 63 حرفًا</string>
-    <string name="password_error_wpa3">يجب أن تتكون كلمة المرور من 1 إلى 63 حرفًا</string>
-    <string name="password_error_empty">لا يمكن أن تكون كلمة المرور فارغة</string>
-    <string name="note_optional">ملاحظة (اختياري)</string>
-    <string name="hidden_network">شبكة مخفية</string>
-    <string name="save_to_section">الحفظ في</string>
-    <string name="scan_wifi_qr">مسح رمز QR</string>
-    <string name="scan_wifi_qr_unsupported">ماسح رمز QR غير متاح على هذا الجهاز</string>
-    <string name="metered_section">الاستخدام المحدود</string>
-    <string name="metered_auto">اكتشاف تلقائي</string>
-    <string name="metered_metered">محدود</string>
-    <string name="metered_unmetered">غير محدود</string>
-    <string name="mac_randomization_section">عنوان MAC</string>
-    <string name="mac_randomization_auto">تلقائي</string>
-    <string name="mac_randomization_persistent">MAC عشوائي</string>
-    <string name="mac_randomization_non_persistent">عشوائي لكل اتصال</string>
-    <string name="mac_randomization_none">MAC الجهاز</string>
-    <string name="network_already_saved">هذه الشبكة محفوظة بالفعل</string>
-    <string name="network_added">تمت إضافة الشبكة</string>
-    <string name="network_saved_app_only">تم الحفظ في التطبيق فقط. لم يقبل الجهاز الشبكة.</string>
-    <string name="network_add_failed">تعذّرت إضافة الشبكة</string>
-
-    <!-- Security Types -->
-    <string name="security_open">لا يوجد</string>
-    <string name="security_owe">فتح محسن (Enhanced Open)</string>
-    <string name="security_wpa2">WPA/WPA2</string>
-    <string name="security_wpa3">WPA3-Personal</string>
-    <string name="security_wep">WEP</string>
-
-    <!-- Shizuku Permission Dialog -->
-    <string name="shizuku_required_title">مطلوب Shizuku</string>
-    <string name="shizuku_required_message">تطبيق Shizuku مطلوب لاستخدام هذا التطبيق. إذا كان Shizuku مثبتاً لديك، يرجى تشغيله. خلاف ذلك، يرجى تثبيت Shizuku.</string>
-    <string name="open_shizuku">فتح Shizuku</string>
-    <string name="install_shizuku">تثبيت Shizuku</string>
-
     <!-- Method Inspector Error Dialog -->
     <string name="method_inspector_error_title">خطأ في توقيع الدالة</string>
     <string name="method_inspector_error_message">تستخدم خدمة نظام WiFi في هذا الجهاز توقيع دالة (Method Signature) لا يدعمه هذا التطبيق. يرجى نسخ التقرير أدناه وإرساله إلى المطوّر ليتم إصلاح ذلك في تحديث مستقبلي.</string>
 
-    <!-- Forget All Networks Confirmation Dialog -->
-    <string name="forget_all_confirmation_title">نسيان جميع الشبكات؟</string>
-    <string name="forget_all_confirmation_message">سيؤدي هذا إلى إزالة جميع شبكات WiFi المحفوظة بشكل دائم من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</string>
-    <string name="forget_all_clear_cache">إزالة الشبكات من ذاكرة التخزين المؤقت أيضًا</string>
-
-    <!-- Forget Network Confirmation Dialog -->
-    <string name="forget_confirmation_title">نسيان هذه الشبكة؟</string>
-    <string name="forget_confirmation_message">سيؤدي هذا إلى إزالة \"%1$s\" بشكل دائم من هذا الجهاز.</string>
-
-    <!-- Import Password Dialog -->
-    <string name="import_password_title">إدخال كلمة المرور</string>
-    <string name="import_password_description">هذا الملف مشفر. أدخل كلمة المرور لفك تشفيره.</string>
-
-    <!-- Import Mode Dialog -->
-    <string name="import_mode_title">الاستيراد إلى</string>
-    <string name="import_to_device">الجهاز والتطبيق</string>
-    <string name="import_to_device_description">حفظ الشبكات على الجهاز. تبقى كلمات المرور الأخرى للشبكة نفسها في التطبيق.</string>
-    <string name="import_to_app">التطبيق فقط</string>
-    <string name="import_to_app_description">الاحتفاظ بالشبكات في التطبيق. لا يتم تغيير الجهاز.</string>
-
-    <!-- Messages -->
-    <string name="loading">جارِ التحميل…</string>
-    <string name="refresh_success">تم التحديث بنجاح</string>
-    <string name="no_network_to_import">لم يتم العثور على شبكات لاستيرادها</string>
-    <string name="import_to_device_success">تم الاستيراد إلى الجهاز والتطبيق</string>
-    <string name="import_to_app_success">تم الاستيراد إلى التطبيق</string>
-    <string name="import_device_rejected_some">لم يقبل الجهاز بعض الشبكات.</string>
-    <string name="import_already_saved">جميع الشبكات محفوظة بالفعل</string>
-    <string name="import_networks_failed">فشل استيراد الشبكات</string>
-    <string name="export_networks_success">تم تصدير الشبكات بنجاح</string>
-    <string name="export_networks_failed">فشل تصدير الشبكات</string>
-    <string name="forget_success">تم نسيان جميع الشبكات بنجاح</string>
-    <string name="forget_failed">فشل نسيان جميع الشبكات</string>
-    <string name="no_network_to_forget">لم يتم العثور على شبكات لنسيانها</string>
-    <string name="no_network_to_export">لا توجد شبكات متاحة لتصديرها</string>
-    <string name="invalid_json">تعذر استخدام ملف JSON المحدد</string>
-    <string name="wrong_password">فشل فك التشفير. هل كلمة المرور خاطئة؟</string>
-    <string name="app_lock_required">أدخل قفل الشاشة للوصول</string>
-    <string name="app_lock_too_many_attempts">محاولات كثيرة جداً. حاول مرة أخرى لاحقاً.</string>
-    <string name="app_lock_permanently_locked">تم قفل المصادقة البيومترية. استخدم بيانات اعتماد الجهاز.</string>
-    <string name="app_lock_authentication_failed">فشلت المصادقة.</string>
-    <string name="app_lock_disabled">تمت إزالة قفل الشاشة. تم تعطيل قفل التطبيق.</string>
-    <string name="require_secure_screen">مطلوب شاشة آمنة</string>
-
-    <!-- Connected WiFi Info -->
-    <string name="show_connected_wifi">إظهار شبكة WiFi المتصلة</string>
-    <string name="connected_wifi_active">نشط</string>
-    <string name="connected_wifi_active_with_access">نشط (باستخدام صلاحية %1$s)</string>
-    <string name="location_permission_required">إذن الموقع مطلوب</string>
-    <string name="location_services_disabled">خدمات الموقع معطلة</string>
-    <string name="grant">منح</string>
+    <!-- Quick Settings Tiles -->
+    <string name="auto_persist">حفظ تلقائي</string>
 </resources>

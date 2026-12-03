@@ -259,6 +259,7 @@ fun AddNetworkView(
                     state = noteState,
                     modifier = fieldModifier,
                     label = { Text(text = stringResource(R.string.note_optional)) },
+                    placeholder = { Text(text = stringResource(R.string.note_hint)) },
                     lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 3),
                 )
             }

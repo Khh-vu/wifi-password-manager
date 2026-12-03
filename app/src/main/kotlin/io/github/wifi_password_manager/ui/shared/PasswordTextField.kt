@@ -40,7 +40,7 @@ fun PasswordTextField(
     OutlinedSecureTextField(
         state = state,
         modifier = modifier.fillMaxWidth().semantics { contentType = ContentType.Password },
-        label = { Text(text = stringResource(R.string.password)) },
+        label = { Text(text = stringResource(R.string.password_label)) },
         supportingText = if (isError) ({ Text(text = errorText) }) else null,
         onKeyboardAction = onKeyboardAction,
         isError = isError,
