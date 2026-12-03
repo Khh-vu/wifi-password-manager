@@ -8,23 +8,23 @@ import kotlinx.parcelize.Parceler
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class WifiNetworkListParcel(val networks: List<WifiNetworkParcel>) : Parcelable {
-    private companion object : Parceler<WifiNetworkListParcel> {
-        override fun WifiNetworkListParcel.write(parcel: Parcel, flags: Int) {
+data class WifiConfigurationListParcel(val networks: List<WifiConfigurationParcel>) : Parcelable {
+    private companion object : Parceler<WifiConfigurationListParcel> {
+        override fun WifiConfigurationListParcel.write(parcel: Parcel, flags: Int) {
             parcel.writeInt(networks.size)
             parcel.writeValue(ParceledListSlice(networks))
         }
 
         @Suppress("UNCHECKED_CAST")
-        override fun create(parcel: Parcel): WifiNetworkListParcel {
+        override fun create(parcel: Parcel): WifiConfigurationListParcel {
             val size = parcel.readInt()
             val slice =
-                parcel.readValue(WifiNetworkListParcel::class.java.classLoader)
-                    as ParceledListSlice<WifiNetworkParcel>
+                parcel.readValue(WifiConfigurationListParcel::class.java.classLoader)
+                    as ParceledListSlice<WifiConfigurationParcel>
             if (slice.list.size != size) {
                 throw BadParcelableException("Received ${slice.list.size} of $size networks")
             }
-            return WifiNetworkListParcel(slice.list)
+            return WifiConfigurationListParcel(slice.list)
         }
     }
 }

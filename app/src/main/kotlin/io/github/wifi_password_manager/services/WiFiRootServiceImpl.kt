@@ -6,7 +6,6 @@ import android.content.Context
 import android.net.wifi.IActionListener
 import android.net.wifi.IWifiManager
 import android.net.wifi.WifiConfiguration
-import android.net.wifi.WifiConfigurationHidden
 import android.net.wifi.WifiManager
 import android.os.Binder
 import android.os.Build
@@ -16,9 +15,9 @@ import android.os.Process
 import androidx.annotation.RequiresApi
 import dev.rikka.tools.refine.Refine
 import io.github.wifi_password_manager.IWifiRootService
+import io.github.wifi_password_manager.ipc.WifiConfigurationListParcel
+import io.github.wifi_password_manager.ipc.WifiConfigurationParcel
 import io.github.wifi_password_manager.ipc.WifiInfoParcel
-import io.github.wifi_password_manager.ipc.WifiNetworkListParcel
-import io.github.wifi_password_manager.ipc.WifiNetworkParcel
 import io.github.wifi_password_manager.utils.WifiManagerHelper
 import rikka.shizuku.SystemServiceHelper
 
@@ -84,31 +83,22 @@ open class WiFiRootServiceImpl(private val context: Context) : IWifiRootService.
         )
     }
 
-    private fun addOrUpdateNetwork(config: WifiConfiguration): Int {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val result = wifiManager.addOrUpdateNetworkPrivileged(config, user)
-            result?.networkId ?: -1
-        } else {
-            wifiManager.addOrUpdateNetwork(config, user)
-        }
-    }
-
-    override fun getPrivilegedConfiguredNetworks(): WifiNetworkListParcel {
-        return WifiNetworkListParcel(
-            getConfiguredNetworks().map(WifiNetworkParcel::fromWifiConfiguration),
+    override fun getPrivilegedConfiguredNetworks(): WifiConfigurationListParcel {
+        return WifiConfigurationListParcel(
+            getConfiguredNetworks().map(::WifiConfigurationParcel),
         )
     }
 
-    override fun addOrUpdateNetworkPrivileged(config: WifiNetworkParcel): Int {
-        return addOrUpdateNetwork(config.toWifiConfiguration())
+    override fun addOrUpdateNetwork(config: WifiConfigurationParcel): Int {
+        return wifiManager.addOrUpdateNetwork(config.wifiConfiguration, user)
     }
 
     override fun removeNetwork(netId: Int): Boolean {
         return wifiManager.removeNetwork(netId, user)
     }
 
-    override fun enableNetwork(netId: Int): Boolean {
-        return wifiManager.enableNetwork(netId, true, user)
+    override fun enableNetwork(netId: Int, disableOthers: Boolean): Boolean {
+        return wifiManager.enableNetwork(netId, disableOthers, user)
     }
 
     override fun reconnect(): Boolean {
@@ -135,32 +125,16 @@ open class WiFiRootServiceImpl(private val context: Context) : IWifiRootService.
         return info?.let(::WifiInfoParcel)
     }
 
-    override fun persistEphemeralNetworks() {
-        val ephemeralConfigs =
-            getConfiguredNetworks().filter {
-                Refine.unsafeCast<WifiConfigurationHidden>(it).isEphemeral
-            }
-
-        for (config in ephemeralConfigs) {
-            val hiddenConfig =
-                Refine.unsafeCast<WifiConfigurationHidden>(config).apply {
-                    ephemeral = false
-                    fromWifiNetworkSuggestion = false
-                }
-            addOrUpdateNetwork(Refine.unsafeCast(hiddenConfig))
-        }
-    }
-
     override fun disconnect(): Boolean {
         return wifiManager.disconnect(PACKAGE_NAME)
     }
 
     @RequiresApi(Build.VERSION_CODES.R)
-    override fun connect(config: WifiNetworkParcel?, netId: Int, listener: IActionListener) {
+    override fun connect(config: WifiConfigurationParcel?, netId: Int, listener: IActionListener) {
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM -> {
                 wifiManager.connect(
-                    config?.toWifiConfiguration(),
+                    config?.wifiConfiguration,
                     netId,
                     listener,
                     PACKAGE_NAME,
@@ -171,16 +145,16 @@ open class WiFiRootServiceImpl(private val context: Context) : IWifiRootService.
             }
 
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
-                wifiManager.connect(config?.toWifiConfiguration(), netId, listener, PACKAGE_NAME)
+                wifiManager.connect(config?.wifiConfiguration, netId, listener, PACKAGE_NAME)
             }
 
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-                wifiManager.connect(config?.toWifiConfiguration(), netId, listener)
+                wifiManager.connect(config?.wifiConfiguration, netId, listener)
             }
 
             else -> {
                 wifiManager.connect(
-                    config?.toWifiConfiguration(),
+                    config?.wifiConfiguration,
                     netId,
                     Binder(),
                     listener,
@@ -188,5 +162,27 @@ open class WiFiRootServiceImpl(private val context: Context) : IWifiRootService.
                 )
             }
         }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.R)
+    override fun save(config: WifiConfigurationParcel, listener: IActionListener) {
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
+                wifiManager.save(config.wifiConfiguration, listener, PACKAGE_NAME)
+            }
+
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+                wifiManager.save(config.wifiConfiguration, listener)
+            }
+
+            else -> {
+                wifiManager.save(config.wifiConfiguration, Binder(), listener, listener.hashCode())
+            }
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.R)
+    override fun allowAutojoin(netId: Int, choice: Boolean) {
+        wifiManager.allowAutojoin(netId, choice)
     }
 }

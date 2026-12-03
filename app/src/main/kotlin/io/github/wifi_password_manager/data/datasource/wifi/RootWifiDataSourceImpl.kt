@@ -5,15 +5,18 @@ import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.net.wifi.WifiConfiguration
+import android.net.wifi.WifiConfigurationHidden
 import android.net.wifi.WifiInfo
 import android.os.Binder
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
+import androidx.annotation.RequiresApi
 import com.topjohnwu.superuser.Shell
 import com.topjohnwu.superuser.ipc.RootService
+import dev.rikka.tools.refine.Refine
 import io.github.wifi_password_manager.IWifiRootService
-import io.github.wifi_password_manager.ipc.WifiNetworkParcel
+import io.github.wifi_password_manager.ipc.WifiConfigurationParcel
 import io.github.wifi_password_manager.services.WiFiRootService
 import io.github.wifi_password_manager.utils.awaitAction
 import kotlin.coroutines.resume
@@ -89,17 +92,7 @@ open class RootWifiDataSourceImpl(context: Context) : WifiDataSource {
             } finally {
                 Binder.flushPendingCommands()
             }
-        return networks.map { it.toWifiConfiguration() }
-    }
-
-    override suspend fun addOrUpdateNetworkPrivileged(config: WifiConfiguration): Int {
-        val service = getService()
-        if (service == null) {
-            Log.d(TAG, "Service not available, cannot add/update network")
-            return -1
-        }
-        val parcel = WifiNetworkParcel.fromWifiConfiguration(config)
-        return service.addOrUpdateNetworkPrivileged(parcel)
+        return networks.map { it.wifiConfiguration }
     }
 
     override suspend fun forget(netId: Int): Boolean {
@@ -125,12 +118,21 @@ open class RootWifiDataSourceImpl(context: Context) : WifiDataSource {
     }
 
     override suspend fun persistEphemeralNetworks() {
-        val service = getService()
-        if (service == null) {
-            Log.d(TAG, "Service not available, cannot persist ephemeral networks")
-            return
+        val configs = getPrivilegedConfiguredNetworks()
+        val ephemeralConfigs = configs.filter {
+            Refine.unsafeCast<WifiConfigurationHidden>(it).isEphemeral
         }
-        service.persistEphemeralNetworks()
+
+        for (config in ephemeralConfigs) {
+            val hiddenConfig =
+                Refine.unsafeCast<WifiConfigurationHidden>(config).apply {
+                    ephemeral = false
+                    fromWifiNetworkSuggestion = false
+                }
+            if (!save(Refine.unsafeCast(hiddenConfig))) {
+                Log.w(TAG, "Failed to persist ephemeral network ${hiddenConfig.SSID}")
+            }
+        }
     }
 
     override suspend fun disconnect(): Boolean {
@@ -149,22 +151,51 @@ open class RootWifiDataSourceImpl(context: Context) : WifiDataSource {
             return false
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            return awaitAction { listener ->
+            val result = awaitAction { listener ->
                 service.connect(
-                    config?.let(WifiNetworkParcel::fromWifiConfiguration),
+                    config?.let(::WifiConfigurationParcel),
                     netId,
                     listener,
                 )
             }
+            if (result && config != null) setAutoJoin(service, config)
+            return result
         }
 
         val id =
             when {
                 netId != -1 -> netId
-                config != null -> addOrUpdateNetworkPrivileged(config)
+                config != null -> service.addOrUpdateNetwork(WifiConfigurationParcel(config))
                 else -> -1
             }
 
-        return id != -1 && service.enableNetwork(id) && service.reconnect()
+        return id != -1 && service.enableNetwork(id, true) && service.reconnect()
+    }
+
+    override suspend fun save(config: WifiConfiguration): Boolean {
+        val service = getService()
+        if (service == null) {
+            Log.d(TAG, "Service not available, cannot save network")
+            return false
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val result = awaitAction { listener ->
+                service.save(WifiConfigurationParcel(config), listener)
+            }
+            if (result) setAutoJoin(service, config)
+            return result
+        }
+
+        val netId = service.addOrUpdateNetwork(WifiConfigurationParcel(config))
+        return netId != -1 && service.enableNetwork(netId, false)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.R)
+    private suspend fun setAutoJoin(service: IWifiRootService, config: WifiConfiguration) {
+        val saved = getPrivilegedConfiguredNetworks().findSaved(config) ?: return
+        service.allowAutojoin(
+            saved.networkId,
+            Refine.unsafeCast<WifiConfigurationHidden>(config).allowAutojoin,
+        )
     }
 }

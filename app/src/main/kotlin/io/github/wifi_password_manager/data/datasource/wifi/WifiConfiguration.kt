@@ -37,6 +37,16 @@ val WifiConfigurationHidden.securityType: SecurityType
         }
     }
 
+fun List<WifiConfiguration>.findSaved(config: WifiConfiguration): WifiConfiguration? {
+    val target = Refine.unsafeCast<WifiConfigurationHidden>(config)
+    return find {
+        val saved = Refine.unsafeCast<WifiConfigurationHidden>(it)
+        saved.networkId != -1 &&
+            saved.SSID == target.SSID &&
+            saved.securityType == target.securityType
+    }
+}
+
 fun WifiNetwork.Companion.fromWifiConfiguration(config: WifiConfiguration): WifiNetwork {
     val network = Refine.unsafeCast<WifiConfigurationHidden>(config)
     return WifiNetwork(

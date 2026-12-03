@@ -16,11 +16,6 @@ public interface IWifiManager extends IInterface {
         }
     }
 
-    //Android 12+
-    @RequiresApi(Build.VERSION_CODES.S)
-    WifiManager.AddNetworkResult addOrUpdateNetworkPrivileged(WifiConfiguration config, String packageName);
-
-    //Android 10+
     int addOrUpdateNetwork(WifiConfiguration config, String packageName);
 
     boolean removeNetwork(int netId, String packageName);
@@ -75,4 +70,8 @@ public interface IWifiManager extends IInterface {
     //Android 11
     @RequiresApi(Build.VERSION_CODES.R)
     void forget(int netId, IBinder binder, IActionListener listener, int callbackIdentifier);
+
+    //Android 11+
+    @RequiresApi(Build.VERSION_CODES.R)
+    void allowAutojoin(int netId, boolean choice);
 }

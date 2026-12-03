@@ -1,6 +1,5 @@
 package io.github.wifi_password_manager.domain.repository
 
-import android.net.wifi.WifiConfiguration
 import io.github.wifi_password_manager.domain.model.ConnectionInfo
 import io.github.wifi_password_manager.domain.model.ImportResult
 import io.github.wifi_password_manager.domain.model.WifiNetwork
@@ -18,12 +17,6 @@ interface WifiRepository {
     suspend fun getNetworkCount(): Int
 
     suspend fun refresh(): Boolean
-
-    suspend fun getPrivilegedConfiguredNetworks(): List<WifiConfiguration>
-
-    suspend fun addOrUpdateNetworkPrivileged(config: WifiConfiguration): Boolean
-
-    suspend fun forget(netId: Int): Boolean
 
     suspend fun forgetNetwork(network: WifiNetwork)
 

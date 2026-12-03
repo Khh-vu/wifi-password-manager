@@ -20,10 +20,6 @@ class CachedWifiDataSourceImpl(
         return networks.flatMap { it.toWifiConfigurations() }
     }
 
-    override suspend fun addOrUpdateNetworkPrivileged(config: WifiConfiguration): Int {
-        return -1
-    }
-
     override suspend fun forget(netId: Int): Boolean {
         return false
     }
@@ -41,6 +37,10 @@ class CachedWifiDataSourceImpl(
     }
 
     override suspend fun connect(config: WifiConfiguration?, netId: Int): Boolean {
+        return false
+    }
+
+    override suspend fun save(config: WifiConfiguration): Boolean {
         return false
     }
 }

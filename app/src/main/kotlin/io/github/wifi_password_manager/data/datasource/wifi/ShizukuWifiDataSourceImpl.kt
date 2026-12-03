@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import android.util.Log
+import androidx.annotation.RequiresApi
 import dev.rikka.tools.refine.Refine
 import io.github.wifi_password_manager.utils.WifiManagerHelper
 import io.github.wifi_password_manager.utils.awaitAction
@@ -83,20 +84,6 @@ class ShizukuWifiDataSourceImpl(private val context: Context) : WifiDataSource {
         )
     }
 
-    override suspend fun addOrUpdateNetworkPrivileged(config: WifiConfiguration): Int {
-        if (!context.hasShizukuPermission) {
-            Log.d(TAG, "Shizuku permission not available, cannot add/update network")
-            return -1
-        }
-
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val result = wifiManager.addOrUpdateNetworkPrivileged(config, user)
-            result?.networkId ?: -1
-        } else {
-            wifiManager.addOrUpdateNetwork(config, user)
-        }
-    }
-
     override suspend fun forget(netId: Int): Boolean {
         if (!context.hasShizukuPermission) {
             Log.d(TAG, "Shizuku permission not available, cannot forget network")
@@ -141,8 +128,9 @@ class ShizukuWifiDataSourceImpl(private val context: Context) : WifiDataSource {
                     ephemeral = false
                     fromWifiNetworkSuggestion = false
                 }
-            val wifiConfig = Refine.unsafeCast<WifiConfiguration>(hiddenConfig)
-            addOrUpdateNetworkPrivileged(wifiConfig)
+            if (!save(Refine.unsafeCast(hiddenConfig))) {
+                Log.w(TAG, "Failed to persist ephemeral network ${hiddenConfig.SSID}")
+            }
         }
     }
 
@@ -161,7 +149,7 @@ class ShizukuWifiDataSourceImpl(private val context: Context) : WifiDataSource {
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            return awaitAction { listener ->
+            val result = awaitAction { listener ->
                 when {
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM -> {
                         wifiManager.connect(
@@ -191,12 +179,14 @@ class ShizukuWifiDataSourceImpl(private val context: Context) : WifiDataSource {
                     }
                 }
             }
+            if (result && config != null) setAutoJoin(config)
+            return result
         }
 
         val id =
             when {
                 netId != -1 -> netId
-                config != null -> addOrUpdateNetworkPrivileged(config)
+                config != null -> wifiManager.addOrUpdateNetwork(config, user)
                 else -> -1
             }
 
@@ -207,5 +197,44 @@ class ShizukuWifiDataSourceImpl(private val context: Context) : WifiDataSource {
                 user,
             ) &&
             wifiManager.reconnect(user)
+    }
+
+    override suspend fun save(config: WifiConfiguration): Boolean {
+        if (!context.hasShizukuPermission) {
+            Log.d(TAG, "Shizuku permission not available, cannot save network")
+            return false
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val result = awaitAction { listener ->
+                when {
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
+                        wifiManager.save(config, listener, callingPackage)
+                    }
+
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+                        wifiManager.save(config, listener)
+                    }
+
+                    else -> {
+                        wifiManager.save(config, Binder(), listener, listener.hashCode())
+                    }
+                }
+            }
+            if (result) setAutoJoin(config)
+            return result
+        }
+
+        val netId = wifiManager.addOrUpdateNetwork(config, user)
+        return netId != -1 && wifiManager.enableNetwork(netId, false, user)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.R)
+    private suspend fun setAutoJoin(config: WifiConfiguration) {
+        val saved = getPrivilegedConfiguredNetworks().findSaved(config) ?: return
+        wifiManager.allowAutojoin(
+            saved.networkId,
+            Refine.unsafeCast<WifiConfigurationHidden>(config).allowAutojoin,
+        )
     }
 }

@@ -5,7 +5,6 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
-import android.net.wifi.WifiConfiguration
 import android.net.wifi.WifiInfo
 import android.os.Build
 import android.os.Process
@@ -34,10 +33,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.awaitClose
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -121,8 +117,11 @@ class WifiRepositoryImpl(
         withDataSource(null) { it.getConnectionInfo() }
 
     private suspend fun systemNetworksBySsid(): Map<String, List<WifiNetwork>> =
-        getPrivilegedConfiguredNetworks().map(WifiNetwork::fromWifiConfiguration).groupBy {
-            it.ssid
+        withDataSource(emptyMap()) { source ->
+            source
+                .getPrivilegedConfiguredNetworks()
+                .map(WifiNetwork::fromWifiConfiguration)
+                .groupBy { it.ssid }
         }
 
     private fun replacedNetworks(
@@ -232,43 +231,41 @@ class WifiRepositoryImpl(
     }
 
     override suspend fun refresh(): Boolean {
-        if (!privilegedManager.currentMode.hasPrivilegedAccess) return true
-        val configs = withDataSource(null) { it.getPrivilegedConfiguredNetworks() } ?: return false
-        withContext(dispatcher) {
+        if (!privilegedManager.currentMode.hasPrivilegedAccess) return false
+        return withDataSource(false) { source ->
+            val configs = source.getPrivilegedConfiguredNetworks()
             val networks = configs.map(WifiNetwork::fromWifiConfiguration)
             if (networks.isEmpty()) {
                 wifiNetworkDao.markAllNotExistInSystem()
-                return@withContext
+            } else {
+                wifiNetworkDao.syncNetworks(networks.map { it.toEntity() })
             }
-            wifiNetworkDao.syncNetworks(networks.map { it.toEntity() })
+            true
         }
-        return true
     }
 
-    override suspend fun getPrivilegedConfiguredNetworks(): List<WifiConfiguration> =
-        withDataSource(emptyList()) { it.getPrivilegedConfiguredNetworks() }
-
-    override suspend fun addOrUpdateNetworkPrivileged(config: WifiConfiguration): Boolean =
-        withDataSource(-1) { it.addOrUpdateNetworkPrivileged(config) } != -1
-
-    override suspend fun forget(netId: Int): Boolean = withDataSource(false) { it.forget(netId) }
-
     override suspend fun forgetNetwork(network: WifiNetwork) {
-        getPrivilegedConfiguredNetworks()
-            .map(WifiNetwork::fromWifiConfiguration)
-            .filter { it.ssid == network.ssid && it.password == network.password }
-            .forEach { forget(it.networkId) }
+        withDataSource(Unit) { source ->
+            source
+                .getPrivilegedConfiguredNetworks()
+                .map(WifiNetwork::fromWifiConfiguration)
+                .filter { it.ssid == network.ssid && it.password == network.password }
+                .forEach { source.forget(it.networkId) }
+        }
         wifiNetworkDao.deleteNetwork(network.ssid, network.password)
         refresh()
     }
 
     override suspend fun forgetAll(clearCache: Boolean): Boolean {
-        val netIds = getPrivilegedConfiguredNetworks().map { it.networkId }.filter { it != -1 }
+        val netIds =
+            withDataSource(emptyList()) { source ->
+                source.getPrivilegedConfiguredNetworks().map { it.networkId }.filter { it != -1 }
+            }
         if (netIds.isEmpty() && !clearCache) {
             Log.d(TAG, "No valid networks to remove")
             return false
         }
-        coroutineScope { netIds.map { async { forget(it) } }.awaitAll() }
+        withDataSource(Unit) { source -> netIds.forEach { source.forget(it) } }
         if (clearCache) wifiNetworkDao.clearNetworks()
         refresh()
         return true
@@ -284,10 +281,12 @@ class WifiRepositoryImpl(
         val systemNetworks = systemNetworksBySsid()
         markNotExistInSystem(networks.flatMap { replacedNetworks(systemNetworks, it) })
         val saved =
-            networks
-                .flatMap { it.copy(existInSystem = false).toWifiConfigurations() }
-                .map { addOrUpdateNetworkPrivileged(it) }
-                .all { it }
+            withDataSource(false) { source ->
+                networks
+                    .flatMap { it.copy(existInSystem = false).toWifiConfigurations() }
+                    .map { source.save(it) }
+                    .all { it }
+            }
         refresh()
         return saved
     }
@@ -349,40 +348,44 @@ class WifiRepositoryImpl(
                     return@withDataSource
                 }
 
-                others.map { it.networkId }.toSet().map { async { forget(it) } }.awaitAll()
+                others.map { it.networkId }.toSet().forEach { source.forget(it) }
                 markNotExistInSystem(others)
                 for (config in network.copy(existInSystem = false).toWifiConfigurations()) {
                     if (source.connect(config = config)) return@withDataSource
                 }
             }
 
-            val connected =
-                withTimeoutOrNull(10.seconds) {
-                    getConnectionInfoFlow()
-                        .map { it?.networkId ?: -1 }
-                        .distinctUntilChanged()
-                        .first { id ->
-                            getPrivilegedConfiguredNetworks()
-                                .map(WifiNetwork::fromWifiConfiguration)
-                                .any {
-                                    it.networkId == id &&
-                                        it.ssid == network.ssid &&
-                                        it.password == network.password
-                                }
-                        }
-                } != null
+            withDataSource(false) { source ->
+                val connected =
+                    withTimeoutOrNull(10.seconds) {
+                        getConnectionInfoFlow()
+                            .map { it?.networkId ?: -1 }
+                            .distinctUntilChanged()
+                            .first { id ->
+                                source
+                                    .getPrivilegedConfiguredNetworks()
+                                    .map(WifiNetwork::fromWifiConfiguration)
+                                    .any {
+                                        it.networkId == id &&
+                                            it.ssid == network.ssid &&
+                                            it.password == network.password
+                                    }
+                            }
+                    } != null
 
-            if (!connected && same.isEmpty()) {
-                getPrivilegedConfiguredNetworks()
-                    .map(WifiNetwork::fromWifiConfiguration)
-                    .filter { it.ssid == network.ssid && it.password == network.password }
-                    .forEach { forget(it.networkId) }
-                others
-                    .flatMap { it.copy(existInSystem = false).toWifiConfigurations() }
-                    .forEach { addOrUpdateNetworkPrivileged(it) }
+                if (!connected && same.isEmpty()) {
+                    source
+                        .getPrivilegedConfiguredNetworks()
+                        .map(WifiNetwork::fromWifiConfiguration)
+                        .filter { it.ssid == network.ssid && it.password == network.password }
+                        .forEach { source.forget(it.networkId) }
+                    others
+                        .flatMap { it.copy(existInSystem = false).toWifiConfigurations() }
+                        .forEach { source.save(it) }
+                }
+
+                refresh()
+                connected
             }
-
-            refresh()
-            connected
         }
 }

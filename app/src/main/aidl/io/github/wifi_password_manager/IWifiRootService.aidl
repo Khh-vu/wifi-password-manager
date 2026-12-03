@@ -1,18 +1,18 @@
 package io.github.wifi_password_manager;
 
 import android.net.wifi.IActionListener;
-import io.github.wifi_password_manager.ipc.WifiNetworkListParcel;
-import io.github.wifi_password_manager.ipc.WifiNetworkParcel;
+import io.github.wifi_password_manager.ipc.WifiConfigurationListParcel;
+import io.github.wifi_password_manager.ipc.WifiConfigurationParcel;
 import io.github.wifi_password_manager.ipc.WifiInfoParcel;
 
 interface IWifiRootService {
-    WifiNetworkListParcel getPrivilegedConfiguredNetworks();
+    WifiConfigurationListParcel getPrivilegedConfiguredNetworks();
 
-    int addOrUpdateNetworkPrivileged(in WifiNetworkParcel config);
+    int addOrUpdateNetwork(in WifiConfigurationParcel config);
 
     boolean removeNetwork(int netId);
 
-    boolean enableNetwork(int netId);
+    boolean enableNetwork(int netId, boolean disableOthers);
 
     boolean reconnect();
 
@@ -20,10 +20,12 @@ interface IWifiRootService {
 
     WifiInfoParcel getConnectionInfo();
 
-    void persistEphemeralNetworks();
-
     boolean disconnect();
 
-    void connect(in WifiNetworkParcel config, int netId, in IActionListener listener);
+    void connect(in WifiConfigurationParcel config, int netId, in IActionListener listener);
+
+    void save(in WifiConfigurationParcel config, in IActionListener listener);
+
+    void allowAutojoin(int netId, boolean choice);
 }
 
