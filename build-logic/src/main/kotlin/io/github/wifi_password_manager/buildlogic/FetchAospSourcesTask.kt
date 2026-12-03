@@ -92,6 +92,7 @@ abstract class FetchAospSourcesTask : DefaultTask() {
                 "WifiServiceImpl.java",
                 "WifiConfigManager.java",
                 "WifiConfigurationUtil.java",
+                "WifiConnectivityManager.java",
                 "WifiConfigStore.java",
                 "NetworkListStoreData.java",
                 "WifiShellCommand.java",
