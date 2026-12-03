@@ -44,9 +44,10 @@ class ViewModelModule {
     @KoinViewModel
     fun networkDetailViewModel(
         wifiRepository: WifiRepository,
+        privilegedManager: PrivilegedManager,
         applicationScope: CoroutineScope,
         @InjectedParam network: WifiNetwork,
-    ) = NetworkDetailViewModel(wifiRepository, applicationScope, network)
+    ) = NetworkDetailViewModel(wifiRepository, privilegedManager, applicationScope, network)
 
     @KoinViewModel
     fun settingViewModel(

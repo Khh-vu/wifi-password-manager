@@ -20,6 +20,7 @@
     <string name="more_options">Другие варианты</string>
     <string name="search_tooltip">Поиск</string>
     <string name="open_settings">Открыть настройки</string>
+    <string name="share">Поделиться</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">Развернуть</string>

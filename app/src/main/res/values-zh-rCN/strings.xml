@@ -20,6 +20,7 @@
     <string name="more_options">更多选项</string>
     <string name="search_tooltip">搜索</string>
     <string name="open_settings">打开设置</string>
+    <string name="share">分享</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">展开</string>

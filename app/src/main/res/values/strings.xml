@@ -20,6 +20,7 @@
     <string name="more_options">More options</string>
     <string name="search_tooltip">Search</string>
     <string name="open_settings">Open Settings</string>
+    <string name="share">Share</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">Expand</string>

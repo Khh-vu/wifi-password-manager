@@ -20,6 +20,7 @@
     <string name="more_options">خيارات إضافية</string>
     <string name="search_tooltip">بحث</string>
     <string name="open_settings">فتح الإعدادات</string>
+    <string name="share">مشاركة</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">توسيع</string>

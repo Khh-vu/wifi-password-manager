@@ -1,4 +1,4 @@
-package io.github.wifi_password_manager.ui.screen.network.list.components
+package io.github.wifi_password_manager.ui.shared
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.aspectRatio

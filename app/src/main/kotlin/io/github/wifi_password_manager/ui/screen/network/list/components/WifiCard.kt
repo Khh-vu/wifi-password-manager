@@ -37,6 +37,7 @@ import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewMod
 import io.github.wifi_password_manager.ui.shared.PasswordItem
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.shared.WarningConfirmDialog
+import io.github.wifi_password_manager.ui.shared.WifiQRDialog
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
 import io.github.wifi_password_manager.utils.MOCK
 

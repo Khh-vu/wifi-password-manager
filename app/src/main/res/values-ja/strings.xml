@@ -20,6 +20,7 @@
     <string name="more_options">その他のオプション</string>
     <string name="search_tooltip">検索</string>
     <string name="open_settings">設定を開く</string>
+    <string name="share">共有</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">展開</string>

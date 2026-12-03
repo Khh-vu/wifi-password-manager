@@ -44,5 +44,6 @@ fun NetworkDetailScreen(network: WifiNetwork) {
         state = state,
         connectionInfo = connectionInfo,
         noteState = viewModel.noteState,
+        onAction = viewModel::onAction,
     )
 }

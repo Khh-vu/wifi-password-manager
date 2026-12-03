@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.domain.repository.WifiRepository
+import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.utils.UiText
 import io.github.wifi_password_manager.utils.groupBySsidAndPassword
 import kotlin.time.Duration.Companion.seconds
@@ -30,6 +31,7 @@ import kotlinx.coroutines.launch
 @OptIn(FlowPreview::class)
 class NetworkDetailViewModel(
     private val wifiRepository: WifiRepository,
+    privilegedManager: PrivilegedManager,
     private val applicationScope: CoroutineScope,
     network: WifiNetwork,
 ) : ViewModel() {
@@ -44,10 +46,21 @@ class NetworkDetailViewModel(
     }
 
     @Immutable
-    data class State(val network: WifiNetwork, val noteStatus: NoteStatus = NoteStatus.Idle)
+    data class State(
+        val network: WifiNetwork,
+        val noteStatus: NoteStatus = NoteStatus.Idle,
+        val isConnecting: Boolean = false,
+        val isCacheMode: Boolean = false,
+    )
 
     sealed interface Action {
         data object SaveNote : Action
+
+        data object Connect : Action
+
+        data object Disconnect : Action
+
+        data object Forget : Action
     }
 
     sealed interface Event {
@@ -58,10 +71,21 @@ class NetworkDetailViewModel(
 
     private val _network = MutableStateFlow(network)
     private val _noteStatus = MutableStateFlow(NoteStatus.Idle)
+    private val _isConnecting = MutableStateFlow(false)
 
     val state =
-        combine(_network, _noteStatus, ::State)
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), State(network))
+        combine(_network, _noteStatus, _isConnecting, privilegedManager.mode) {
+                network,
+                noteStatus,
+                isConnecting,
+                mode ->
+                State(network, noteStatus, isConnecting, isCacheMode = !mode.hasPrivilegedAccess)
+            }
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(5.seconds),
+                State(network, isCacheMode = !privilegedManager.currentMode.hasPrivilegedAccess),
+            )
 
     val connectionInfo =
         combine(_network, wifiRepository.getConnectionInfoFlow()) { network, info ->
@@ -110,6 +134,59 @@ class NetworkDetailViewModel(
     fun onAction(action: Action) {
         when (action) {
             is Action.SaveNote -> saveNote(noteState.text.toString())
+            is Action.Connect -> onConnect()
+            is Action.Disconnect -> onDisconnect()
+            is Action.Forget -> onForget()
+        }
+    }
+
+    private fun onConnect() {
+        if (_isConnecting.value) return
+        val network = _network.value
+        viewModelScope.launch {
+            _isConnecting.value = true
+            _event.send(
+                Event.ShowMessage(
+                    UiText.StringResource(R.string.connecting_to_message, network.ssid),
+                ),
+            )
+            val connected =
+                try {
+                    wifiRepository.connect(network)
+                } finally {
+                    _isConnecting.value = false
+                }
+            _event.send(
+                Event.ShowMessage(
+                    UiText.StringResource(
+                        if (connected) R.string.connected_to_message
+                        else R.string.connect_failed_message,
+                        network.ssid,
+                    ),
+                ),
+            )
+        }
+    }
+
+    private fun onDisconnect() {
+        viewModelScope.launch {
+            if (!wifiRepository.disconnect()) return@launch
+            _event.send(
+                Event.ShowMessage(
+                    UiText.StringResource(R.string.disconnected_from_message, _network.value.ssid),
+                ),
+            )
+        }
+    }
+
+    private fun onForget() {
+        val network = _network.value
+        viewModelScope.launch {
+            wifiRepository.forgetNetwork(network)
+            _event.send(
+                Event.ShowMessage(UiText.StringResource(R.string.forgot_message, network.ssid)),
+            )
+            _event.send(Event.NavigateBack)
         }
     }
 

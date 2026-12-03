@@ -71,11 +71,14 @@ import io.github.wifi_password_manager.ui.icons.Info
 import io.github.wifi_password_manager.ui.icons.Lock
 import io.github.wifi_password_manager.ui.icons.Tune
 import io.github.wifi_password_manager.ui.icons.Wifi
+import io.github.wifi_password_manager.ui.screen.network.detail.components.NetworkActions
 import io.github.wifi_password_manager.ui.shared.BackButton
 import io.github.wifi_password_manager.ui.shared.GroupedSection
 import io.github.wifi_password_manager.ui.shared.GroupedSectionItemDivider
 import io.github.wifi_password_manager.ui.shared.PasswordItem
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
+import io.github.wifi_password_manager.ui.shared.WarningConfirmDialog
+import io.github.wifi_password_manager.ui.shared.WifiQRDialog
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 import io.github.wifi_password_manager.utils.MOCK
 import io.github.wifi_password_manager.utils.plus
@@ -89,6 +92,7 @@ fun NetworkDetailView(
     state: NetworkDetailViewModel.State,
     connectionInfo: ConnectionInfo?,
     noteState: TextFieldState,
+    onAction: (NetworkDetailViewModel.Action) -> Unit,
 ) {
     val resources = LocalResources.current
     val navBackStack = LocalNavBackStack.current
@@ -106,6 +110,8 @@ fun NetworkDetailView(
         }
 
     val network = state.network
+    var showQr by retain { mutableStateOf(false) }
+    var showForgetConfirm by retain { mutableStateOf(false) }
 
     Scaffold(
         modifier =
@@ -182,6 +188,17 @@ fun NetworkDetailView(
                         }
                     }
                 }
+            }
+
+            item {
+                NetworkActions(
+                    connected = connectionInfo != null,
+                    isConnecting = state.isConnecting,
+                    isCacheMode = state.isCacheMode,
+                    onForget = { showForgetConfirm = true },
+                    onShowQr = { showQr = true },
+                    onAction = onAction,
+                )
             }
 
             if (network.securityType.none { it in WifiNetwork.SecurityType.withoutPassword }) {
@@ -434,6 +451,22 @@ fun NetworkDetailView(
             }
         }
     }
+
+    if (showQr) {
+        WifiQRDialog(network = network, onDismiss = { showQr = false })
+    }
+
+    if (showForgetConfirm) {
+        WarningConfirmDialog(
+            title = stringResource(R.string.forget_confirmation_title),
+            message = stringResource(R.string.forget_confirmation_message, network.ssid),
+            onDismiss = { showForgetConfirm = false },
+            onConfirm = {
+                showForgetConfirm = false
+                onAction(NetworkDetailViewModel.Action.Forget)
+            },
+        )
+    }
 }
 
 @Composable
@@ -489,6 +522,7 @@ private fun ConnectedNetworkDetailViewPreview() {
                 bssid = "aa:bb:cc:dd:ee:ff",
             ),
         noteState = rememberTextFieldState(initialText = network.note.orEmpty()),
+        onAction = {},
     )
 }
 
@@ -501,6 +535,7 @@ private fun SavedNetworkDetailViewPreview() {
         state = NetworkDetailViewModel.State(network, NetworkDetailViewModel.NoteStatus.Saved),
         connectionInfo = null,
         noteState = rememberTextFieldState(initialText = network.note.orEmpty()),
+        onAction = {},
     )
 }
 
@@ -513,5 +548,19 @@ private fun AppOnlyNetworkDetailViewPreview() {
         state = NetworkDetailViewModel.State(network),
         connectionInfo = null,
         noteState = rememberTextFieldState(initialText = network.note.orEmpty()),
+        onAction = {},
+    )
+}
+
+@PreviewLightDark
+@Composable
+@PreviewWrapper(ThemeWrapper::class)
+private fun CacheModeNetworkDetailViewPreview() {
+    val network = WifiNetwork.MOCK.random()
+    NetworkDetailView(
+        state = NetworkDetailViewModel.State(network, isCacheMode = true),
+        connectionInfo = null,
+        noteState = rememberTextFieldState(initialText = network.note.orEmpty()),
+        onAction = {},
     )
 }
