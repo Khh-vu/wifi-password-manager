@@ -66,7 +66,6 @@
     <!-- WiFi Network: Attributes -->
     <string name="hidden_network">شبكة مخفية</string>
     <string name="network_autojoin">الانضمام التلقائي</string>
-    <string name="network_private">خاصة</string>
 
     <!-- WiFi Network: Save Location -->
     <string name="filter_app_only">في التطبيق فقط</string>

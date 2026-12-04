@@ -67,7 +67,6 @@
     <!-- WiFi Network: Attributes -->
     <string name="hidden_network">Hidden network</string>
     <string name="network_autojoin">Auto-join</string>
-    <string name="network_private">Private</string>
 
     <!-- WiFi Network: Save Location -->
     <string name="filter_app_only">In app only</string>

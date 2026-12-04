@@ -66,7 +66,6 @@
     <!-- WiFi Network: Attributes -->
     <string name="hidden_network">隐藏网络</string>
     <string name="network_autojoin">自动连接</string>
-    <string name="network_private">私有</string>
 
     <!-- WiFi Network: Save Location -->
     <string name="filter_app_only">仅应用内</string>

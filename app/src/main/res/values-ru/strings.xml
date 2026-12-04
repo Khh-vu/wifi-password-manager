@@ -66,7 +66,6 @@
     <!-- WiFi Network: Attributes -->
     <string name="hidden_network">Скрытая сеть</string>
     <string name="network_autojoin">Автоподключение</string>
-    <string name="network_private">Личная</string>
 
     <!-- WiFi Network: Save Location -->
     <string name="filter_app_only">Только в приложении</string>

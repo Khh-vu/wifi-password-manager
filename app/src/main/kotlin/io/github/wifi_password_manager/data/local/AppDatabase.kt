@@ -2,6 +2,7 @@ package io.github.wifi_password_manager.data.local
 
 import androidx.room3.AutoMigration
 import androidx.room3.Database
+import androidx.room3.DeleteColumn
 import androidx.room3.RoomDatabase
 import androidx.room3.migration.AutoMigrationSpec
 import androidx.room3.migration.Migration
@@ -13,7 +14,7 @@ import io.github.wifi_password_manager.data.local.entity.WifiNetworkFtsEntity
 
 @Database(
     entities = [WifiNetworkEntity::class, WifiNetworkFtsEntity::class],
-    version = 8,
+    version = 9,
     autoMigrations =
         [
             AutoMigration(2, 3),
@@ -22,6 +23,7 @@ import io.github.wifi_password_manager.data.local.entity.WifiNetworkFtsEntity
             AutoMigration(5, 6),
             AutoMigration(6, 7, spec = AppDatabase.Migration6To7Spec::class),
             AutoMigration(7, 8, spec = AppDatabase.Migration7To8Spec::class),
+            AutoMigration(8, 9, spec = AppDatabase.Migration8To9Spec::class),
         ],
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -58,6 +60,15 @@ abstract class AppDatabase : RoomDatabase() {
                 """
                     .trimIndent(),
             )
+            connection.execSQL(
+                "INSERT INTO `wifi_networks_fts`(`wifi_networks_fts`) VALUES('rebuild')",
+            )
+        }
+    }
+
+    @DeleteColumn(tableName = "wifi_networks", columnName = "private")
+    class Migration8To9Spec : AutoMigrationSpec {
+        override suspend fun onPostMigrate(connection: SQLiteConnection) {
             connection.execSQL(
                 "INSERT INTO `wifi_networks_fts`(`wifi_networks_fts`) VALUES('rebuild')",
             )

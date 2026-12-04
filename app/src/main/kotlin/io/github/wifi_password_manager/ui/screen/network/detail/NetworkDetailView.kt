@@ -320,21 +320,9 @@ fun NetworkDetailView(
                         ) {
                             Text(text = stringResource(R.string.network_autojoin))
                         }
+
+                        GroupedSectionItemDivider()
                     }
-
-                    GroupedSectionItemDivider()
-
-                    ListItem(
-                        trailingContent = {
-                            Switch(checked = network.private, onCheckedChange = null)
-                        },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
-                    ) {
-                        Text(text = stringResource(R.string.network_private))
-                    }
-
-                    GroupedSectionItemDivider()
 
                     ListItem(
                         onClick = {

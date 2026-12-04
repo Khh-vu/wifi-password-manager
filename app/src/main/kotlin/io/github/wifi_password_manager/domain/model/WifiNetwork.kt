@@ -25,7 +25,7 @@ data class WifiNetwork(
     val password: String,
     val hidden: Boolean = false,
     val autojoin: Boolean = true,
-    val private: Boolean = false,
+    @Transient val private: Boolean = false,
     val note: String? = null,
     @Transient val existInSystem: Boolean = true,
     @Serializable(with = MeteredOverrideSerializer::class)

@@ -57,6 +57,5 @@ private fun WifiNetworkEntity.hasSameSettings(other: WifiNetworkEntity): Boolean
     password == other.password &&
         hidden == other.hidden &&
         autojoin == other.autojoin &&
-        private == other.private &&
         meteredOverride == other.meteredOverride &&
         macRandomizationSetting == other.macRandomizationSetting
