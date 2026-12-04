@@ -219,6 +219,7 @@
     <string name="network_detail_settings">Ağ ayarları</string>
     <string name="network_detail_history">Geçmiş</string>
     <string name="note_save_failed">Not kaydedilemedi</string>
+    <string name="network_settings_save_failed">Ağ ayarları kaydedilemedi</string>
     <string name="note_saving">Kaydediliyor…</string>
     <string name="note_saved">Kaydedildi</string>
 

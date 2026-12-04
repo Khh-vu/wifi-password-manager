@@ -218,6 +218,7 @@
     <string name="network_detail_settings">网络设置</string>
     <string name="network_detail_history">历史记录</string>
     <string name="note_save_failed">保存备注失败</string>
+    <string name="network_settings_save_failed">保存网络设置失败</string>
     <string name="note_saving">正在保存…</string>
     <string name="note_saved">已保存</string>
 

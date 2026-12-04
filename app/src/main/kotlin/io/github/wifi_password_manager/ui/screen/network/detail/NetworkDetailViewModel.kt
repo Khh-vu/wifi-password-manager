@@ -12,11 +12,13 @@ import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.domain.repository.WifiRepository
 import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.utils.UiText
-import io.github.wifi_password_manager.utils.groupBySsidAndPassword
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.WhileSubscribed
@@ -27,6 +29,9 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 @OptIn(FlowPreview::class)
 class NetworkDetailViewModel(
@@ -51,7 +56,11 @@ class NetworkDetailViewModel(
         val noteStatus: NoteStatus = NoteStatus.Idle,
         val isConnecting: Boolean = false,
         val isCacheMode: Boolean = false,
-    )
+        val pending: WifiNetwork? = null,
+    ) {
+        val shown: WifiNetwork
+            get() = pending ?: network
+    }
 
     sealed interface Action {
         data object SaveNote : Action
@@ -61,6 +70,10 @@ class NetworkDetailViewModel(
         data object Disconnect : Action
 
         data object Forget : Action
+
+        data class AutojoinToggled(val autojoin: Boolean) : Action
+
+        data class HiddenToggled(val hidden: Boolean) : Action
     }
 
     sealed interface Event {
@@ -69,17 +82,11 @@ class NetworkDetailViewModel(
         data object NavigateBack : Event
     }
 
-    private val _network = MutableStateFlow(network)
-    private val _noteStatus = MutableStateFlow(NoteStatus.Idle)
-    private val _isConnecting = MutableStateFlow(false)
+    private val _uiState = MutableStateFlow(State(network))
 
     val state =
-        combine(_network, _noteStatus, _isConnecting, privilegedManager.mode) {
-                network,
-                noteStatus,
-                isConnecting,
-                mode ->
-                State(network, noteStatus, isConnecting, isCacheMode = !mode.hasPrivilegedAccess)
+        combine(_uiState, privilegedManager.mode) { ui, mode ->
+                ui.copy(isCacheMode = !mode.hasPrivilegedAccess)
             }
             .stateIn(
                 viewModelScope,
@@ -88,8 +95,8 @@ class NetworkDetailViewModel(
             )
 
     val connectionInfo =
-        combine(_network, wifiRepository.getConnectionInfoFlow()) { network, info ->
-                info?.takeIf { network.existInSystem && network.networkId == it.networkId }
+        combine(_uiState, wifiRepository.getConnectionInfoFlow()) { ui, info ->
+                info?.takeIf { ui.network.existInSystem && ui.network.networkId == it.networkId }
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), null)
 
@@ -97,33 +104,35 @@ class NetworkDetailViewModel(
 
     @Volatile private var savedNote: String? = network.note
 
+    private val mutex = Mutex()
+    private var job: Job? = null
+
     private val _event = Channel<Event>()
     val event = _event.receiveAsFlow()
 
     init {
         viewModelScope.launch {
-            wifiRepository.getAllNetworks().collect { networks ->
-                val live =
-                    networks.groupBySsidAndPassword().find {
-                        it.ssid == network.ssid && it.password == network.password
-                    }
-                if (live == null) {
+            wifiRepository.getNetworkFlow(network).collect { network ->
+                if (network == null) {
                     _event.send(Event.NavigateBack)
                     return@collect
                 }
-                _network.update { live }
-                if (live.note != savedNote) {
-                    savedNote = live.note
-                    noteState.edit { replace(0, length, live.note.orEmpty()) }
+
+                _uiState.update { it.copy(network = network) }
+
+                if (network.note != savedNote) {
+                    val dirty = noteState.text.toString().trim().ifBlank { null } != savedNote
+                    savedNote = network.note
+                    if (!dirty) noteState.edit { replace(0, length, network.note.orEmpty()) }
                 }
             }
         }
 
         viewModelScope.launch {
             snapshotFlow { noteState.text }
-                .onEach {
-                    if (it.trim().ifBlank { null } != savedNote) {
-                        _noteStatus.update { NoteStatus.Saving }
+                .onEach { note ->
+                    if (note.trim().ifBlank { null } != savedNote) {
+                        _uiState.update { it.copy(noteStatus = NoteStatus.Saving) }
                     }
                 }
                 .debounce(1.seconds)
@@ -137,34 +146,70 @@ class NetworkDetailViewModel(
             is Action.Connect -> onConnect()
             is Action.Disconnect -> onDisconnect()
             is Action.Forget -> onForget()
+            is Action.AutojoinToggled -> updateNetwork { it.copy(autojoin = action.autojoin) }
+            is Action.HiddenToggled -> updateNetwork { it.copy(hidden = action.hidden) }
+        }
+    }
+
+    private fun updateNetwork(transform: (WifiNetwork) -> WifiNetwork) {
+        val next = transform(_uiState.value.shown)
+        _uiState.update { it.copy(pending = next) }
+
+        job?.cancel()
+        job = applicationScope.launch {
+            delay(1.seconds)
+            mutex.withLock {
+                if (_uiState.value.pending != next) return@withLock
+
+                val saved = runCatching {
+                    withContext(NonCancellable) { wifiRepository.updateNetwork(next) }
+                }
+                    .onFailure { Log.e(TAG, "Failed to update network", it) }
+                    .getOrDefault(false)
+                _uiState.update {
+                    when {
+                        it.pending != next -> it
+                        saved -> it.copy(network = next, pending = null)
+                        else -> it.copy(pending = null)
+                    }
+                }
+                if (!saved) {
+                    _event.trySend(
+                        Event.ShowMessage(
+                            UiText.StringResource(R.string.network_settings_save_failed),
+                        ),
+                    )
+                }
+            }
         }
     }
 
     private fun onConnect() {
-        if (_isConnecting.value) return
-        val network = _network.value
+        val current = _uiState.value
+        if (current.isConnecting) return
+        val network = current.network
         viewModelScope.launch {
-            _isConnecting.value = true
+            _uiState.update { it.copy(isConnecting = true) }
             _event.send(
                 Event.ShowMessage(
                     UiText.StringResource(R.string.connecting_to_message, network.ssid),
                 ),
             )
-            val connected =
-                try {
-                    wifiRepository.connect(network)
-                } finally {
-                    _isConnecting.value = false
-                }
-            _event.send(
-                Event.ShowMessage(
-                    UiText.StringResource(
-                        if (connected) R.string.connected_to_message
-                        else R.string.connect_failed_message,
-                        network.ssid,
+
+            try {
+                val connected = wifiRepository.connect(network)
+                _event.send(
+                    Event.ShowMessage(
+                        UiText.StringResource(
+                            if (connected) R.string.connected_to_message
+                            else R.string.connect_failed_message,
+                            network.ssid,
+                        ),
                     ),
-                ),
-            )
+                )
+            } finally {
+                _uiState.update { it.copy(isConnecting = false) }
+            }
         }
     }
 
@@ -173,14 +218,17 @@ class NetworkDetailViewModel(
             if (!wifiRepository.disconnect()) return@launch
             _event.send(
                 Event.ShowMessage(
-                    UiText.StringResource(R.string.disconnected_from_message, _network.value.ssid),
+                    UiText.StringResource(
+                        R.string.disconnected_from_message,
+                        _uiState.value.network.ssid,
+                    ),
                 ),
             )
         }
     }
 
     private fun onForget() {
-        val network = _network.value
+        val network = _uiState.value.network
         viewModelScope.launch {
             wifiRepository.forgetNetwork(network)
             _event.send(
@@ -193,24 +241,30 @@ class NetworkDetailViewModel(
     private fun saveNote(text: String) = applicationScope.launch {
         val note = text.trim().ifBlank { null }
         if (note == savedNote) {
-            _noteStatus.update { NoteStatus.Idle }
+            _uiState.update { it.copy(noteStatus = NoteStatus.Idle) }
             return@launch
         }
 
-        val network = _network.value
+        val network = _uiState.value.network
         val previous = savedNote
         savedNote = note
         runCatching { wifiRepository.updateNote(network.ssid, network.password, note) }
             .onSuccess {
-                _noteStatus.update {
-                    if (noteState.text.trim().ifBlank { null } == savedNote) NoteStatus.Saved
-                    else NoteStatus.Saving
+                _uiState.update {
+                    it.copy(
+                        noteStatus =
+                            if (noteState.text.trim().ifBlank { null } == savedNote) {
+                                NoteStatus.Saved
+                            } else {
+                                NoteStatus.Saving
+                            },
+                    )
                 }
             }
-            .onFailure {
-                Log.e(TAG, "Failed to update note", it)
+            .onFailure { e ->
+                Log.e(TAG, "Failed to update note", e)
                 savedNote = previous
-                _noteStatus.update { NoteStatus.Idle }
+                _uiState.update { it.copy(noteStatus = NoteStatus.Idle) }
                 _event.trySend(
                     Event.ShowMessage(UiText.StringResource(R.string.note_save_failed)),
                 )

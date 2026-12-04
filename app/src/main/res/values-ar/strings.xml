@@ -223,6 +223,7 @@
     <string name="network_detail_settings">إعدادات الشبكة</string>
     <string name="network_detail_history">السجل</string>
     <string name="note_save_failed">فشل حفظ الملاحظة</string>
+    <string name="network_settings_save_failed">فشل حفظ إعدادات الشبكة</string>
     <string name="note_saving">جارٍ الحفظ…</string>
     <string name="note_saved">تم الحفظ</string>
 

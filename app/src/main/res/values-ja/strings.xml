@@ -218,6 +218,7 @@
     <string name="network_detail_settings">ネットワーク設定</string>
     <string name="network_detail_history">履歴</string>
     <string name="note_save_failed">メモの保存に失敗しました</string>
+    <string name="network_settings_save_failed">ネットワーク設定の保存に失敗しました</string>
     <string name="note_saving">保存中…</string>
     <string name="note_saved">保存しました</string>
 

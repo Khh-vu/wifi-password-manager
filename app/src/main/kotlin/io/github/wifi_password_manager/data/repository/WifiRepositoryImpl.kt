@@ -5,11 +5,13 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.net.wifi.WifiConfigurationHidden
 import android.net.wifi.WifiInfo
 import android.os.Build
 import android.os.Process
 import android.util.Log
 import androidx.core.content.getSystemService
+import dev.rikka.tools.refine.Refine
 import io.github.wifi_password_manager.data.datasource.wifi.CachedWifiDataSourceImpl
 import io.github.wifi_password_manager.data.datasource.wifi.RootWifiDataSourceImpl
 import io.github.wifi_password_manager.data.datasource.wifi.ShizukuUserServiceWifiDataSourceImpl
@@ -29,6 +31,7 @@ import io.github.wifi_password_manager.domain.repository.WifiRepository
 import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.manager.SystemApiErrorReporter
 import io.github.wifi_password_manager.manager.isSystemApiMismatch
+import kotlin.collections.map
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -222,6 +225,14 @@ class WifiRepositoryImpl(
             .map { entities -> entities.map { it.toDomain() } }
             .distinctUntilChanged()
 
+    override fun getNetworkFlow(network: WifiNetwork): Flow<WifiNetwork?> {
+        val entity = network.toEntity()
+        return wifiNetworkDao
+            .getNetworkByKeys(entity.ssid, entity.securityTypes, entity.password)
+            .map { it?.toDomain() }
+            .distinctUntilChanged()
+    }
+
     override suspend fun getAllNetworksList(): List<WifiNetwork> {
         return wifiNetworkDao.getAllNetworksList().map { it.toDomain() }
     }
@@ -286,6 +297,33 @@ class WifiRepositoryImpl(
                     .flatMap { it.copy(existInSystem = false).toWifiConfigurations() }
                     .map { source.save(it) }
                     .all { it }
+            }
+        refresh()
+        return saved
+    }
+
+    override suspend fun updateNetwork(network: WifiNetwork): Boolean {
+        if (!privilegedManager.currentMode.hasPrivilegedAccess) return false
+        val saved =
+            withDataSource(false) { source ->
+                val configs =
+                    source.getPrivilegedConfiguredNetworks().filter { config ->
+                        val saved = WifiNetwork.fromWifiConfiguration(config)
+                        saved.ssid == network.ssid &&
+                            saved.securityType.any { it in network.securityType } &&
+                            saved.password == network.password
+                    }
+                configs.isNotEmpty() &&
+                    configs
+                        .map { config ->
+                            val hiddenConfig = Refine.unsafeCast<WifiConfigurationHidden>(config)
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                                hiddenConfig.allowAutojoin = network.autojoin
+                            }
+                            hiddenConfig.hiddenSSID = network.hidden
+                            source.save(Refine.unsafeCast(hiddenConfig))
+                        }
+                        .all { it }
             }
         refresh()
         return saved

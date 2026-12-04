@@ -109,7 +109,7 @@ fun NetworkDetailView(
             DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale)
         }
 
-    val network = state.network
+    val network = state.shown
     var showQr by retain { mutableStateOf(false) }
     var showForgetConfirm by retain { mutableStateOf(false) }
 
@@ -291,14 +291,29 @@ fun NetworkDetailView(
             }
 
             item {
+                val canEdit = network.existInSystem && !state.isCacheMode
                 GroupedSection(
                     imageVector = Tune,
                     title = stringResource(R.string.network_detail_settings),
                 ) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         ListItem(
+                            onClick = {
+                                onAction(
+                                    NetworkDetailViewModel.Action.AutojoinToggled(
+                                        !network.autojoin,
+                                    ),
+                                )
+                            },
+                            enabled = canEdit,
                             trailingContent = {
-                                Switch(checked = network.autojoin, onCheckedChange = null)
+                                Switch(
+                                    checked = network.autojoin,
+                                    onCheckedChange = {
+                                        onAction(NetworkDetailViewModel.Action.AutojoinToggled(it))
+                                    },
+                                    enabled = canEdit,
+                                )
                             },
                             shapes = UiConfig.listItemShapes(),
                             colors = UiConfig.listItemColors(),
@@ -322,8 +337,18 @@ fun NetworkDetailView(
                     GroupedSectionItemDivider()
 
                     ListItem(
+                        onClick = {
+                            onAction(NetworkDetailViewModel.Action.HiddenToggled(!network.hidden))
+                        },
+                        enabled = canEdit,
                         trailingContent = {
-                            Switch(checked = network.hidden, onCheckedChange = null)
+                            Switch(
+                                checked = network.hidden,
+                                onCheckedChange = {
+                                    onAction(NetworkDetailViewModel.Action.HiddenToggled(it))
+                                },
+                                enabled = canEdit,
+                            )
                         },
                         shapes = UiConfig.listItemShapes(),
                         colors = UiConfig.listItemColors(),

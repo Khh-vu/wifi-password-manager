@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
@@ -30,6 +32,7 @@ fun GroupedSection(
     modifier: Modifier = Modifier,
     imageVector: ImageVector,
     title: String,
+    trailingContent: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier = modifier) {
@@ -48,6 +51,8 @@ fun GroupedSection(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                 )
+                Spacer(modifier = Modifier.weight(1f))
+                trailingContent()
             }
         }
 
@@ -65,6 +70,24 @@ fun GroupedSectionItemDivider(modifier: Modifier = Modifier) {
 @PreviewWrapper(ThemeWrapper::class)
 private fun GroupedSectionPreview() {
     GroupedSection(imageVector = Info, title = LoremIpsum(2).values.joinToString(" ")) {
+        repeat(4) {
+            ListItem(supportingContent = { Text(text = LoremIpsum(10).values.joinToString(" ")) }) {
+                Text(text = LoremIpsum(5).values.joinToString(" "))
+            }
+            GroupedSectionItemDivider()
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+@PreviewWrapper(ThemeWrapper::class)
+private fun GroupedSectionWithTrailingPreview() {
+    GroupedSection(
+        imageVector = Info,
+        title = LoremIpsum(2).values.joinToString(" "),
+        trailingContent = { Text(text = LoremIpsum(1).values.joinToString(" ")) },
+    ) {
         repeat(4) {
             ListItem(supportingContent = { Text(text = LoremIpsum(10).values.joinToString(" ")) }) {
                 Text(text = LoremIpsum(5).values.joinToString(" "))
