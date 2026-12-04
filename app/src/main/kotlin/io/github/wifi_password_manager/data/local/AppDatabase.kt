@@ -20,14 +20,14 @@ import io.github.wifi_password_manager.data.local.entity.WifiNetworkFtsEntity
             AutoMigration(3, 4),
             AutoMigration(4, 5),
             AutoMigration(5, 6),
-            AutoMigration(6, 7, spec = AppDatabase.RebuildFtsSpec::class),
+            AutoMigration(6, 7, spec = AppDatabase.Migration6To7Spec::class),
             AutoMigration(7, 8, spec = AppDatabase.Migration7To8Spec::class),
         ],
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun wifiNetworkDao(): WifiNetworkDao
 
-    class RebuildFtsSpec : AutoMigrationSpec {
+    class Migration6To7Spec : AutoMigrationSpec {
         override suspend fun onPostMigrate(connection: SQLiteConnection) {
             connection.execSQL(
                 "INSERT INTO `wifi_networks_fts`(`wifi_networks_fts`) VALUES('rebuild')",
