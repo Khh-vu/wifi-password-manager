@@ -17,8 +17,10 @@ import com.topjohnwu.superuser.ipc.RootService
 import dev.rikka.tools.refine.Refine
 import io.github.wifi_password_manager.IWifiRootService
 import io.github.wifi_password_manager.ipc.WifiConfigurationParcel
+import io.github.wifi_password_manager.manager.isSystemApiMismatch
 import io.github.wifi_password_manager.services.WiFiRootService
 import io.github.wifi_password_manager.utils.awaitAction
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
@@ -192,10 +194,22 @@ open class RootWifiDataSourceImpl(context: Context) : WifiDataSource {
 
     @RequiresApi(Build.VERSION_CODES.R)
     private suspend fun setAutoJoin(service: IWifiRootService, config: WifiConfiguration) {
-        val saved = getPrivilegedConfiguredNetworks().findSaved(config) ?: return
-        service.allowAutojoin(
-            saved.networkId,
-            Refine.unsafeCast<WifiConfigurationHidden>(config).allowAutojoin,
-        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return
+        try {
+            val netId =
+                config.networkId.takeIf { it != -1 }
+                    ?: getPrivilegedConfiguredNetworks().findSaved(config)?.networkId
+            if (netId == null) {
+                Log.w(TAG, "${config.SSID} not found, cannot set auto-join")
+                return
+            }
+            service.allowAutojoin(
+                netId,
+                Refine.unsafeCast<WifiConfigurationHidden>(config).allowAutojoin,
+            )
+        } catch (e: Exception) {
+            if (e is CancellationException || e.isSystemApiMismatch) throw e
+            Log.e(TAG, "Failed to set auto-join for ${config.SSID}", e)
+        }
     }
 }

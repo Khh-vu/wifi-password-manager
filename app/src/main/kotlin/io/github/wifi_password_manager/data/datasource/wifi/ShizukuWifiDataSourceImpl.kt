@@ -15,9 +15,11 @@ import android.os.Process
 import android.util.Log
 import androidx.annotation.RequiresApi
 import dev.rikka.tools.refine.Refine
+import io.github.wifi_password_manager.manager.isSystemApiMismatch
 import io.github.wifi_password_manager.utils.WifiManagerHelper
 import io.github.wifi_password_manager.utils.awaitAction
 import io.github.wifi_password_manager.utils.hasShizukuPermission
+import kotlin.coroutines.cancellation.CancellationException
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuBinderWrapper
 import rikka.shizuku.SystemServiceHelper
@@ -231,10 +233,22 @@ class ShizukuWifiDataSourceImpl(private val context: Context) : WifiDataSource {
 
     @RequiresApi(Build.VERSION_CODES.R)
     private suspend fun setAutoJoin(config: WifiConfiguration) {
-        val saved = getPrivilegedConfiguredNetworks().findSaved(config) ?: return
-        wifiManager.allowAutojoin(
-            saved.networkId,
-            Refine.unsafeCast<WifiConfigurationHidden>(config).allowAutojoin,
-        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return
+        try {
+            val netId =
+                config.networkId.takeIf { it != -1 }
+                    ?: getPrivilegedConfiguredNetworks().findSaved(config)?.networkId
+            if (netId == null) {
+                Log.w(TAG, "${config.SSID} not found, cannot set auto-join")
+                return
+            }
+            wifiManager.allowAutojoin(
+                netId,
+                Refine.unsafeCast<WifiConfigurationHidden>(config).allowAutojoin,
+            )
+        } catch (e: Exception) {
+            if (e is CancellationException || e.isSystemApiMismatch) throw e
+            Log.e(TAG, "Failed to set auto-join for ${config.SSID}", e)
+        }
     }
 }
