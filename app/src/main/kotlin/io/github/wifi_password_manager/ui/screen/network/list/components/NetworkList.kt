@@ -27,6 +27,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
+import androidx.window.core.layout.WindowSizeClass
 import com.composeunstyled.Thumb
 import com.composeunstyled.ThumbVisibility
 import com.composeunstyled.UnstyledVerticalScrollbar
@@ -35,7 +36,6 @@ import io.github.wifi_password_manager.domain.model.WifiConnectionStatus
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
-import io.github.wifi_password_manager.utils.DeviceConfiguration
 import io.github.wifi_password_manager.utils.MOCK
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -51,18 +51,20 @@ fun NetworkList(
     onAction: (NetworkListViewModel.Action) -> Unit,
 ) {
     val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
-    val deviceConfiguration = DeviceConfiguration.fromWindowSizeClass(windowSizeClass)
-    val isMobile = deviceConfiguration == DeviceConfiguration.MOBILE_PORTRAIT
-    val spacing = if (isMobile) 12.dp else 16.dp
+    val isCompact =
+        !windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
+    val spacing = if (isCompact) 12.dp else 16.dp
 
     val scrollbarState = rememberScrollbarState(gridState)
 
     Box(modifier = modifier) {
         LazyVerticalGrid(
             columns =
-                when (deviceConfiguration) {
-                    DeviceConfiguration.MOBILE_PORTRAIT -> GridCells.Fixed(1)
-                    DeviceConfiguration.TABLET_PORTRAIT -> GridCells.Fixed(2)
+                when {
+                    isCompact -> GridCells.Fixed(1)
+                    !windowSizeClass.isWidthAtLeastBreakpoint(
+                        WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND,
+                    ) -> GridCells.Fixed(2)
                     else -> GridCells.Adaptive(400.dp)
                 },
             state = gridState,
@@ -79,7 +81,7 @@ fun NetworkList(
                     network = network,
                     connectionStatus = connectionStatus,
                     isCacheMode = isCacheMode,
-                    expanded = !isMobile,
+                    expanded = !isCompact,
                     onAction = onAction,
                 )
             }
