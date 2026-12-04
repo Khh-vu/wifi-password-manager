@@ -4,12 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButtonShapes
+import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +25,7 @@ import io.github.wifi_password_manager.ui.icons.Delete
 import io.github.wifi_password_manager.ui.icons.QrCode2
 import io.github.wifi_password_manager.ui.icons.Wifi
 import io.github.wifi_password_manager.ui.screen.network.detail.NetworkDetailViewModel
+import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 
 @Composable
@@ -37,15 +38,11 @@ fun NetworkActions(
     onShowQr: () -> Unit,
     onAction: (NetworkDetailViewModel.Action) -> Unit,
 ) {
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-    ) {
+    Row(modifier = modifier) {
         if (!isCacheMode) {
             ActionButton(
                 modifier = Modifier.weight(1f),
                 onClick = onForget,
-                shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
                 imageVector = Delete,
                 label = stringResource(R.string.forget_action),
             )
@@ -59,7 +56,6 @@ fun NetworkActions(
                     }
                 },
                 enabled = !isConnecting,
-                shapes = ButtonGroupDefaults.connectedMiddleButtonShapes(),
                 imageVector = if (connected) Close else Wifi,
                 label =
                     stringResource(
@@ -71,12 +67,6 @@ fun NetworkActions(
         ActionButton(
             modifier = Modifier.weight(1f),
             onClick = onShowQr,
-            shapes =
-                if (isCacheMode) {
-                    ButtonGroupDefaults.connectedMiddleButtonShapes()
-                } else {
-                    ButtonGroupDefaults.connectedTrailingButtonShapes()
-                },
             imageVector = QrCode2,
             label = stringResource(R.string.share),
         )
@@ -84,37 +74,35 @@ fun NetworkActions(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ActionButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
     enabled: Boolean = true,
-    shapes: ToggleButtonShapes,
     imageVector: ImageVector,
     label: String,
 ) {
-    FilledTonalButton(
-        onClick = onClick,
+    Column(
         modifier = modifier,
-        enabled = enabled,
-        shapes =
-            ButtonDefaults.shapes(
-                shape = shapes.shape,
-                pressedShape = shapes.pressedShape,
-            ),
-        contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Icon(imageVector = imageVector, contentDescription = null)
-            Text(
-                text = label,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        TooltipIconButton(
+            modifier = Modifier.size(width = 72.dp, height = 56.dp),
+            onClick = onClick,
+            enabled = enabled,
+            colors = IconButtonDefaults.filledTonalIconButtonColors(),
+            imageVector = imageVector,
+            tooltip = label,
+            positioning = TooltipAnchorPosition.Above,
+        )
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

@@ -9,6 +9,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
@@ -50,7 +51,6 @@ import io.github.wifi_password_manager.ui.shared.GroupedSectionItemDivider
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 import io.github.wifi_password_manager.ui.theme.isDark
 import io.github.wifi_password_manager.utils.label
-import io.github.wifi_password_manager.utils.plus
 
 @Composable
 fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Unit) {

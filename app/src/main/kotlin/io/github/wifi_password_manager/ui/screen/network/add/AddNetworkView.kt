@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -67,7 +68,6 @@ import io.github.wifi_password_manager.ui.shared.ChipGroup
 import io.github.wifi_password_manager.ui.shared.ExpansionItem
 import io.github.wifi_password_manager.ui.shared.PasswordTextField
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
-import io.github.wifi_password_manager.utils.plus
 import kotlin.random.Random
 
 @Composable

@@ -2,6 +2,7 @@ package io.github.wifi_password_manager.ui.screen.integration
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Scaffold
@@ -21,7 +22,6 @@ import io.github.wifi_password_manager.receivers.ExportWifiReceiver
 import io.github.wifi_password_manager.ui.screen.integration.components.SetupInfoField
 import io.github.wifi_password_manager.ui.shared.BackButton
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
-import io.github.wifi_password_manager.utils.plus
 
 @Composable
 fun ExportWifiSetupView() {
