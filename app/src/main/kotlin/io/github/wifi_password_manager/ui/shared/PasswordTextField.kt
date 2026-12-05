@@ -21,10 +21,11 @@ import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.compose.ui.tooling.preview.datasource.LoremIpsum
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.ui.icons.Visibility
 import io.github.wifi_password_manager.ui.icons.VisibilityOff
-import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
+import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,7 +33,7 @@ fun PasswordTextField(
     modifier: Modifier = Modifier,
     state: TextFieldState,
     isError: Boolean = false,
-    errorText: String = stringResource(R.string.password_required),
+    errorText: String = "",
     onKeyboardAction: KeyboardActionHandler? = null,
 ) {
     var isObfuscated by retain { mutableStateOf(false) }
@@ -64,7 +65,18 @@ fun PasswordTextField(
 
 @PreviewLightDark
 @Composable
-@PreviewWrapper(SurfaceWrapper::class)
+@PreviewWrapper(ThemeWrapper::class)
 private fun PasswordTextFieldPreview() {
     PasswordTextField(state = rememberTextFieldState())
+}
+
+@PreviewLightDark
+@Composable
+@PreviewWrapper(ThemeWrapper::class)
+private fun ErrorPasswordTextFieldPreview() {
+    PasswordTextField(
+        state = rememberTextFieldState(),
+        isError = true,
+        errorText = LoremIpsum(5).values.joinToString(" "),
+    )
 }
