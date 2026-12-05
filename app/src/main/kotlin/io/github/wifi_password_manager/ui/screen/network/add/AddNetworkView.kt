@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -54,7 +53,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -274,16 +272,18 @@ fun AddNetworkView(
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             ListItem(
-                                modifier =
-                                    Modifier.toggleable(
-                                        value = state.hidden,
-                                        role = Role.Switch,
-                                        onValueChange = {
+                                onClick = {
+                                    onAction(
+                                        AddNetworkViewModel.Action.HiddenToggled(!state.hidden),
+                                    )
+                                },
+                                trailingContent = {
+                                    Switch(
+                                        checked = state.hidden,
+                                        onCheckedChange = {
                                             onAction(AddNetworkViewModel.Action.HiddenToggled(it))
                                         },
-                                    ),
-                                trailingContent = {
-                                    Switch(checked = state.hidden, onCheckedChange = null)
+                                    )
                                 },
                                 contentPadding = PaddingValues.Zero,
                                 shapes = UiConfig.listItemShapes(),
