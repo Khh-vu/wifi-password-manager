@@ -21,6 +21,8 @@
     <string name="search_tooltip">Поиск</string>
     <string name="open_settings">Открыть настройки</string>
     <string name="share">Поделиться</string>
+    <string name="export_label">Экспорт</string>
+    <string name="import_label">Импорт</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">Развернуть</string>
@@ -176,7 +178,6 @@
     <string name="import_action">Импортировать сети</string>
     <string name="import_password_title">Введите пароль</string>
     <string name="import_password_description">Этот файл зашифрован. Введите пароль для расшифровки.</string>
-    <string name="import_mode_title">Импортировать в</string>
     <string name="import_to_device_description">Сохранить сети на устройстве. Другие пароли для той же сети останутся в приложении.</string>
     <string name="import_to_app_description">Хранить сети в приложении. Устройство не изменяется.</string>
     <string name="no_network_to_import">Сети для импорта не найдены</string>
@@ -192,9 +193,7 @@
     <string name="export_action">Экспортировать сети</string>
     <string name="export_format">Формат</string>
     <string name="encrypt_export">Зашифровать экспорт</string>
-    <string name="export_option_plain">Обычный (JSON)</string>
     <string name="export_option_plain_description">Форматированный JSON. Легко читать и редактировать</string>
-    <string name="export_option_compressed">Сжатый (GZip)</string>
     <string name="export_option_compressed_description">JSON сжатый GZip. Меньший размер файла</string>
     <string name="export_networks_success">Сети успешно экспортированы</string>
     <string name="export_networks_failed">Ошибка при экспорте сетей</string>
@@ -317,7 +316,6 @@
         <item quantity="many">Методов: %d</item>
         <item quantity="other">Методов: %d</item>
     </plurals>
-    <string name="export_methods_action">Экспорт</string>
     <string name="export_methods_success">Методы успешно экспортированы</string>
     <string name="export_methods_failed">Ошибка при экспорте методов</string>
 

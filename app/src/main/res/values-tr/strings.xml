@@ -21,6 +21,8 @@
     <string name="search_tooltip">Ara</string>
     <string name="open_settings">Ayarlar\'ı Aç</string>
     <string name="share">Paylaş</string>
+    <string name="export_label">Dışa Aktar</string>
+    <string name="import_label">İçe Aktar</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">Genişlet</string>
@@ -174,7 +176,6 @@
     <string name="import_action">Ağları içe aktar</string>
     <string name="import_password_title">Parolayı girin</string>
     <string name="import_password_description">Bu dosya şifrelenmiştir. Şifreyi çözmek için parolayı girin.</string>
-    <string name="import_mode_title">İçe aktarma hedefi</string>
     <string name="import_to_device_description">Ağları cihaza kaydet. Aynı ağın diğer parolaları uygulamada kalır.</string>
     <string name="import_to_app_description">Ağları uygulamada tut. Cihaz değiştirilmez.</string>
     <string name="no_network_to_import">İçe aktarılacak ağ bulunamadı</string>
@@ -190,9 +191,7 @@
     <string name="export_action">Ağları dışa aktar</string>
     <string name="export_format">Biçim</string>
     <string name="encrypt_export">Dışa aktarmayı şifrele</string>
-    <string name="export_option_plain">Düz (JSON)</string>
     <string name="export_option_plain_description">Güzel biçimlendirilmiş JSON. Okuması ve düzenlemesi kolay</string>
-    <string name="export_option_compressed">Sıkıştırılmış (GZip)</string>
     <string name="export_option_compressed_description">GZip sıkıştırılmış JSON. Daha küçük dosya boyutu</string>
     <string name="export_networks_success">Ağlar başarıyla dışa aktarıldı</string>
     <string name="export_networks_failed">Ağları dışa aktarma başarısız</string>
@@ -313,7 +312,6 @@
         <item quantity="one">%d metot</item>
         <item quantity="other">%d metot</item>
     </plurals>
-    <string name="export_methods_action">Dışa Aktar</string>
     <string name="export_methods_success">Metotlar başarıyla dışa aktarıldı</string>
     <string name="export_methods_failed">Metotları dışa aktarma başarısız</string>
 

@@ -145,11 +145,11 @@ fun MethodInspectorView(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 modifier = if (searchAtBottom) Modifier else Modifier.imePadding(),
-                text = { Text(text = stringResource(R.string.export_methods_action)) },
+                text = { Text(text = stringResource(R.string.export_label)) },
                 icon = {
                     Icon(
                         imageVector = Download,
-                        contentDescription = stringResource(R.string.export_methods_action),
+                        contentDescription = stringResource(R.string.export_label),
                     )
                 },
                 onClick = { onAction(MethodInspectorViewModel.Action.ExportMethods) },

@@ -72,7 +72,7 @@ fun ImportPasswordDialog(
                 },
                 shapes = ButtonDefaults.shapes(),
             ) {
-                Text(text = stringResource(R.string.ok))
+                Text(text = stringResource(R.string.import_label))
             }
         },
         dismissButton = {

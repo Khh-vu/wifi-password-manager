@@ -27,7 +27,7 @@ fun ImportOptionDialog(
     AlertDialog(
         modifier = modifier,
         onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(R.string.import_mode_title)) },
+        title = { Text(text = stringResource(R.string.import_action)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),

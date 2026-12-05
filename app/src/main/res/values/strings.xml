@@ -21,6 +21,8 @@
     <string name="search_tooltip">Search</string>
     <string name="open_settings">Open Settings</string>
     <string name="share">Share</string>
+    <string name="export_label">Export</string>
+    <string name="import_label">Import</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">Expand</string>
@@ -176,7 +178,6 @@
     <string name="import_action">Import networks</string>
     <string name="import_password_title">Enter Password</string>
     <string name="import_password_description">This file is encrypted. Enter the password to decrypt it.</string>
-    <string name="import_mode_title">Import to</string>
     <string name="import_to_device_description">Save networks to the device. Other passwords for the same network stay in the app.</string>
     <string name="import_to_app_description">Keep networks in the app. The device is not changed.</string>
     <string name="no_network_to_import">No networks found to import</string>
@@ -192,9 +193,9 @@
     <string name="export_action">Export networks</string>
     <string name="export_format">Format</string>
     <string name="encrypt_export">Encrypt export</string>
-    <string name="export_option_plain">Plain (JSON)</string>
+    <string name="export_option_plain" translatable="false">JSON</string>
     <string name="export_option_plain_description">Pretty-printed JSON. Easy to read and edit</string>
-    <string name="export_option_compressed">Compressed (GZip)</string>
+    <string name="export_option_compressed" translatable="false">GZip</string>
     <string name="export_option_compressed_description">GZip compressed JSON. Smaller file size</string>
     <string name="export_networks_success">Exported networks successfully</string>
     <string name="export_networks_failed">Failed to export networks</string>
@@ -315,7 +316,6 @@
         <item quantity="one">%d Method</item>
         <item quantity="other">%d Methods</item>
     </plurals>
-    <string name="export_methods_action">Export</string>
     <string name="export_methods_success">Methods exported successfully</string>
     <string name="export_methods_failed">Failed to export methods</string>
 

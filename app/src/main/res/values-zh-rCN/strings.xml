@@ -21,6 +21,8 @@
     <string name="search_tooltip">搜索</string>
     <string name="open_settings">打开设置</string>
     <string name="share">分享</string>
+    <string name="export_label">导出</string>
+    <string name="import_label">导入</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">展开</string>
@@ -173,7 +175,6 @@
     <string name="import_action">导入网络</string>
     <string name="import_password_title">输入密码</string>
     <string name="import_password_description">此文件已加密。请输入密码以解密。</string>
-    <string name="import_mode_title">导入到</string>
     <string name="import_to_device_description">将网络保存到设备。同一网络的其他密码会保留在应用内。</string>
     <string name="import_to_app_description">仅在应用内保存网络，不更改设备。</string>
     <string name="no_network_to_import">未找到可导入的网络</string>
@@ -189,9 +190,7 @@
     <string name="export_action">导出网络</string>
     <string name="export_format">格式</string>
     <string name="encrypt_export">加密导出</string>
-    <string name="export_option_plain">纯文本 (JSON)</string>
     <string name="export_option_plain_description">格式化输出的 JSON，便于阅读和编辑</string>
-    <string name="export_option_compressed">压缩 (GZip)</string>
     <string name="export_option_compressed_description">GZip 压缩的 JSON，文件体积更小</string>
     <string name="export_networks_success">网络导出成功</string>
     <string name="export_networks_failed">网络导出失败</string>
@@ -311,7 +310,6 @@
     <plurals name="method_inspector_title">
         <item quantity="other">%d 个方法</item>
     </plurals>
-    <string name="export_methods_action">导出</string>
     <string name="export_methods_success">方法导出成功</string>
     <string name="export_methods_failed">方法导出失败</string>
 

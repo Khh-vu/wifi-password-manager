@@ -21,6 +21,8 @@
     <string name="search_tooltip">検索</string>
     <string name="open_settings">設定を開く</string>
     <string name="share">共有</string>
+    <string name="export_label">エクスポート</string>
+    <string name="import_label">インポート</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">展開</string>
@@ -173,7 +175,6 @@
     <string name="import_action">ネットワークをインポート</string>
     <string name="import_password_title">パスワードを入力</string>
     <string name="import_password_description">このファイルは暗号化されています。復号するためにパスワードを入力してください。</string>
-    <string name="import_mode_title">インポート先</string>
     <string name="import_to_device_description">ネットワークを端末に保存します。同じネットワークの他のパスワードはアプリ内に残ります。</string>
     <string name="import_to_app_description">ネットワークをアプリ内に保存します。端末は変更されません。</string>
     <string name="no_network_to_import">インポートするネットワークが見つかりません</string>
@@ -189,9 +190,7 @@
     <string name="export_action">ネットワークをエクスポート</string>
     <string name="export_format">フォーマット</string>
     <string name="encrypt_export">エクスポートを暗号化</string>
-    <string name="export_option_plain">プレーン（JSON）</string>
     <string name="export_option_plain_description">整形済みJSON。読みやすく編集しやすい</string>
-    <string name="export_option_compressed">圧縮（GZip）</string>
     <string name="export_option_compressed_description">GZip圧縮されたJSON。ファイルサイズが小さい</string>
     <string name="export_networks_success">ネットワークをエクスポートしました</string>
     <string name="export_networks_failed">ネットワークのエクスポートに失敗しました</string>
@@ -311,7 +310,6 @@
     <plurals name="method_inspector_title">
         <item quantity="other">%d件のメソッド</item>
     </plurals>
-    <string name="export_methods_action">エクスポート</string>
     <string name="export_methods_success">メソッドをエクスポートしました</string>
     <string name="export_methods_failed">メソッドのエクスポートに失敗しました</string>
 

@@ -21,6 +21,8 @@
     <string name="search_tooltip">بحث</string>
     <string name="open_settings">فتح الإعدادات</string>
     <string name="share">مشاركة</string>
+    <string name="export_label">تصدير</string>
+    <string name="import_label">استيراد</string>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">توسيع</string>
@@ -178,7 +180,6 @@
     <string name="import_action">استيراد الشبكات</string>
     <string name="import_password_title">إدخال كلمة المرور</string>
     <string name="import_password_description">هذا الملف مشفر. أدخل كلمة المرور لفك تشفيره.</string>
-    <string name="import_mode_title">الاستيراد إلى</string>
     <string name="import_to_device_description">حفظ الشبكات على الجهاز. تبقى كلمات المرور الأخرى للشبكة نفسها في التطبيق.</string>
     <string name="import_to_app_description">الاحتفاظ بالشبكات في التطبيق. لا يتم تغيير الجهاز.</string>
     <string name="no_network_to_import">لم يتم العثور على شبكات لاستيرادها</string>
@@ -194,9 +195,7 @@
     <string name="export_action">تصدير الشبكات</string>
     <string name="export_format">التنسيق</string>
     <string name="encrypt_export">تشفير التصدير</string>
-    <string name="export_option_plain">عادي (JSON)</string>
     <string name="export_option_plain_description">تنسيق JSON مرتب. سهل القراءة والتعديل</string>
-    <string name="export_option_compressed">مضغوط (GZip)</string>
     <string name="export_option_compressed_description">ملف JSON مضغوط بصيغة GZip. حجم ملف أصغر</string>
     <string name="export_networks_success">تم تصدير الشبكات بنجاح</string>
     <string name="export_networks_failed">فشل تصدير الشبكات</string>
@@ -321,7 +320,6 @@
         <item quantity="many">%d دالة</item>
         <item quantity="other">%d دالة</item>
     </plurals>
-    <string name="export_methods_action">تصدير</string>
     <string name="export_methods_success">تم تصدير الدوال بنجاح</string>
     <string name="export_methods_failed">فشل تصدير الدوال</string>
 
