@@ -12,8 +12,6 @@ interface WifiRepository {
 
     fun getAllNetworks(query: String): Flow<List<WifiNetwork>>
 
-    fun getNetworkFlow(network: WifiNetwork): Flow<WifiNetwork?>
-
     suspend fun getAllNetworksList(): List<WifiNetwork>
 
     suspend fun getNetworkCount(): Int

@@ -12,6 +12,7 @@ import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.domain.repository.WifiRepository
 import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.utils.UiText
+import io.github.wifi_password_manager.utils.groupBySsidAndPassword
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
@@ -79,7 +80,7 @@ class NetworkDetailViewModel(
     sealed interface Event {
         data class ShowMessage(val message: UiText) : Event
 
-        data object NavigateBack : Event
+        data object Close : Event
     }
 
     private val _uiState = MutableStateFlow(State(network))
@@ -89,16 +90,24 @@ class NetworkDetailViewModel(
                 ui.copy(isCacheMode = !mode.hasPrivilegedAccess)
             }
             .stateIn(
-                viewModelScope,
-                SharingStarted.WhileSubscribed(5.seconds),
-                State(network, isCacheMode = !privilegedManager.currentMode.hasPrivilegedAccess),
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5.seconds),
+                initialValue =
+                    State(
+                        network,
+                        isCacheMode = !privilegedManager.currentMode.hasPrivilegedAccess,
+                    ),
             )
 
     val connectionInfo =
         combine(_uiState, wifiRepository.getConnectionInfoFlow()) { ui, info ->
                 info?.takeIf { ui.network.existInSystem && ui.network.networkId == it.networkId }
             }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), null)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5.seconds),
+                initialValue = null,
+            )
 
     val noteState = TextFieldState(network.note.orEmpty())
 
@@ -112,18 +121,22 @@ class NetworkDetailViewModel(
 
     init {
         viewModelScope.launch {
-            wifiRepository.getNetworkFlow(network).collect { network ->
-                if (network == null) {
-                    _event.send(Event.NavigateBack)
+            wifiRepository.getAllNetworks().collect { networks ->
+                val live =
+                    networks.groupBySsidAndPassword().find {
+                        it.ssid == network.ssid && it.password == network.password
+                    }
+                if (live == null) {
+                    _event.send(Event.Close)
                     return@collect
                 }
 
-                _uiState.update { it.copy(network = network) }
+                _uiState.update { it.copy(network = live) }
 
-                if (network.note != savedNote) {
+                if (live.note != savedNote) {
                     val dirty = noteState.text.toString().trim().ifBlank { null } != savedNote
-                    savedNote = network.note
-                    if (!dirty) noteState.edit { replace(0, length, network.note.orEmpty()) }
+                    savedNote = live.note
+                    if (!dirty) noteState.edit { replace(0, length, live.note.orEmpty()) }
                 }
             }
         }
@@ -234,7 +247,7 @@ class NetworkDetailViewModel(
             _event.send(
                 Event.ShowMessage(UiText.StringResource(R.string.forgot_message, network.ssid)),
             )
-            _event.send(Event.NavigateBack)
+            _event.send(Event.Close)
         }
     }
 

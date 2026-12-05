@@ -225,14 +225,6 @@ class WifiRepositoryImpl(
             .map { entities -> entities.map { it.toDomain() } }
             .distinctUntilChanged()
 
-    override fun getNetworkFlow(network: WifiNetwork): Flow<WifiNetwork?> {
-        val entity = network.toEntity()
-        return wifiNetworkDao
-            .getNetworkByKeys(entity.ssid, entity.securityTypes, entity.password)
-            .map { it?.toDomain() }
-            .distinctUntilChanged()
-    }
-
     override suspend fun getAllNetworksList(): List<WifiNetwork> {
         return wifiNetworkDao.getAllNetworksList().map { it.toDomain() }
     }

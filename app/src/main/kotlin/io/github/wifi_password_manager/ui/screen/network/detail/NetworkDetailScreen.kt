@@ -34,8 +34,8 @@ fun NetworkDetailScreen(network: WifiNetwork) {
                 context.toast(event.message.asString(resources))
             }
 
-            is NetworkDetailViewModel.Event.NavigateBack -> {
-                navBackStack.removeIf { it is Route.NetworkDetailScreen }
+            is NetworkDetailViewModel.Event.Close -> {
+                navBackStack.removeAll { it is Route.NetworkDetailScreen }
             }
         }
     }

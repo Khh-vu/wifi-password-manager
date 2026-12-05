@@ -137,7 +137,9 @@ fun NetworkDetailView(
                 actions = {
                     if (!LocalBackButtonVisibility.current) {
                         TooltipIconButton(
-                            onClick = { navBackStack.removeIf { it is Route.NetworkDetailScreen } },
+                            onClick = {
+                                navBackStack.removeAll { it is Route.NetworkDetailScreen }
+                            },
                             imageVector = Close,
                             tooltip = stringResource(R.string.close),
                             positioning = TooltipAnchorPosition.Below,

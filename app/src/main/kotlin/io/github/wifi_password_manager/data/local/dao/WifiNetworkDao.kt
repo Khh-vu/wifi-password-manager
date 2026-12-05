@@ -27,15 +27,6 @@ interface WifiNetworkDao {
     )
     fun getAllNetworks(query: String): Flow<List<WifiNetworkEntity>>
 
-    @Query(
-        "SELECT * FROM wifi_networks WHERE ssid = :ssid AND securityTypes = :securityTypes AND password = :password",
-    )
-    fun getNetworkByKeys(
-        ssid: String,
-        securityTypes: String,
-        password: String,
-    ): Flow<WifiNetworkEntity?>
-
     @Query("SELECT * FROM wifi_networks ORDER BY ssid ASC")
     suspend fun getAllNetworksList(): List<WifiNetworkEntity>
 
