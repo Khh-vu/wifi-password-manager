@@ -254,11 +254,12 @@
     <string name="pure_black_theme_title">ピュアブラックテーマ</string>
     <string name="pure_black_theme_description">ダークテーマで純黒の背景を使用</string>
     <string name="bottom_search_bar_title">下部の検索バー</string>
-    <string name="search_bar_at_bottom_description">キーボードの上に検索バーを表示</string>
+    <string name="search_bar_at_bottom_description">検索バーを画面下部に移動します</string>
 
     <!-- Settings: Security -->
     <string name="app_lock_title">アプリロック</string>
     <string name="app_lock_description">アプリを開く際に画面ロックを要求する</string>
+    <string name="app_lock_unavailable_description">使用するには画面ロックを設定してください</string>
     <string name="app_lock_disable_title">アプリロックを無効にするために認証する</string>
     <string name="app_lock_enable_title">アプリロックを有効にするために認証する</string>
     <string name="lock_screen_required_title">画面ロックが必要</string>
@@ -275,13 +276,13 @@
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">パスワードをプレーンテキストで表示</string>
     <string name="plaintext_passwords_description">WiFiパスワードをプレーンテキストで表示します</string>
-    <string name="require_secure_screen">セキュア画面が必要</string>
+    <string name="require_secure_screen">使用するにはセキュア画面をオンにしてください</string>
     <string name="auto_persist_ephemeral_networks_title">一時ネットワークを自動保存</string>
-    <string name="auto_persist_ephemeral_networks_description">切断後に削除される一時ネットワークを自動的に保存します（切断が発生することがあります）</string>
+    <string name="auto_persist_ephemeral_networks_description">一時ネットワークを保存し、切断後も削除されないようにします。切断が発生することがあります。</string>
     <string name="auto_sync_networks_title">ネットワークリストを自動更新</string>
-    <string name="auto_sync_networks_description">システムの保存済みネットワークでアプリ内のリストをバックグラウンドで定期的に更新します（バッテリー消費が増えます）</string>
+    <string name="auto_sync_networks_description">システムの保存済みネットワークとバックグラウンドで同期します。バッテリー消費が増えます。</string>
     <string name="allow_cache_mode_title">キャッシュモードを許可</string>
-    <string name="allow_cache_mode_description">Shizukuまたはrootなしでアプリを実行できます。特権機能は無効になり、WiFiデータはキャッシュから読み込まれます。</string>
+    <string name="allow_cache_mode_description">Shizukuやrootなしで実行します。キャッシュされたWiFiデータを表示し、特権機能は無効になります。</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">接続中のWiFiを表示</string>
@@ -300,7 +301,6 @@
     <string name="source_code_title">ソースコード</string>
     <string name="version_title">バージョン</string>
     <string name="build_type_title">ビルドタイプ</string>
-    <string name="about_device">デバイスについて</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">セットアップ情報</string>

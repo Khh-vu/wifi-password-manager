@@ -2,10 +2,12 @@ package io.github.wifi_password_manager.ui.screen.locktimeout
 
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -19,9 +21,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import io.github.wifi_password_manager.R
+import io.github.wifi_password_manager.navigation.LocalBackButtonVisibility
+import io.github.wifi_password_manager.navigation.LocalNavBackStack
+import io.github.wifi_password_manager.navigation.Route
 import io.github.wifi_password_manager.ui.UiConfig
+import io.github.wifi_password_manager.ui.icons.Close
 import io.github.wifi_password_manager.ui.screen.locktimeout.components.CustomLockTimeoutDialog
 import io.github.wifi_password_manager.ui.shared.BackButton
+import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 import io.github.wifi_password_manager.utils.label
 import kotlin.random.Random
@@ -42,8 +49,10 @@ private val presets =
         Duration.INFINITE,
     )
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LockTimeoutView(lockTimeout: Duration, onLockTimeoutChange: (Duration) -> Unit) {
+    val navBackStack = LocalNavBackStack.current
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     var showDialog by retain { mutableStateOf(false) }
 
@@ -51,8 +60,24 @@ fun LockTimeoutView(lockTimeout: Duration, onLockTimeoutChange: (Duration) -> Un
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                navigationIcon = { BackButton() },
+                navigationIcon = {
+                    if (LocalBackButtonVisibility.current) {
+                        BackButton(
+                            onClick = { navBackStack.removeAll { it is Route.SettingDetail } },
+                        )
+                    }
+                },
                 title = { Text(text = stringResource(R.string.lock_timeout_title)) },
+                actions = {
+                    if (!LocalBackButtonVisibility.current) {
+                        TooltipIconButton(
+                            onClick = { navBackStack.removeAll { it is Route.SettingDetail } },
+                            imageVector = Close,
+                            tooltip = stringResource(R.string.close),
+                            positioning = TooltipAnchorPosition.Below,
+                        )
+                    }
+                },
                 scrollBehavior = scrollBehavior,
             )
         },

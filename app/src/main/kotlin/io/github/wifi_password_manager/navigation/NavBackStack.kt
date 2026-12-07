@@ -39,3 +39,13 @@ fun NavBackStack<NavKey>.openNetworkDetail(network: WifiNetwork) {
     removeAll { it is Route.NetworkDetailScreen }
     add(Route.NetworkDetailScreen(network))
 }
+
+fun NavBackStack<NavKey>.openSettingDetail(route: Route.SettingDetail) {
+    removeAll { it is Route.SettingDetail }
+    add(route)
+}
+
+fun NavBackStack<NavKey>.closeSetting() {
+    removeAll { it is Route.SettingDetail }
+    removeLastOrNull()
+}

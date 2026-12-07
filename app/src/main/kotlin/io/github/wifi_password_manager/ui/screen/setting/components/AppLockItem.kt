@@ -89,7 +89,15 @@ fun AppLockItem(
     ListItem(
         modifier = modifier,
         onClick = { if (isAvailable) handleToggle() else showDialog = true },
-        supportingContent = { Text(text = stringResource(R.string.app_lock_description)) },
+        supportingContent = {
+            Text(
+                text =
+                    stringResource(
+                        if (isAvailable) R.string.app_lock_description
+                        else R.string.app_lock_unavailable_description,
+                    ),
+            )
+        },
         trailingContent = {
             AppSwitch(
                 checked = appLockEnabled && isAvailable,

@@ -77,6 +77,7 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
         )
     val sceneStrategy =
         remember(listDetailStrategy) { DetailOnlyListDetailSceneStrategy(listDetailStrategy) }
+    val settingDetailPane = DetailOnlyListDetailSceneStrategy.detailPane(Route.SettingScreen)
 
     CompositionLocalProvider(
         LocalBackButtonVisibility provides (directive.maxHorizontalPartitions == 1),
@@ -106,11 +107,22 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
                             NetworkDetailScreen(network = it.network)
                         }
                         entry<Route.AddNetworkScreen> { AddNetworkScreen() }
-                        entry<Route.SettingScreen> { SettingScreen() }
-                        entry<Route.LockTimeoutScreen> { LockTimeoutScreen() }
-                        entry<Route.LicenseScreen> { LicenseView() }
-                        entry<Route.ExportWifiSetupScreen> { ExportWifiSetupView() }
-                        entry<Route.IWifiManagerMethodInspectorScreen> {
+
+                        entry<Route.SettingScreen>(
+                            metadata = ListDetailSceneStrategy.listPane(Route.SettingScreen),
+                        ) {
+                            SettingScreen()
+                        }
+                        entry<Route.LockTimeoutScreen>(metadata = settingDetailPane) {
+                            LockTimeoutScreen()
+                        }
+                        entry<Route.LicenseScreen>(metadata = settingDetailPane) { LicenseView() }
+                        entry<Route.ExportWifiSetupScreen>(metadata = settingDetailPane) {
+                            ExportWifiSetupView()
+                        }
+                        entry<Route.IWifiManagerMethodInspectorScreen>(
+                            metadata = settingDetailPane,
+                        ) {
                             MethodInspectorScreen(IWifiManager::class)
                         }
                     },

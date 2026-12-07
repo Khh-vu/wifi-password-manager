@@ -258,12 +258,13 @@
     <string name="material_you_title">Material You</string>
     <string name="pure_black_theme_title">Pure black theme</string>
     <string name="pure_black_theme_description">Use pure black background for dark theme</string>
-    <string name="bottom_search_bar_title">Bottom search bar</string>
-    <string name="search_bar_at_bottom_description">Show the search bar above the keyboard</string>
+    <string name="bottom_search_bar_title">Bottom Search Bar</string>
+    <string name="search_bar_at_bottom_description">Move the search bar to the bottom of the screen</string>
 
     <!-- Settings: Security -->
     <string name="app_lock_title">App Lock</string>
     <string name="app_lock_description">Require screen lock to open the app</string>
+    <string name="app_lock_unavailable_description">Set up a screen lock to use this</string>
     <string name="app_lock_disable_title">Authenticate to disable App Lock</string>
     <string name="app_lock_enable_title">Authenticate to enable App Lock</string>
     <string name="lock_screen_required_title">Lock Screen Required</string>
@@ -280,16 +281,16 @@
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">Show Plaintext Passwords</string>
     <string name="plaintext_passwords_description">Display WiFi passwords in plaintext</string>
-    <string name="require_secure_screen">Secure Screen Required</string>
-    <string name="auto_persist_ephemeral_networks_title">Auto persist ephemeral networks</string>
-    <string name="auto_persist_ephemeral_networks_description">Automatically save temporary networks that would otherwise be forgotten after disconnecting (may cause disconnects)</string>
-    <string name="auto_sync_networks_title">Auto update network list</string>
-    <string name="auto_sync_networks_description">Periodically update the app\'s list from the system\'s saved networks in the background (uses more battery)</string>
-    <string name="allow_cache_mode_title">Allow cache mode</string>
-    <string name="allow_cache_mode_description">Allow the app to run without Shizuku or root. Privileged functionalities will be disabled and WiFi data will be read from cache.</string>
+    <string name="require_secure_screen">Turn on Secure Screen to use this</string>
+    <string name="auto_persist_ephemeral_networks_title">Auto Persist Ephemeral Networks</string>
+    <string name="auto_persist_ephemeral_networks_description">Save temporary networks so they aren\'t forgotten after disconnecting. May cause disconnects.</string>
+    <string name="auto_sync_networks_title">Auto Update Network List</string>
+    <string name="auto_sync_networks_description">Sync with the system\'s saved networks in the background. Uses more battery.</string>
+    <string name="allow_cache_mode_title">Allow Cache Mode</string>
+    <string name="allow_cache_mode_description">Run without Shizuku or root. Shows cached WiFi data and disables privileged features.</string>
 
     <!-- Settings: Connected WiFi Info -->
-    <string name="show_connected_wifi">Show Connected Wifi</string>
+    <string name="show_connected_wifi">Show Connected WiFi</string>
     <string name="connected_wifi_active">Active</string>
     <string name="connected_wifi_active_with_access">Active (using %1$s access)</string>
     <string name="location_permission_required">Location permission required</string>
@@ -305,7 +306,6 @@
     <string name="source_code_title">Source Code</string>
     <string name="version_title">Version</string>
     <string name="build_type_title">Build Type</string>
-    <string name="about_device">About device</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">Setup Information</string>

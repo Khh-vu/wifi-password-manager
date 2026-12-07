@@ -255,11 +255,12 @@
     <string name="pure_black_theme_title">Saf siyah tema</string>
     <string name="pure_black_theme_description">Koyu temada saf siyah arka plan kullan</string>
     <string name="bottom_search_bar_title">Alt arama çubuğu</string>
-    <string name="search_bar_at_bottom_description">Arama çubuğunu klavyenin üstünde göster</string>
+    <string name="search_bar_at_bottom_description">Arama çubuğunu ekranın altına taşı</string>
 
     <!-- Settings: Security -->
     <string name="app_lock_title">Uygulamayı Kilitle</string>
     <string name="app_lock_description">Uygulamayı açmak için ekran kilidi gereklidir</string>
+    <string name="app_lock_unavailable_description">Kullanmak için bir ekran kilidi ayarlayın</string>
     <string name="app_lock_disable_title">Uygulama Kilidini devre dışı bırakmak için kimlik doğrulaması yapın</string>
     <string name="app_lock_enable_title">Uygulama Kilidini etkinleştirmek için kimlik doğrulaması yapın</string>
     <string name="lock_screen_required_title">Kilit Ekranı Gerekli</string>
@@ -276,13 +277,13 @@
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">Düz Metin Şifreleri Göster</string>
     <string name="plaintext_passwords_description">WiFi şifrelerini düz metin şeklinde görüntüle</string>
-    <string name="require_secure_screen">Güvenli Ekran Gereklidir</string>
+    <string name="require_secure_screen">Kullanmak için Güvenli Ekranı açın</string>
     <string name="auto_persist_ephemeral_networks_title">Geçici ağları otomatik hatırla</string>
-    <string name="auto_persist_ephemeral_networks_description">Bağlantı kesildikten sonra unutulabilecek geçici ağları otomatik olarak kaydedin (bağlantı kesintilerine neden olabilir)</string>
+    <string name="auto_persist_ephemeral_networks_description">Geçici ağları bağlantı kesildikten sonra unutulmamaları için kaydet. Bağlantı kesintilerine neden olabilir.</string>
     <string name="auto_sync_networks_title">Ağ listesini otomatik güncelle</string>
-    <string name="auto_sync_networks_description">Uygulamadaki listeyi sistemin kayıtlı ağlarıyla arka planda düzenli olarak güncelleyin (daha fazla pil harcar)</string>
+    <string name="auto_sync_networks_description">Sistemin kayıtlı ağlarıyla arka planda eşitle. Daha fazla pil harcar.</string>
     <string name="allow_cache_mode_title">Önbellek moduna izin ver</string>
-    <string name="allow_cache_mode_description">Uygulamanın Shizuku veya root erişimi olmadan çalışmasına izin verir. Ayrıcalıklı işlevler devre dışı bırakılacak ve WiFi verileri önbellekten okunacaktır.</string>
+    <string name="allow_cache_mode_description">Shizuku veya root olmadan çalış. Önbellekteki WiFi verilerini gösterir ve ayrıcalıklı işlevleri devre dışı bırakır.</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">Bağlı WiFi\'ı Göster</string>
@@ -301,7 +302,6 @@
     <string name="source_code_title">Kaynak Kodu</string>
     <string name="version_title">Sürüm</string>
     <string name="build_type_title">Yapı Türü</string>
-    <string name="about_device">Cihaz hakkında</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">Kurulum Bilgisi</string>

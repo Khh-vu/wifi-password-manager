@@ -1,6 +1,5 @@
 package io.github.wifi_password_manager.ui.screen.setting.components
 
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -16,20 +15,18 @@ fun PlaintextPasswordsItem(
     value: Boolean,
     onValueChange: (Boolean) -> Unit,
 ) {
-    val overlineContent =
-        @Composable {
-            Text(
-                text = stringResource(R.string.require_secure_screen),
-                color = ListItemDefaults.contentColor,
-            )
-        }
     SwitchListItem(
         checked = value,
         onCheckedChange = onValueChange,
         enabled = enabled,
-        overlineContent = overlineContent.takeUnless { enabled },
         supportingContent = {
-            Text(text = stringResource(R.string.plaintext_passwords_description))
+            Text(
+                text =
+                    stringResource(
+                        if (enabled) R.string.plaintext_passwords_description
+                        else R.string.require_secure_screen,
+                    ),
+            )
         },
     ) {
         Text(text = stringResource(R.string.plaintext_passwords_title))

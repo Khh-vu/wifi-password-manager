@@ -259,11 +259,12 @@
     <string name="pure_black_theme_title">سمة سوداء خالصة</string>
     <string name="pure_black_theme_description">استخدام خلفية سوداء خالصة للسمة الداكنة</string>
     <string name="bottom_search_bar_title">شريط البحث السفلي</string>
-    <string name="search_bar_at_bottom_description">عرض شريط البحث فوق لوحة المفاتيح</string>
+    <string name="search_bar_at_bottom_description">نقل شريط البحث إلى أسفل الشاشة</string>
 
     <!-- Settings: Security -->
     <string name="app_lock_title">قفل التطبيق</string>
     <string name="app_lock_description">طلب قفل الشاشة لفتح التطبيق</string>
+    <string name="app_lock_unavailable_description">قم بإعداد قفل الشاشة لاستخدام هذا الخيار</string>
     <string name="app_lock_disable_title">قم بالمصادقة لتعطيل قفل التطبيق</string>
     <string name="app_lock_enable_title">قم بالمصادقة لتمكين قفل التطبيق</string>
     <string name="lock_screen_required_title">مطلوب قفل الشاشة</string>
@@ -280,13 +281,13 @@
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">إظهار كلمات المرور كنص عادي</string>
     <string name="plaintext_passwords_description">عرض كلمات مرور WiFi كنص عادي</string>
-    <string name="require_secure_screen">مطلوب شاشة آمنة</string>
+    <string name="require_secure_screen">فعّل الشاشة الآمنة لاستخدام هذا الخيار</string>
     <string name="auto_persist_ephemeral_networks_title">حفظ الشبكات المؤقتة تلقائياً</string>
-    <string name="auto_persist_ephemeral_networks_description">حفظ الشبكات المؤقتة تلقائياً والتي سيتم نسيانها خلاف ذلك بعد قطع الاتصال (قد يتسبب ذلك في انقطاع الاتصال)</string>
+    <string name="auto_persist_ephemeral_networks_description">حفظ الشبكات المؤقتة حتى لا يتم نسيانها بعد قطع الاتصال. قد يتسبب في انقطاع الاتصال.</string>
     <string name="auto_sync_networks_title">تحديث قائمة الشبكات تلقائياً</string>
-    <string name="auto_sync_networks_description">تحديث قائمة التطبيق دورياً من الشبكات المحفوظة في النظام في الخلفية (يستهلك المزيد من البطارية)</string>
+    <string name="auto_sync_networks_description">المزامنة مع الشبكات المحفوظة في النظام في الخلفية. يستهلك المزيد من البطارية.</string>
     <string name="allow_cache_mode_title">السماح بوضع التخزين المؤقت</string>
-    <string name="allow_cache_mode_description">السماح للتطبيق بالعمل بدون Shizuku أو Root. سيتم تعطيل الوظائف التي تتطلب صلاحيات متقدمة وستتم قراءة بيانات WiFi من ذاكرة التخزين المؤقت.</string>
+    <string name="allow_cache_mode_description">التشغيل بدون Shizuku أو Root. يعرض بيانات WiFi المخزنة مؤقتاً ويعطّل الوظائف التي تتطلب صلاحيات متقدمة.</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">إظهار شبكة WiFi المتصلة</string>
@@ -305,7 +306,6 @@
     <string name="source_code_title">كود المصدر</string>
     <string name="version_title">الإصدار</string>
     <string name="build_type_title">نوع البناء</string>
-    <string name="about_device">حول الجهاز</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">معلومات الإعداد</string>

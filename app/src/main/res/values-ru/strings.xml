@@ -257,11 +257,12 @@
     <string name="pure_black_theme_title">Чёрная тема</string>
     <string name="pure_black_theme_description">Использовать чисто чёрный фон в тёмной теме</string>
     <string name="bottom_search_bar_title">Нижняя строка поиска</string>
-    <string name="search_bar_at_bottom_description">Показывать строку поиска над клавиатурой</string>
+    <string name="search_bar_at_bottom_description">Переместить строку поиска в нижнюю часть экрана</string>
 
     <!-- Settings: Security -->
     <string name="app_lock_title">Блокировка приложения</string>
     <string name="app_lock_description">Запрашивать блокировку экрана при входе</string>
+    <string name="app_lock_unavailable_description">Настройте блокировку экрана, чтобы использовать эту функцию</string>
     <string name="app_lock_disable_title">Подтвердите личность для отключения блокировки</string>
     <string name="app_lock_enable_title">Подтвердите личность для включения блокировки</string>
     <string name="lock_screen_required_title">Требуется блокировка экрана</string>
@@ -278,13 +279,13 @@
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">Показывать пароли в открытом виде</string>
     <string name="plaintext_passwords_description">Отображать пароли WiFi в открытом виде</string>
-    <string name="require_secure_screen">Требуется защита экрана</string>
+    <string name="require_secure_screen">Включите защиту экрана, чтобы использовать эту функцию</string>
     <string name="auto_persist_ephemeral_networks_title">Автосохранение временных сетей</string>
-    <string name="auto_persist_ephemeral_networks_description">Автоматически сохранять временные сети, которые иначе были бы забыты после отключения (может вызвать разрывы соединения)</string>
+    <string name="auto_persist_ephemeral_networks_description">Сохранять временные сети, чтобы они не забывались после отключения. Может вызывать разрывы соединения.</string>
     <string name="auto_sync_networks_title">Автообновление списка сетей</string>
-    <string name="auto_sync_networks_description">Периодически обновлять список в приложении по сохранённым сетям системы в фоне (увеличивает расход батареи)</string>
+    <string name="auto_sync_networks_description">Синхронизировать с сохранёнными сетями системы в фоне. Увеличивает расход батареи.</string>
     <string name="allow_cache_mode_title">Разрешить режим кэширования</string>
-    <string name="allow_cache_mode_description">Разрешите приложению работать без Shizuku или root-прав. Привилегированные функции будут отключены, а данные WiFi будут считываться из кэша.</string>
+    <string name="allow_cache_mode_description">Работа без Shizuku или root. Показывает данные WiFi из кэша, привилегированные функции отключены.</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">Показать подключённый WiFi</string>
@@ -303,7 +304,6 @@
     <string name="source_code_title">Исходный код</string>
     <string name="version_title">Версия</string>
     <string name="build_type_title">Тип сборки</string>
-    <string name="about_device">Об устройстве</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">Информация о настройке</string>

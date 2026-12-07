@@ -8,17 +8,19 @@ import kotlinx.serialization.Serializable
 sealed interface Route : NavKey {
     @Serializable data object NetworkListScreen : Route, NavKey
 
-    @Serializable data object SettingScreen : Route, NavKey
-
-    @Serializable data object LockTimeoutScreen : Route, NavKey
-
-    @Serializable data object LicenseScreen : Route, NavKey
-
     @Serializable data class NetworkDetailScreen(val network: WifiNetwork) : Route, NavKey
 
     @Serializable data object AddNetworkScreen : Route, NavKey
 
-    @Serializable data object ExportWifiSetupScreen : Route, NavKey
+    @Serializable data object SettingScreen : Route, NavKey
 
-    @Serializable data object IWifiManagerMethodInspectorScreen : Route, NavKey
+    @Serializable sealed interface SettingDetail : Route
+
+    @Serializable data object LockTimeoutScreen : SettingDetail, NavKey
+
+    @Serializable data object LicenseScreen : SettingDetail, NavKey
+
+    @Serializable data object ExportWifiSetupScreen : SettingDetail, NavKey
+
+    @Serializable data object IWifiManagerMethodInspectorScreen : SettingDetail, NavKey
 }

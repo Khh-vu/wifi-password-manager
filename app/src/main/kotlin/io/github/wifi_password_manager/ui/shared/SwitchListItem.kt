@@ -24,7 +24,6 @@ fun SwitchListItem(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     enabled: Boolean = true,
-    overlineContent: @Composable (() -> Unit)? = null,
     supportingContent: @Composable (() -> Unit)? = null,
     contentPadding: PaddingValues = ListItemDefaults.ContentPadding,
     content: @Composable () -> Unit,
@@ -37,7 +36,6 @@ fun SwitchListItem(
             },
         onClick = { onCheckedChange(!checked) },
         enabled = enabled,
-        overlineContent = overlineContent,
         supportingContent = supportingContent,
         trailingContent = {
             AppSwitch(checked = checked, onCheckedChange = null, enabled = enabled)

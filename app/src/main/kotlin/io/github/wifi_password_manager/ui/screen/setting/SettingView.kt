@@ -9,33 +9,41 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.plus
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
+import androidx.window.core.layout.WindowSizeClass
 import io.github.wifi_password_manager.BuildConfig
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.PrivilegedMode
 import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.Route
+import io.github.wifi_password_manager.navigation.closeSetting
+import io.github.wifi_password_manager.navigation.openSettingDetail
 import io.github.wifi_password_manager.ui.LocalSettings
 import io.github.wifi_password_manager.ui.UiConfig
 import io.github.wifi_password_manager.ui.icons.BugReport
 import io.github.wifi_password_manager.ui.icons.Info
 import io.github.wifi_password_manager.ui.icons.IntegrationInstructions
-import io.github.wifi_password_manager.ui.icons.Language
+import io.github.wifi_password_manager.ui.icons.OpenInNew
 import io.github.wifi_password_manager.ui.icons.Palette
 import io.github.wifi_password_manager.ui.icons.Security
 import io.github.wifi_password_manager.ui.icons.Tune
@@ -59,39 +67,38 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
     val settings = LocalSettings.current
 
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    val sectionModifier =
+        Modifier.widthIn(max = WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND.dp).fillMaxWidth()
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                navigationIcon = { BackButton() },
+                navigationIcon = { BackButton(onClick = navBackStack::closeSetting) },
                 title = { Text(text = stringResource(R.string.settings_title)) },
                 scrollBehavior = scrollBehavior,
             )
         },
     ) { innerPadding ->
         LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
             contentPadding = innerPadding + PaddingValues(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // Language Section
+            // Appearance Section
             item {
                 GroupedSection(
-                    imageVector = Language,
-                    title = stringResource(R.string.language_title),
+                    modifier = sectionModifier,
+                    imageVector = Palette,
+                    title = stringResource(R.string.appearance_section),
                 ) {
                     LanguageItem(language = settings.language) {
                         onAction(SettingViewModel.Action.UpdateLanguage(it))
                     }
-                }
-            }
 
-            // Appearance Section
-            item {
-                GroupedSection(
-                    imageVector = Palette,
-                    title = stringResource(R.string.appearance_section),
-                ) {
+                    GroupedSectionItemDivider()
+
                     ThemeModeItem(themeMode = settings.themeMode) {
                         onAction(SettingViewModel.Action.UpdateThemeMode(it))
                     }
@@ -153,6 +160,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
             // Security Section
             item {
                 GroupedSection(
+                    modifier = sectionModifier,
                     imageVector = Security,
                     title = stringResource(R.string.security_section),
                 ) {
@@ -170,7 +178,9 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                             GroupedSectionItemDivider()
 
                             ListItem(
-                                onClick = { navBackStack.add(Route.LockTimeoutScreen) },
+                                onClick = {
+                                    navBackStack.openSettingDetail(Route.LockTimeoutScreen)
+                                },
                                 supportingContent = {
                                     Text(text = stringResource(R.string.lock_timeout_description))
                                 },
@@ -212,6 +222,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
             // External Integration Section
             item {
                 GroupedSection(
+                    modifier = sectionModifier,
                     imageVector = IntegrationInstructions,
                     title = stringResource(R.string.external_integration_section),
                 ) {
@@ -238,7 +249,9 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                             GroupedSectionItemDivider()
 
                             ListItem(
-                                onClick = { navBackStack.add(Route.ExportWifiSetupScreen) },
+                                onClick = {
+                                    navBackStack.openSettingDetail(Route.ExportWifiSetupScreen)
+                                },
                                 shapes = UiConfig.listItemShapes(),
                                 colors = UiConfig.listItemColors(),
                             ) {
@@ -252,6 +265,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
             // Advanced Section
             item {
                 GroupedSection(
+                    modifier = sectionModifier,
                     imageVector = Tune,
                     title = stringResource(R.string.advanced_section),
                 ) {
@@ -306,30 +320,15 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                 }
             }
 
-            // Debugging Section
-            item {
-                GroupedSection(
-                    imageVector = BugReport,
-                    title = stringResource(R.string.debugging),
-                ) {
-                    ListItem(
-                        onClick = { navBackStack.add(Route.IWifiManagerMethodInspectorScreen) },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
-                    ) {
-                        Text(text = "IWifiManager Methods")
-                    }
-                }
-            }
-
             // About Section
             item {
                 GroupedSection(
+                    modifier = sectionModifier,
                     imageVector = Info,
                     title = stringResource(R.string.about_section),
                 ) {
                     ListItem(
-                        onClick = { navBackStack.add(Route.LicenseScreen) },
+                        onClick = { navBackStack.openSettingDetail(Route.LicenseScreen) },
                         supportingContent = {
                             Text(text = stringResource(R.string.license_description))
                         },
@@ -343,7 +342,16 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
 
                     ListItem(
                         onClick = { uriHandler.openUri(BuildConfig.SOURCE_CODE_URL) },
-                        supportingContent = { Text(text = BuildConfig.SOURCE_CODE_URL) },
+                        supportingContent = {
+                            Text(
+                                text = BuildConfig.SOURCE_CODE_URL.removePrefix("https://"),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        trailingContent = {
+                            Icon(imageVector = OpenInNew, contentDescription = null)
+                        },
                         shapes = UiConfig.listItemShapes(),
                         colors = UiConfig.listItemColors(),
                     ) {
@@ -369,24 +377,24 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                     ) {
                         Text(text = stringResource(R.string.build_type_title))
                     }
+                }
+            }
 
-                    GroupedSectionItemDivider()
-
+            // Debugging Section
+            item {
+                GroupedSection(
+                    modifier = sectionModifier,
+                    imageVector = BugReport,
+                    title = stringResource(R.string.debugging),
+                ) {
                     ListItem(
-                        supportingContent = {
-                            Column {
-                                Text(text = "Brand: ${Build.BRAND}")
-                                Text(text = "Model: ${Build.MODEL}")
-                                Text(text = "Manufacturer: ${Build.MANUFACTURER}")
-                                Text(
-                                    text =
-                                        "Android Version: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
-                                )
-                            }
+                        onClick = {
+                            navBackStack.openSettingDetail(Route.IWifiManagerMethodInspectorScreen)
                         },
+                        shapes = UiConfig.listItemShapes(),
                         colors = UiConfig.listItemColors(),
                     ) {
-                        Text(text = stringResource(R.string.about_device))
+                        Text(text = "IWifiManager Methods")
                     }
                 }
             }

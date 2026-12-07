@@ -254,11 +254,12 @@
     <string name="pure_black_theme_title">纯黑主题</string>
     <string name="pure_black_theme_description">在深色主题中使用纯黑背景</string>
     <string name="bottom_search_bar_title">底部搜索栏</string>
-    <string name="search_bar_at_bottom_description">在键盘上方显示搜索栏</string>
+    <string name="search_bar_at_bottom_description">将搜索栏移到屏幕底部</string>
 
     <!-- Settings: Security -->
     <string name="app_lock_title">应用锁定</string>
     <string name="app_lock_description">打开应用需要屏幕锁定</string>
+    <string name="app_lock_unavailable_description">设置屏幕锁定后才能使用</string>
     <string name="app_lock_disable_title">验证身份以禁用应用锁定</string>
     <string name="app_lock_enable_title">验证身份以启用应用锁定</string>
     <string name="lock_screen_required_title">需要屏幕锁定</string>
@@ -275,13 +276,13 @@
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">显示明文密码</string>
     <string name="plaintext_passwords_description">以明文显示 WiFi 密码</string>
-    <string name="require_secure_screen">需要安全屏幕</string>
+    <string name="require_secure_screen">开启安全屏幕后才能使用</string>
     <string name="auto_persist_ephemeral_networks_title">自动保留临时网络</string>
-    <string name="auto_persist_ephemeral_networks_description">自动保存临时网络，使其不会在断开连接后被忘记（可能导致断连）</string>
+    <string name="auto_persist_ephemeral_networks_description">保存临时网络，使其在断开连接后不会被忘记。可能导致断连。</string>
     <string name="auto_sync_networks_title">自动更新网络列表</string>
-    <string name="auto_sync_networks_description">在后台定期用系统已保存的网络更新应用内的列表（会增加耗电）</string>
+    <string name="auto_sync_networks_description">在后台与系统已保存的网络同步。会增加耗电。</string>
     <string name="allow_cache_mode_title">允许缓存模式</string>
-    <string name="allow_cache_mode_description">允许应用在无 Shizuku 或 root 权限时运行。特权功能将被禁用，WiFi 数据将从缓存中读取。</string>
+    <string name="allow_cache_mode_description">无需 Shizuku 或 root 即可运行。显示缓存的 WiFi 数据，并禁用特权功能。</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">显示已连接的 WiFi</string>
@@ -300,7 +301,6 @@
     <string name="source_code_title">源代码</string>
     <string name="version_title">版本</string>
     <string name="build_type_title">构建类型</string>
-    <string name="about_device">关于设备</string>
 
     <!-- Export WiFi Setup Screen -->
     <string name="export_wifi_setup_title">设置信息</string>

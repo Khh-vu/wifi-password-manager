@@ -54,7 +54,11 @@ import com.composeunstyled.Thumb
 import com.composeunstyled.UnstyledVerticalScrollbar
 import com.composeunstyled.rememberScrollbarState
 import io.github.wifi_password_manager.R
+import io.github.wifi_password_manager.navigation.LocalBackButtonVisibility
+import io.github.wifi_password_manager.navigation.LocalNavBackStack
+import io.github.wifi_password_manager.navigation.Route
 import io.github.wifi_password_manager.ui.LocalSettings
+import io.github.wifi_password_manager.ui.icons.Close
 import io.github.wifi_password_manager.ui.icons.Download
 import io.github.wifi_password_manager.ui.icons.Search
 import io.github.wifi_password_manager.ui.shared.BackButton
@@ -71,6 +75,7 @@ fun MethodInspectorView(
     searchState: TextFieldState,
     onAction: (MethodInspectorViewModel.Action) -> Unit,
 ) {
+    val navBackStack = LocalNavBackStack.current
     val searchAtBottom = LocalSettings.current.searchBarAtBottom
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
@@ -94,7 +99,15 @@ fun MethodInspectorView(
                     )
                 } else {
                     TopAppBar(
-                        navigationIcon = { BackButton() },
+                        navigationIcon = {
+                            if (LocalBackButtonVisibility.current) {
+                                BackButton(
+                                    onClick = {
+                                        navBackStack.removeAll { it is Route.SettingDetail }
+                                    },
+                                )
+                            }
+                        },
                         title = {
                             Text(
                                 text =
@@ -120,6 +133,16 @@ fun MethodInspectorView(
                                     },
                                     imageVector = Search,
                                     tooltip = stringResource(R.string.search_tooltip),
+                                    positioning = TooltipAnchorPosition.Below,
+                                )
+                            }
+                            if (!LocalBackButtonVisibility.current) {
+                                TooltipIconButton(
+                                    onClick = {
+                                        navBackStack.removeAll { it is Route.SettingDetail }
+                                    },
+                                    imageVector = Close,
+                                    tooltip = stringResource(R.string.close),
                                     positioning = TooltipAnchorPosition.Below,
                                 )
                             }

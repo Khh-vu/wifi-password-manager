@@ -18,7 +18,7 @@ class DetailOnlyListDetailSceneStrategy<T : Any>(private val delegate: ListDetai
     companion object {
         private const val DETAIL_KEY = "DetailOnlyListDetailSceneStrategy.detail"
 
-        fun detailPane(): Map<String, Any> =
-            ListDetailSceneStrategy.detailPane() + (DETAIL_KEY to true)
+        fun detailPane(sceneKey: Any = Unit): Map<String, Any> =
+            ListDetailSceneStrategy.detailPane(sceneKey) + (DETAIL_KEY to true)
     }
 }
