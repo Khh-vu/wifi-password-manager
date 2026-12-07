@@ -131,7 +131,11 @@ fun NetworkDetailView(
                 subtitle = { Text(text = network.securityLabel) },
                 navigationIcon = {
                     if (LocalBackButtonVisibility.current) {
-                        BackButton()
+                        BackButton(
+                            onClick = {
+                                navBackStack.removeAll { it is Route.NetworkDetailScreen }
+                            },
+                        )
                     }
                 },
                 actions = {
