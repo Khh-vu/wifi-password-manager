@@ -61,13 +61,13 @@ import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.ui.LocalSettings
 import io.github.wifi_password_manager.ui.icons.ArrowUpward
 import io.github.wifi_password_manager.ui.screen.network.list.components.ExportDialog
-import io.github.wifi_password_manager.ui.screen.network.list.components.ForgetAllDialog
 import io.github.wifi_password_manager.ui.screen.network.list.components.ImportOptionDialog
 import io.github.wifi_password_manager.ui.screen.network.list.components.ImportPasswordDialog
 import io.github.wifi_password_manager.ui.screen.network.list.components.NetworkList
 import io.github.wifi_password_manager.ui.screen.network.list.components.NetworkListToolbar
 import io.github.wifi_password_manager.ui.screen.network.list.components.NetworkListTopBar
 import io.github.wifi_password_manager.ui.screen.network.list.components.SortFilterButton
+import io.github.wifi_password_manager.ui.shared.ForgetAllDialog
 import io.github.wifi_password_manager.ui.shared.LoadingDialog
 import io.github.wifi_password_manager.ui.shared.SearchBar
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper

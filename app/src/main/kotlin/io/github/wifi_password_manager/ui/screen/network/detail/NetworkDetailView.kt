@@ -74,11 +74,11 @@ import io.github.wifi_password_manager.ui.icons.Tune
 import io.github.wifi_password_manager.ui.icons.Wifi
 import io.github.wifi_password_manager.ui.screen.network.detail.components.NetworkActions
 import io.github.wifi_password_manager.ui.shared.BackButton
+import io.github.wifi_password_manager.ui.shared.ForgetNetworkDialog
 import io.github.wifi_password_manager.ui.shared.GroupedSection
 import io.github.wifi_password_manager.ui.shared.GroupedSectionItemDivider
 import io.github.wifi_password_manager.ui.shared.PasswordItem
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
-import io.github.wifi_password_manager.ui.shared.WarningConfirmDialog
 import io.github.wifi_password_manager.ui.shared.WifiQRDialog
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 import io.github.wifi_password_manager.utils.MOCK
@@ -472,13 +472,12 @@ fun NetworkDetailView(
     }
 
     if (showForgetConfirm) {
-        WarningConfirmDialog(
-            title = stringResource(R.string.forget_confirmation_title),
-            message = stringResource(R.string.forget_confirmation_message, network.ssid),
+        ForgetNetworkDialog(
+            network = network,
             onDismiss = { showForgetConfirm = false },
             onConfirm = {
                 showForgetConfirm = false
-                onAction(NetworkDetailViewModel.Action.Forget)
+                onAction(NetworkDetailViewModel.Action.Forget(it))
             },
         )
     }

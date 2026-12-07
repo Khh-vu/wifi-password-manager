@@ -167,7 +167,7 @@ class NetworkListViewModel(
 
         data class Connect(val network: WifiNetwork) : Action
 
-        data class Forget(val network: WifiNetwork) : Action
+        data class Forget(val network: WifiNetwork, val removeFromApp: Boolean) : Action
 
         data object ImportNetworks : Action
 
@@ -300,7 +300,7 @@ class NetworkListViewModel(
             is Action.DeleteNote -> onDeleteNote(action.network)
             is Action.Disconnect -> onDisconnect()
             is Action.Connect -> onConnect(action.network)
-            is Action.Forget -> onForget(action.network)
+            is Action.Forget -> onForget(action.network, action.removeFromApp)
             is Action.ImportNetworks -> onImportNetworks()
             is Action.ChooseImportMode -> onChooseImportMode(action.toDevice)
             is Action.HideImportDialog -> onHideImportDialog()
@@ -397,9 +397,9 @@ class NetworkListViewModel(
         }
     }
 
-    private fun onForget(network: WifiNetwork) {
+    private fun onForget(network: WifiNetwork, removeFromApp: Boolean) {
         viewModelScope.launch {
-            wifiRepository.forgetNetwork(network)
+            wifiRepository.forgetNetwork(network, removeFromApp)
             _event.send(
                 Event.ShowMessage(UiText.StringResource(R.string.forgot_message, network.ssid)),
             )

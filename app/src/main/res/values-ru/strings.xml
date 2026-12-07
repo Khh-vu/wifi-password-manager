@@ -206,10 +206,13 @@
     <string name="forgot_message">Забыто: %1$s</string>
     <string name="forget_all_title">Забыть все сети</string>
     <string name="forget_all_confirmation_title">Забыть все сети?</string>
-    <string name="forget_all_confirmation_message">Это безвозвратно удалит все сохранённые сети WiFi с этого устройства. Это действие нельзя отменить.</string>
-    <string name="forget_all_clear_cache">Также удалить сети из кэша</string>
+    <string name="forget_all_removed_from_device">Все сохранённые сети Wi-Fi будут удалены с этого устройства. Это действие нельзя отменить.</string>
+    <string name="forget_all_removed_from_device_and_app">Все сохранённые сети Wi-Fi будут удалены с этого устройства и из приложения. Это действие нельзя отменить.</string>
+    <string name="also_remove_from_app">Также удалить из приложения</string>
     <string name="forget_confirmation_title">Забыть эту сеть?</string>
-    <string name="forget_confirmation_message">Это безвозвратно удалит сеть «%1$s» с этого устройства.</string>
+    <string name="forget_removed_from_device">Сеть «%1$s» будет удалена с этого устройства.</string>
+    <string name="forget_removed_from_device_and_app">Сеть «%1$s» будет удалена с этого устройства и из приложения.</string>
+    <string name="forget_removed_from_app">Сеть «%1$s» будет удалена из приложения.</string>
     <string name="forget_success">Все сети успешно удалены</string>
     <string name="forget_failed">Не удалось удалить все сети</string>
     <string name="no_network_to_forget">Сети для удаления не найдены</string>

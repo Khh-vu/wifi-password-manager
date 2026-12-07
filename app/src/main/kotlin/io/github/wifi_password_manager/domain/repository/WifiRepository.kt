@@ -18,7 +18,7 @@ interface WifiRepository {
 
     suspend fun refresh(): Boolean
 
-    suspend fun forgetNetwork(network: WifiNetwork)
+    suspend fun forgetNetwork(network: WifiNetwork, removeFromApp: Boolean)
 
     suspend fun forgetAll(clearCache: Boolean): Boolean
 

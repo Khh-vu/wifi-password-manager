@@ -203,10 +203,13 @@
     <string name="forgot_message">已忘记 %1$s</string>
     <string name="forget_all_title">忘记所有网络</string>
     <string name="forget_all_confirmation_title">忘记所有网络？</string>
-    <string name="forget_all_confirmation_message">此操作将从本设备永久移除所有已保存的 WiFi 网络。此操作不可撤销。</string>
-    <string name="forget_all_clear_cache">同时从缓存中移除网络</string>
+    <string name="forget_all_removed_from_device">所有已保存的 Wi-Fi 网络都将从本设备中移除。此操作无法撤销。</string>
+    <string name="forget_all_removed_from_device_and_app">所有已保存的 Wi-Fi 网络都将从本设备和应用中移除。此操作无法撤销。</string>
+    <string name="also_remove_from_app">同时从应用中移除</string>
     <string name="forget_confirmation_title">忘记此网络？</string>
-    <string name="forget_confirmation_message">此操作将从本设备永久移除“%1$s”。</string>
+    <string name="forget_removed_from_device">“%1$s”将从本设备中移除。</string>
+    <string name="forget_removed_from_device_and_app">“%1$s”将从本设备和应用中移除。</string>
+    <string name="forget_removed_from_app">“%1$s”将从应用中移除。</string>
     <string name="forget_success">已成功忘记所有网络</string>
     <string name="forget_failed">忘记所有网络失败</string>
     <string name="no_network_to_forget">未找到可忘记的网络</string>

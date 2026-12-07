@@ -70,7 +70,7 @@ class NetworkDetailViewModel(
 
         data object Disconnect : Action
 
-        data object Forget : Action
+        data class Forget(val removeFromApp: Boolean) : Action
 
         data class AutojoinToggled(val autojoin: Boolean) : Action
 
@@ -158,7 +158,7 @@ class NetworkDetailViewModel(
             is Action.SaveNote -> saveNote(noteState.text.toString())
             is Action.Connect -> onConnect()
             is Action.Disconnect -> onDisconnect()
-            is Action.Forget -> onForget()
+            is Action.Forget -> onForget(action.removeFromApp)
             is Action.AutojoinToggled -> updateNetwork { it.copy(autojoin = action.autojoin) }
             is Action.HiddenToggled -> updateNetwork { it.copy(hidden = action.hidden) }
         }
@@ -240,10 +240,10 @@ class NetworkDetailViewModel(
         }
     }
 
-    private fun onForget() {
+    private fun onForget(removeFromApp: Boolean) {
         val network = _uiState.value.network
         viewModelScope.launch {
-            wifiRepository.forgetNetwork(network)
+            wifiRepository.forgetNetwork(network, removeFromApp)
             _event.send(
                 Event.ShowMessage(UiText.StringResource(R.string.forgot_message, network.ssid)),
             )

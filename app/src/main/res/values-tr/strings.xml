@@ -204,10 +204,13 @@
     <string name="forgot_message">%1$s unutuldu</string>
     <string name="forget_all_title">Tüm ağları unut</string>
     <string name="forget_all_confirmation_title">Tüm ağlar unutulsun mu?</string>
-    <string name="forget_all_confirmation_message">Bu, cihazdaki tüm kayıtlı WiFi ağlarını kalıcı olarak silecektir. Bu işlem geri alınamaz.</string>
-    <string name="forget_all_clear_cache">Ağları önbellekten de kaldır</string>
+    <string name="forget_all_removed_from_device">Kayıtlı tüm Wi-Fi ağları bu cihazdan kaldırılacak. Bu işlem geri alınamaz.</string>
+    <string name="forget_all_removed_from_device_and_app">Kayıtlı tüm Wi-Fi ağları bu cihazdan ve uygulamadan kaldırılacak. Bu işlem geri alınamaz.</string>
+    <string name="also_remove_from_app">Uygulamadan da kaldır</string>
     <string name="forget_confirmation_title">Bu ağ unutulsun mu?</string>
-    <string name="forget_confirmation_message">Bu, cihazdaki \"%1$s\" ağını kalıcı olarak silecektir.</string>
+    <string name="forget_removed_from_device">\"%1$s\" bu cihazdan kaldırılacak.</string>
+    <string name="forget_removed_from_device_and_app">\"%1$s\" bu cihazdan ve uygulamadan kaldırılacak.</string>
+    <string name="forget_removed_from_app">\"%1$s\" uygulamadan kaldırılacak.</string>
     <string name="forget_success">Tüm ağlar başarıyla unutuldu</string>
     <string name="forget_failed">Tüm ağları unutma başarısız</string>
     <string name="no_network_to_forget">Unutulacak ağ bulunamadı</string>

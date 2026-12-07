@@ -208,10 +208,13 @@
     <string name="forgot_message">تم نسيان %1$s</string>
     <string name="forget_all_title">نسيان جميع الشبكات</string>
     <string name="forget_all_confirmation_title">نسيان جميع الشبكات؟</string>
-    <string name="forget_all_confirmation_message">سيؤدي هذا إلى إزالة جميع شبكات WiFi المحفوظة بشكل دائم من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</string>
-    <string name="forget_all_clear_cache">إزالة الشبكات من ذاكرة التخزين المؤقت أيضًا</string>
+    <string name="forget_all_removed_from_device">ستتم إزالة جميع شبكات Wi-Fi المحفوظة من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="forget_all_removed_from_device_and_app">ستتم إزالة جميع شبكات Wi-Fi المحفوظة من هذا الجهاز ومن التطبيق. لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="also_remove_from_app">الإزالة من التطبيق أيضًا</string>
     <string name="forget_confirmation_title">نسيان هذه الشبكة؟</string>
-    <string name="forget_confirmation_message">سيؤدي هذا إلى إزالة \"%1$s\" بشكل دائم من هذا الجهاز.</string>
+    <string name="forget_removed_from_device">ستتم إزالة \"%1$s\" من هذا الجهاز.</string>
+    <string name="forget_removed_from_device_and_app">ستتم إزالة \"%1$s\" من هذا الجهاز ومن التطبيق.</string>
+    <string name="forget_removed_from_app">ستتم إزالة \"%1$s\" من التطبيق.</string>
     <string name="forget_success">تم نسيان جميع الشبكات بنجاح</string>
     <string name="forget_failed">فشل نسيان جميع الشبكات</string>
     <string name="no_network_to_forget">لم يتم العثور على شبكات لنسيانها</string>

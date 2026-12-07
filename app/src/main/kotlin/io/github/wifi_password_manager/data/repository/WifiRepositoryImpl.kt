@@ -247,7 +247,7 @@ class WifiRepositoryImpl(
         }
     }
 
-    override suspend fun forgetNetwork(network: WifiNetwork) {
+    override suspend fun forgetNetwork(network: WifiNetwork, removeFromApp: Boolean) {
         withDataSource(Unit) { source ->
             source
                 .getPrivilegedConfiguredNetworks()
@@ -255,7 +255,7 @@ class WifiRepositoryImpl(
                 .filter { it.ssid == network.ssid && it.password == network.password }
                 .forEach { source.forget(it.networkId) }
         }
-        wifiNetworkDao.deleteNetwork(network.ssid, network.password)
+        if (removeFromApp) wifiNetworkDao.deleteNetwork(network.ssid, network.password)
         refresh()
     }
 

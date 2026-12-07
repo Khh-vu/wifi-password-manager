@@ -34,9 +34,9 @@ import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.openNetworkDetail
 import io.github.wifi_password_manager.ui.icons.MoreVert
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
+import io.github.wifi_password_manager.ui.shared.ForgetNetworkDialog
 import io.github.wifi_password_manager.ui.shared.PasswordItem
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
-import io.github.wifi_password_manager.ui.shared.WarningConfirmDialog
 import io.github.wifi_password_manager.ui.shared.WifiQRDialog
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
 import io.github.wifi_password_manager.utils.MOCK
@@ -115,13 +115,12 @@ fun WifiCard(
         }
 
         OptionState.ForgetConfirm -> {
-            WarningConfirmDialog(
-                title = stringResource(R.string.forget_confirmation_title),
-                message = stringResource(R.string.forget_confirmation_message, network.ssid),
+            ForgetNetworkDialog(
+                network = network,
                 onDismiss = { optionState = null },
                 onConfirm = {
                     optionState = null
-                    onAction(NetworkListViewModel.Action.Forget(network))
+                    onAction(NetworkListViewModel.Action.Forget(network, it))
                 },
             )
         }

@@ -203,10 +203,13 @@
     <string name="forgot_message">%1$s を削除しました</string>
     <string name="forget_all_title">すべてのネットワークを削除</string>
     <string name="forget_all_confirmation_title">すべてのネットワークを削除しますか？</string>
-    <string name="forget_all_confirmation_message">このデバイスから保存済みWiFiネットワークがすべて完全に削除されます。この操作は取り消せません。</string>
-    <string name="forget_all_clear_cache">キャッシュからもネットワークを削除</string>
+    <string name="forget_all_removed_from_device">保存済みのWi-Fiネットワークがすべてこのデバイスから削除されます。この操作は取り消せません。</string>
+    <string name="forget_all_removed_from_device_and_app">保存済みのWi-Fiネットワークがすべてこのデバイスとアプリから削除されます。この操作は取り消せません。</string>
+    <string name="also_remove_from_app">アプリからも削除</string>
     <string name="forget_confirmation_title">このネットワークを削除しますか？</string>
-    <string name="forget_confirmation_message">このデバイスから「%1$s」が完全に削除されます。</string>
+    <string name="forget_removed_from_device">「%1$s」はこのデバイスから削除されます。</string>
+    <string name="forget_removed_from_device_and_app">「%1$s」はこのデバイスとアプリから削除されます。</string>
+    <string name="forget_removed_from_app">「%1$s」はアプリから削除されます。</string>
     <string name="forget_success">すべてのネットワークを削除しました</string>
     <string name="forget_failed">すべてのネットワークの削除に失敗しました</string>
     <string name="no_network_to_forget">削除するネットワークが見つかりません</string>
