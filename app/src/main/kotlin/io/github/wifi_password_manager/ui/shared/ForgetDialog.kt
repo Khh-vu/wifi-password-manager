@@ -8,9 +8,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -25,7 +23,6 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.WifiNetwork
-import io.github.wifi_password_manager.ui.UiConfig
 import io.github.wifi_password_manager.ui.icons.Warning
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
 import io.github.wifi_password_manager.utils.MOCK
@@ -109,17 +106,10 @@ fun ForgetDialog(
                 )
 
                 if (removeFromAppMessage != null) {
-                    ListItem(
-                        onClick = { removeFromApp = !removeFromApp },
-                        trailingContent = {
-                            Switch(
-                                checked = removeFromApp,
-                                onCheckedChange = { removeFromApp = it },
-                            )
-                        },
+                    SwitchListItem(
+                        checked = removeFromApp,
+                        onCheckedChange = { removeFromApp = it },
                         contentPadding = PaddingValues.Zero,
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
                     ) {
                         Text(text = stringResource(R.string.also_remove_from_app))
                     }

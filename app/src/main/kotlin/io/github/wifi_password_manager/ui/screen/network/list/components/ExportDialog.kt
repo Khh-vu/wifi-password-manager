@@ -13,9 +13,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
@@ -32,9 +30,9 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.ExportOption
-import io.github.wifi_password_manager.ui.UiConfig
 import io.github.wifi_password_manager.ui.icons.Check
 import io.github.wifi_password_manager.ui.shared.PasswordTextField
+import io.github.wifi_password_manager.ui.shared.SwitchListItem
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
 
 @Composable
@@ -103,14 +101,10 @@ fun ExportDialog(
                     )
                 }
 
-                ListItem(
-                    onClick = { encrypted = !encrypted },
-                    trailingContent = {
-                        Switch(checked = encrypted, onCheckedChange = { encrypted = it })
-                    },
+                SwitchListItem(
+                    checked = encrypted,
+                    onCheckedChange = { encrypted = it },
                     contentPadding = PaddingValues.Zero,
-                    shapes = UiConfig.listItemShapes(),
-                    colors = UiConfig.listItemColors(),
                 ) {
                     Text(text = stringResource(R.string.encrypt_export))
                 }

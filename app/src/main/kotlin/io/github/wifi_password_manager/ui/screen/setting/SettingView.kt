@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -48,6 +47,7 @@ import io.github.wifi_password_manager.ui.screen.setting.components.ThemeModeIte
 import io.github.wifi_password_manager.ui.shared.BackButton
 import io.github.wifi_password_manager.ui.shared.GroupedSection
 import io.github.wifi_password_manager.ui.shared.GroupedSectionItemDivider
+import io.github.wifi_password_manager.ui.shared.SwitchListItem
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 import io.github.wifi_password_manager.ui.theme.isDark
 import io.github.wifi_password_manager.utils.label
@@ -99,24 +99,11 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         GroupedSectionItemDivider()
 
-                        ListItem(
-                            onClick = {
-                                onAction(
-                                    SettingViewModel.Action.ToggleMaterialYou(
-                                        !settings.useMaterialYou,
-                                    ),
-                                )
+                        SwitchListItem(
+                            checked = settings.useMaterialYou,
+                            onCheckedChange = {
+                                onAction(SettingViewModel.Action.ToggleMaterialYou(it))
                             },
-                            trailingContent = {
-                                Switch(
-                                    checked = settings.useMaterialYou,
-                                    onCheckedChange = {
-                                        onAction(SettingViewModel.Action.ToggleMaterialYou(it))
-                                    },
-                                )
-                            },
-                            shapes = UiConfig.listItemShapes(),
-                            colors = UiConfig.listItemColors(),
                         ) {
                             Text(text = stringResource(R.string.material_you_title))
                         }
@@ -130,13 +117,10 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         Column {
                             GroupedSectionItemDivider()
 
-                            ListItem(
-                                onClick = {
-                                    onAction(
-                                        SettingViewModel.Action.TogglePureBlackTheme(
-                                            !settings.pureBlackTheme,
-                                        ),
-                                    )
+                            SwitchListItem(
+                                checked = settings.pureBlackTheme,
+                                onCheckedChange = {
+                                    onAction(SettingViewModel.Action.TogglePureBlackTheme(it))
                                 },
                                 supportingContent = {
                                     Text(
@@ -144,18 +128,6 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                                             stringResource(R.string.pure_black_theme_description),
                                     )
                                 },
-                                trailingContent = {
-                                    Switch(
-                                        checked = settings.pureBlackTheme,
-                                        onCheckedChange = {
-                                            onAction(
-                                                SettingViewModel.Action.TogglePureBlackTheme(it),
-                                            )
-                                        },
-                                    )
-                                },
-                                shapes = UiConfig.listItemShapes(),
-                                colors = UiConfig.listItemColors(),
                             ) {
                                 Text(text = stringResource(R.string.pure_black_theme_title))
                             }
@@ -164,27 +136,14 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
 
                     GroupedSectionItemDivider()
 
-                    ListItem(
-                        onClick = {
-                            onAction(
-                                SettingViewModel.Action.ToggleSearchBarAtBottom(
-                                    !settings.searchBarAtBottom,
-                                ),
-                            )
+                    SwitchListItem(
+                        checked = settings.searchBarAtBottom,
+                        onCheckedChange = {
+                            onAction(SettingViewModel.Action.ToggleSearchBarAtBottom(it))
                         },
                         supportingContent = {
                             Text(text = stringResource(R.string.search_bar_at_bottom_description))
                         },
-                        trailingContent = {
-                            Switch(
-                                checked = settings.searchBarAtBottom,
-                                onCheckedChange = {
-                                    onAction(SettingViewModel.Action.ToggleSearchBarAtBottom(it))
-                                },
-                            )
-                        },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
                     ) {
                         Text(text = stringResource(R.string.bottom_search_bar_title))
                     }
@@ -226,27 +185,14 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
 
                     GroupedSectionItemDivider()
 
-                    ListItem(
-                        onClick = {
-                            onAction(
-                                SettingViewModel.Action.ToggleSecureScreen(
-                                    !settings.secureScreenEnabled,
-                                ),
-                            )
+                    SwitchListItem(
+                        checked = settings.secureScreenEnabled,
+                        onCheckedChange = {
+                            onAction(SettingViewModel.Action.ToggleSecureScreen(it))
                         },
                         supportingContent = {
                             Text(text = stringResource(R.string.secure_screen_description))
                         },
-                        trailingContent = {
-                            Switch(
-                                checked = settings.secureScreenEnabled,
-                                onCheckedChange = {
-                                    onAction(SettingViewModel.Action.ToggleSecureScreen(it))
-                                },
-                            )
-                        },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
                     ) {
                         Text(text = stringResource(R.string.secure_screen_title))
                     }
@@ -269,31 +215,16 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                     imageVector = IntegrationInstructions,
                     title = stringResource(R.string.external_integration_section),
                 ) {
-                    ListItem(
-                        onClick = {
-                            onAction(
-                                SettingViewModel.Action.ToggleAllowInsecureReceiver(
-                                    !settings.allowInsecureReceiver,
-                                ),
-                            )
+                    SwitchListItem(
+                        checked = settings.allowInsecureReceiver,
+                        onCheckedChange = {
+                            onAction(SettingViewModel.Action.ToggleAllowInsecureReceiver(it))
                         },
                         supportingContent = {
                             Text(
                                 text = stringResource(R.string.allow_insecure_receiver_description),
                             )
                         },
-                        trailingContent = {
-                            Switch(
-                                checked = settings.allowInsecureReceiver,
-                                onCheckedChange = {
-                                    onAction(
-                                        SettingViewModel.Action.ToggleAllowInsecureReceiver(it),
-                                    )
-                                },
-                            )
-                        },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
                     ) {
                         Text(text = stringResource(R.string.allow_insecure_receiver_title))
                     }
@@ -324,13 +255,10 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                     imageVector = Tune,
                     title = stringResource(R.string.advanced_section),
                 ) {
-                    ListItem(
-                        onClick = {
-                            onAction(
-                                SettingViewModel.Action.ToggleAutoPersistEphemeralNetworks(
-                                    !settings.autoPersistEphemeralNetworks,
-                                ),
-                            )
+                    SwitchListItem(
+                        checked = settings.autoPersistEphemeralNetworks,
+                        onCheckedChange = {
+                            onAction(SettingViewModel.Action.ToggleAutoPersistEphemeralNetworks(it))
                         },
                         supportingContent = {
                             Text(
@@ -340,74 +268,34 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                                     ),
                             )
                         },
-                        trailingContent = {
-                            Switch(
-                                checked = settings.autoPersistEphemeralNetworks,
-                                onCheckedChange = {
-                                    onAction(
-                                        SettingViewModel.Action.ToggleAutoPersistEphemeralNetworks(
-                                            it,
-                                        ),
-                                    )
-                                },
-                            )
-                        },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
                     ) {
                         Text(text = stringResource(R.string.auto_persist_ephemeral_networks_title))
                     }
 
                     GroupedSectionItemDivider()
 
-                    ListItem(
-                        onClick = {
-                            onAction(
-                                SettingViewModel.Action.ToggleAutoSyncNetworks(
-                                    !settings.autoSyncNetworks,
-                                ),
-                            )
+                    SwitchListItem(
+                        checked = settings.autoSyncNetworks,
+                        onCheckedChange = {
+                            onAction(SettingViewModel.Action.ToggleAutoSyncNetworks(it))
                         },
                         supportingContent = {
                             Text(text = stringResource(R.string.auto_sync_networks_description))
                         },
-                        trailingContent = {
-                            Switch(
-                                checked = settings.autoSyncNetworks,
-                                onCheckedChange = {
-                                    onAction(SettingViewModel.Action.ToggleAutoSyncNetworks(it))
-                                },
-                            )
-                        },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
                     ) {
                         Text(text = stringResource(R.string.auto_sync_networks_title))
                     }
 
                     GroupedSectionItemDivider()
 
-                    ListItem(
-                        onClick = {
-                            onAction(
-                                SettingViewModel.Action.ToggleAllowCacheMode(
-                                    !settings.allowCacheMode,
-                                ),
-                            )
+                    SwitchListItem(
+                        checked = settings.allowCacheMode,
+                        onCheckedChange = {
+                            onAction(SettingViewModel.Action.ToggleAllowCacheMode(it))
                         },
                         supportingContent = {
                             Text(text = stringResource(R.string.allow_cache_mode_description))
                         },
-                        trailingContent = {
-                            Switch(
-                                checked = settings.allowCacheMode,
-                                onCheckedChange = {
-                                    onAction(SettingViewModel.Action.ToggleAllowCacheMode(it))
-                                },
-                            )
-                        },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
                     ) {
                         Text(text = stringResource(R.string.allow_cache_mode_title))
                     }

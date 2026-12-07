@@ -28,7 +28,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TooltipAnchorPosition
@@ -78,6 +77,7 @@ import io.github.wifi_password_manager.ui.shared.ForgetNetworkDialog
 import io.github.wifi_password_manager.ui.shared.GroupedSection
 import io.github.wifi_password_manager.ui.shared.GroupedSectionItemDivider
 import io.github.wifi_password_manager.ui.shared.PasswordItem
+import io.github.wifi_password_manager.ui.shared.SwitchListItem
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.shared.WifiQRDialog
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
@@ -299,26 +299,12 @@ fun NetworkDetailView(
                     title = stringResource(R.string.network_detail_settings),
                 ) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        ListItem(
-                            onClick = {
-                                onAction(
-                                    NetworkDetailViewModel.Action.AutojoinToggled(
-                                        !network.autojoin,
-                                    ),
-                                )
+                        SwitchListItem(
+                            checked = network.autojoin,
+                            onCheckedChange = {
+                                onAction(NetworkDetailViewModel.Action.AutojoinToggled(it))
                             },
                             enabled = canEdit,
-                            trailingContent = {
-                                Switch(
-                                    checked = network.autojoin,
-                                    onCheckedChange = {
-                                        onAction(NetworkDetailViewModel.Action.AutojoinToggled(it))
-                                    },
-                                    enabled = canEdit,
-                                )
-                            },
-                            shapes = UiConfig.listItemShapes(),
-                            colors = UiConfig.listItemColors(),
                         ) {
                             Text(text = stringResource(R.string.network_autojoin))
                         }
@@ -326,22 +312,12 @@ fun NetworkDetailView(
                         GroupedSectionItemDivider()
                     }
 
-                    ListItem(
-                        onClick = {
-                            onAction(NetworkDetailViewModel.Action.HiddenToggled(!network.hidden))
+                    SwitchListItem(
+                        checked = network.hidden,
+                        onCheckedChange = {
+                            onAction(NetworkDetailViewModel.Action.HiddenToggled(it))
                         },
                         enabled = canEdit,
-                        trailingContent = {
-                            Switch(
-                                checked = network.hidden,
-                                onCheckedChange = {
-                                    onAction(NetworkDetailViewModel.Action.HiddenToggled(it))
-                                },
-                                enabled = canEdit,
-                            )
-                        },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
                     ) {
                         Text(text = stringResource(R.string.hidden_network))
                     }

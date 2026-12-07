@@ -10,7 +10,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -30,6 +29,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.ui.UiConfig
 import io.github.wifi_password_manager.ui.icons.Lock
+import io.github.wifi_password_manager.ui.shared.AppSwitch
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 import io.github.wifi_password_manager.utils.isBiometricAuthenticationSupported
@@ -91,7 +91,7 @@ fun AppLockItem(
         onClick = { if (isAvailable) handleToggle() else showDialog = true },
         supportingContent = { Text(text = stringResource(R.string.app_lock_description)) },
         trailingContent = {
-            Switch(
+            AppSwitch(
                 checked = appLockEnabled && isAvailable,
                 onCheckedChange = { if (isAvailable) handleToggle() else showDialog = true },
                 enabled = isAvailable,

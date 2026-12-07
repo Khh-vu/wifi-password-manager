@@ -29,12 +29,10 @@ import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.TopAppBar
@@ -60,11 +58,11 @@ import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.WifiNetwork
-import io.github.wifi_password_manager.ui.UiConfig
 import io.github.wifi_password_manager.ui.shared.BackButton
 import io.github.wifi_password_manager.ui.shared.ChipGroup
 import io.github.wifi_password_manager.ui.shared.ExpansionItem
 import io.github.wifi_password_manager.ui.shared.PasswordTextField
+import io.github.wifi_password_manager.ui.shared.SwitchListItem
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 import kotlin.random.Random
 
@@ -271,23 +269,12 @@ fun AddNetworkView(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            ListItem(
-                                onClick = {
-                                    onAction(
-                                        AddNetworkViewModel.Action.HiddenToggled(!state.hidden),
-                                    )
-                                },
-                                trailingContent = {
-                                    Switch(
-                                        checked = state.hidden,
-                                        onCheckedChange = {
-                                            onAction(AddNetworkViewModel.Action.HiddenToggled(it))
-                                        },
-                                    )
+                            SwitchListItem(
+                                checked = state.hidden,
+                                onCheckedChange = {
+                                    onAction(AddNetworkViewModel.Action.HiddenToggled(it))
                                 },
                                 contentPadding = PaddingValues.Zero,
-                                shapes = UiConfig.listItemShapes(),
-                                colors = UiConfig.listItemColors(),
                             ) {
                                 Text(text = stringResource(R.string.hidden_network))
                             }
