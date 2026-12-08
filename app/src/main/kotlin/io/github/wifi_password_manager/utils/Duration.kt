@@ -25,7 +25,7 @@ val Duration.label: String
         if (isInfinite()) return stringResource(R.string.lock_timeout_never)
         if (this == Duration.ZERO) return stringResource(R.string.lock_timeout_immediately)
         val locale = LocalConfiguration.current.locales[0] ?: LocalLocale.current.platformLocale
-        val (value, unit) = toValueAndUnit()
+        val [value, unit] = toValueAndUnit()
         val measureUnit =
             if (unit == DurationUnit.MINUTES) {
                 MeasureUnit.MINUTE

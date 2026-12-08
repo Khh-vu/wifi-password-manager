@@ -86,7 +86,7 @@ class MethodInspectorViewModel<T : Any>(
                     if (query.isBlank()) {
                         it
                     } else {
-                        it.filter { (_, signature) -> signature.contains(query, ignoreCase = true) }
+                        it.filter { [_, signature] -> signature.contains(query, ignoreCase = true) }
                     }
                 }
                 .toList()

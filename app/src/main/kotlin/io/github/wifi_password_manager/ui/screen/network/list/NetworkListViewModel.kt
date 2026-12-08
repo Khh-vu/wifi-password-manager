@@ -228,7 +228,7 @@ class NetworkListViewModel(
                         .filter { network ->
                             ui.filters
                                 .groupBy { it.group }
-                                .all { (group, selected) ->
+                                .all { [group, selected] ->
                                     if (group == Filter.Group.ATTRIBUTES) {
                                         selected.all { it.matches(network) }
                                     } else {
@@ -251,7 +251,7 @@ class NetworkListViewModel(
                 ui.copy(
                     savedNetworks =
                         if (connectedStatus != null) {
-                            val (connected, others) = sorted.partition(connectedStatus::matches)
+                            val [connected, others] = sorted.partition(connectedStatus::matches)
                             connected + others
                         } else {
                             sorted

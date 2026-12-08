@@ -21,8 +21,8 @@ kotlin {
     jvmToolchain(25)
     compilerOptions {
         progressiveMode = true
-        languageVersion = KotlinVersion.KOTLIN_2_4
-        apiVersion = KotlinVersion.KOTLIN_2_4
+        languageVersion = KotlinVersion.KOTLIN_2_5
+        apiVersion = KotlinVersion.KOTLIN_2_5
         jvmTarget = JvmTarget.JVM_25
     }
 }

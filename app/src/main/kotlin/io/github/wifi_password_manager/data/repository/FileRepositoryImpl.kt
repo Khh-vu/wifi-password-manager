@@ -49,7 +49,9 @@ class FileRepositoryImpl(private val json: Json, private val dispatcher: Corouti
             runCatching { readNetworksFromFile(file, password) }
                 .onFailure { Log.e(TAG, "Error parsing file: ${file.name}", it) }
         }
-        if (results.none { it.isSuccess }) results.first().getOrThrow()
+        if (results.none { it.isSuccess }) {
+            val _ = results.first().getOrThrow()
+        }
         return results.flatMap { it.getOrDefault(emptyList()) }
     }
 
@@ -62,7 +64,7 @@ class FileRepositoryImpl(private val json: Json, private val dispatcher: Corouti
             val list =
                 when (file.extension.lowercase()) {
                     "bin" if password != null -> {
-                        val (option, decrypted) = Crypto.decrypt(data, password)
+                        val [option, decrypted] = Crypto.decrypt(data, password)
                         when (option) {
                             ExportOption.PLAIN -> json.decodeFromString(String(decrypted))
                             ExportOption.COMPRESSED -> networksFromGZip(decrypted)

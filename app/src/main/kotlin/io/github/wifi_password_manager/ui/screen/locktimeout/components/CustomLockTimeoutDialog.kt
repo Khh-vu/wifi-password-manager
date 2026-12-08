@@ -49,7 +49,7 @@ fun CustomLockTimeoutDialog(
     onDismiss: () -> Unit,
     onConfirm: (Duration) -> Unit,
 ) {
-    val (initValue, initUnit) = (if (initial.isInfinite()) 30.seconds else initial).toValueAndUnit()
+    val [initValue, initUnit] = (if (initial.isInfinite()) 30.seconds else initial).toValueAndUnit()
     val value = rememberTextFieldState(initialText = initValue.toString())
     var unit by retain { mutableStateOf(initUnit) }
     val duration = value.text.toString().toLongOrNull()?.toDuration(unit)

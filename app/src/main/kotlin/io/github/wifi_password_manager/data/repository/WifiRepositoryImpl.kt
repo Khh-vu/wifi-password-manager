@@ -367,14 +367,14 @@ class WifiRepositoryImpl(
 
     override suspend fun connect(network: WifiNetwork): Boolean =
         withContext(NonCancellable) {
-            val (same, others) =
+            val [same, others] =
                 replacedNetworks(systemNetworksBySsid(), network).partition {
                     it.password == network.password
                 }
 
             withDataSource(Unit) { source ->
                 if (same.isNotEmpty()) {
-                    same.any { source.connect(netId = it.networkId) }
+                    val _ = same.any { source.connect(netId = it.networkId) }
                     return@withDataSource
                 }
 

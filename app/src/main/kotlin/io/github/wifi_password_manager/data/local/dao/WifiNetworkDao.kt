@@ -64,7 +64,7 @@ interface WifiNetworkDao {
 
     @Transaction
     suspend fun markNotExistInSystem(ssidAndSecurityTypes: List<Pair<String, String>>) {
-        ssidAndSecurityTypes.forEach { (ssid, securityTypes) ->
+        ssidAndSecurityTypes.forEach { [ssid, securityTypes] ->
             markNotExistInSystem(ssid, securityTypes)
         }
     }

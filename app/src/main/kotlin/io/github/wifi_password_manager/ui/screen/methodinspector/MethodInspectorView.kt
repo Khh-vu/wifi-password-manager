@@ -188,7 +188,7 @@ fun MethodInspectorView(
                 contentPadding = innerPadding + PaddingValues(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(items = state.methods, key = { (name, _) -> name }) { (name, signature) ->
+                items(items = state.methods, key = { [name, _] -> name }) { [name, signature] ->
                     Card {
                         ExpansionItem(
                             content = {
