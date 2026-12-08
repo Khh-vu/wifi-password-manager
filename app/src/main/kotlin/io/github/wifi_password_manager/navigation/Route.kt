@@ -22,5 +22,7 @@ sealed interface Route : NavKey {
 
     @Serializable data object ExportWifiSetupScreen : SettingDetail, NavKey
 
+    @Serializable data object PersistEphemeralNetworksSetupScreen : SettingDetail, NavKey
+
     @Serializable data object IWifiManagerMethodInspectorScreen : SettingDetail, NavKey
 }

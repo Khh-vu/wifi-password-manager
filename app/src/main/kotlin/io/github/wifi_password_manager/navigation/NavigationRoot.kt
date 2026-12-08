@@ -25,6 +25,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import io.github.wifi_password_manager.ui.screen.integration.ExportWifiSetupView
+import io.github.wifi_password_manager.ui.screen.integration.PersistEphemeralNetworksSetupView
 import io.github.wifi_password_manager.ui.screen.license.LicenseView
 import io.github.wifi_password_manager.ui.screen.locktimeout.LockTimeoutScreen
 import io.github.wifi_password_manager.ui.screen.methodinspector.MethodInspectorScreen
@@ -119,6 +120,11 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
                         entry<Route.LicenseScreen>(metadata = settingDetailPane) { LicenseView() }
                         entry<Route.ExportWifiSetupScreen>(metadata = settingDetailPane) {
                             ExportWifiSetupView()
+                        }
+                        entry<Route.PersistEphemeralNetworksSetupScreen>(
+                            metadata = settingDetailPane,
+                        ) {
+                            PersistEphemeralNetworksSetupView()
                         }
                         entry<Route.IWifiManagerMethodInspectorScreen>(
                             metadata = settingDetailPane,

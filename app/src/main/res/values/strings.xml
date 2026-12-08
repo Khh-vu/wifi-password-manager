@@ -276,7 +276,9 @@
     <string name="external_integration_section">External App Integration</string>
     <string name="allow_insecure_receiver_title">Allow Insecure Receiver</string>
     <string name="allow_insecure_receiver_description">Allows external apps to send intents to this app</string>
+    <string name="integration_setup_title">Setup Information</string>
     <string name="export_wifi_action">Export WiFi</string>
+    <string name="persist_ephemeral_networks_action">Persist Ephemeral Networks</string>
 
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">Show Plaintext Passwords</string>
@@ -308,7 +310,6 @@
     <string name="build_type_title">Build Type</string>
 
     <!-- Export WiFi Setup Screen -->
-    <string name="export_wifi_setup_title">Setup Information</string>
     <string name="export_wifi_extra_format_hint">Export format: \'plain\' (JSON) or \'compressed\' (GZip). Defaults to \'plain\'.</string>
     <string name="export_wifi_extra_password_hint">Optional password to encrypt the exported file. If provided, the extension will end with \'.bin\'.</string>
     <string name="export_wifi_extra_filename_hint">Optional filename (without extension). Defaults to a timestamp.</string>

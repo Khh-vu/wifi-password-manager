@@ -276,7 +276,9 @@
     <string name="external_integration_section">تكامل التطبيقات الخارجية</string>
     <string name="allow_insecure_receiver_title">السماح بالمستقبِل غير الآمن</string>
     <string name="allow_insecure_receiver_description">يسمح للتطبيقات الخارجية بإرسال نوايا (Intents) إلى هذا التطبيق</string>
+    <string name="integration_setup_title">معلومات الإعداد</string>
     <string name="export_wifi_action">تصدير WiFi</string>
+    <string name="persist_ephemeral_networks_action">حفظ الشبكات المؤقتة</string>
 
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">إظهار كلمات المرور كنص عادي</string>
@@ -308,7 +310,6 @@
     <string name="build_type_title">نوع البناء</string>
 
     <!-- Export WiFi Setup Screen -->
-    <string name="export_wifi_setup_title">معلومات الإعداد</string>
     <string name="export_wifi_extra_format_hint">تنسيق التصدير: \'plain\' (JSON) أو \'compressed\' (GZip). الافتراضي هو \'plain\'.</string>
     <string name="export_wifi_extra_password_hint">كلمة مرور اختيارية لتشفير الملف المُصَدَّر. إذا تم توفيرها، سينتهي الامتداد بـ \'.bin\'.</string>
     <string name="export_wifi_extra_filename_hint">اسم ملف اختياري (بدون امتداد). الافتراضي هو الطابع الزمني.</string>

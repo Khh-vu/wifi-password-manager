@@ -3,7 +3,9 @@ package io.github.wifi_password_manager.workers
 import android.content.Context
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequest
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
@@ -34,6 +36,15 @@ class PersistEphemeralNetworksWorker(appContext: Context, params: WorkerParamete
                     uniqueWorkName = WORK_NAME,
                     existingPeriodicWorkPolicy = ExistingPeriodicWorkPolicy.KEEP,
                     request = workRequest,
+                )
+        }
+
+        fun run(context: Context) {
+            WorkManager.getInstance(context)
+                .enqueueUniqueWork(
+                    uniqueWorkName = "${WORK_NAME}_single_run",
+                    existingWorkPolicy = ExistingWorkPolicy.KEEP,
+                    request = OneTimeWorkRequestBuilder<PersistEphemeralNetworksWorker>().build(),
                 )
         }
 

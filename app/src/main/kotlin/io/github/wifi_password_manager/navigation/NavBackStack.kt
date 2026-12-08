@@ -28,6 +28,7 @@ fun rememberAppBackStack(): NavBackStack<NavKey> =
                         subclass(Route.LockTimeoutScreen::class)
                         subclass(Route.LicenseScreen::class)
                         subclass(Route.ExportWifiSetupScreen::class)
+                        subclass(Route.PersistEphemeralNetworksSetupScreen::class)
                         subclass(Route.IWifiManagerMethodInspectorScreen::class)
                     }
                 }

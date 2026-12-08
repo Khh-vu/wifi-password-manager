@@ -274,7 +274,9 @@
     <string name="external_integration_section">Внешняя интеграция приложений</string>
     <string name="allow_insecure_receiver_title">Разрешить небезопасный приёмник</string>
     <string name="allow_insecure_receiver_description">Разрешить внешним приложениям отправлять intents в это приложение</string>
+    <string name="integration_setup_title">Информация о настройке</string>
     <string name="export_wifi_action">Экспорт WiFi</string>
+    <string name="persist_ephemeral_networks_action">Сохранить временные сети</string>
 
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">Показывать пароли в открытом виде</string>
@@ -306,7 +308,6 @@
     <string name="build_type_title">Тип сборки</string>
 
     <!-- Export WiFi Setup Screen -->
-    <string name="export_wifi_setup_title">Информация о настройке</string>
     <string name="export_wifi_extra_format_hint">Формат экспорта: \'plain\' (JSON) или \'compressed\' (GZip). По умолчанию \'plain\'.</string>
     <string name="export_wifi_extra_password_hint">Опциональный пароль для шифрования экспортированного файла. Если указан, расширение будет \'.bin\'.</string>
     <string name="export_wifi_extra_filename_hint">Опциональное имя файла (без расширения). По умолчанию используется временная метка.</string>

@@ -69,6 +69,15 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".receivers.PersistEphemeralNetworksReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="${applicationId}.PERSIST_EPHEMERAL_NETWORKS" />
+            </intent-filter>
+        </receiver>
+
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"

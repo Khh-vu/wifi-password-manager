@@ -257,6 +257,23 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                             ) {
                                 Text(text = stringResource(R.string.export_wifi_action))
                             }
+
+                            GroupedSectionItemDivider()
+
+                            ListItem(
+                                onClick = {
+                                    navBackStack.openSettingDetail(
+                                        Route.PersistEphemeralNetworksSetupScreen,
+                                    )
+                                },
+                                shapes = UiConfig.listItemShapes(),
+                                colors = UiConfig.listItemColors(),
+                            ) {
+                                Text(
+                                    text =
+                                        stringResource(R.string.persist_ephemeral_networks_action),
+                                )
+                            }
                         }
                     }
                 }
