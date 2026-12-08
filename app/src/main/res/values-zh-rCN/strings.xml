@@ -272,6 +272,9 @@
     <string name="allow_insecure_receiver_title">允许不安全的接收器</string>
     <string name="allow_insecure_receiver_description">允许外部应用向此应用发送意图</string>
     <string name="integration_setup_title">设置信息</string>
+    <string name="integration_intent_section">Intent 详情</string>
+    <string name="integration_optional_extras_section">可选 Extras</string>
+    <string name="integration_adb_command">ADB 测试命令</string>
     <string name="export_wifi_action">导出 WiFi</string>
     <string name="persist_ephemeral_networks_action">保留临时网络</string>
 
@@ -305,9 +308,9 @@
     <string name="build_type_title">构建类型</string>
 
     <!-- Export WiFi Setup Screen -->
-    <string name="export_wifi_extra_format_hint">导出格式：\'plain\'（JSON）或 \'compressed\'（GZip）。默认为 \'plain\'。</string>
-    <string name="export_wifi_extra_password_hint">用于加密导出文件的可选密码。如果提供，文件扩展名将以 \'.bin\' 结尾。</string>
-    <string name="export_wifi_extra_filename_hint">可选文件名（不含扩展名）。默认为时间戳。</string>
+    <string name="export_wifi_extra_format_hint">\'plain\'（JSON，默认）或 \'compressed\'（GZip）。</string>
+    <string name="export_wifi_extra_password_hint">加密文件（.bin）。</string>
+    <string name="export_wifi_extra_filename_hint">默认：时间戳。</string>
 
     <!-- Method Inspector Screen -->
     <string name="method_inspector_search_hint">搜索方法…</string>

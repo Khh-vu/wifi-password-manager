@@ -273,6 +273,9 @@
     <string name="allow_insecure_receiver_title">Güvensiz Alıcıya İzin Ver</string>
     <string name="allow_insecure_receiver_description">Harici uygulamaların bu uygulamaya istek göndermesine izin verir</string>
     <string name="integration_setup_title">Kurulum Bilgisi</string>
+    <string name="integration_intent_section">Intent Ayrıntıları</string>
+    <string name="integration_optional_extras_section">İsteğe Bağlı Extra\'lar</string>
+    <string name="integration_adb_command">ADB Test Komutu</string>
     <string name="export_wifi_action">WiFi\'ı Dışa Aktar</string>
     <string name="persist_ephemeral_networks_action">Geçici ağları hatırla</string>
 
@@ -306,9 +309,9 @@
     <string name="build_type_title">Yapı Türü</string>
 
     <!-- Export WiFi Setup Screen -->
-    <string name="export_wifi_extra_format_hint">Dışa aktarma formatı: \'plain\' (JSON) veya \'compressed\' (GZip). Varsayılan \'plain\'.</string>
-    <string name="export_wifi_extra_password_hint">Dışa aktarılan dosyayı şifrelemek için isteğe bağlı parola. Sağlanırsa uzantı \'.bin\' olacaktır.</string>
-    <string name="export_wifi_extra_filename_hint">İsteğe bağlı dosya adı (uzantısız). Varsayılan bir zaman damgasıdır.</string>
+    <string name="export_wifi_extra_format_hint">\'plain\' (JSON, varsayılan) veya \'compressed\' (GZip).</string>
+    <string name="export_wifi_extra_password_hint">Dosyayı şifreler (.bin).</string>
+    <string name="export_wifi_extra_filename_hint">Varsayılan: zaman damgası.</string>
 
     <!-- Method Inspector Screen -->
     <string name="method_inspector_search_hint">Metotları ara…</string>

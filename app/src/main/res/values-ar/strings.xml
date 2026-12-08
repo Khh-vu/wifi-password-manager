@@ -277,6 +277,9 @@
     <string name="allow_insecure_receiver_title">السماح بالمستقبِل غير الآمن</string>
     <string name="allow_insecure_receiver_description">يسمح للتطبيقات الخارجية بإرسال نوايا (Intents) إلى هذا التطبيق</string>
     <string name="integration_setup_title">معلومات الإعداد</string>
+    <string name="integration_intent_section">تفاصيل Intent</string>
+    <string name="integration_optional_extras_section">Extras اختيارية</string>
+    <string name="integration_adb_command">أمر ADB للاختبار</string>
     <string name="export_wifi_action">تصدير WiFi</string>
     <string name="persist_ephemeral_networks_action">حفظ الشبكات المؤقتة</string>
 
@@ -310,9 +313,9 @@
     <string name="build_type_title">نوع البناء</string>
 
     <!-- Export WiFi Setup Screen -->
-    <string name="export_wifi_extra_format_hint">تنسيق التصدير: \'plain\' (JSON) أو \'compressed\' (GZip). الافتراضي هو \'plain\'.</string>
-    <string name="export_wifi_extra_password_hint">كلمة مرور اختيارية لتشفير الملف المُصَدَّر. إذا تم توفيرها، سينتهي الامتداد بـ \'.bin\'.</string>
-    <string name="export_wifi_extra_filename_hint">اسم ملف اختياري (بدون امتداد). الافتراضي هو الطابع الزمني.</string>
+    <string name="export_wifi_extra_format_hint">\'plain\' (JSON، افتراضي) أو \'compressed\' (GZip).</string>
+    <string name="export_wifi_extra_password_hint">يشفّر الملف (.bin).</string>
+    <string name="export_wifi_extra_filename_hint">الافتراضي: الطابع الزمني.</string>
 
     <!-- Method Inspector Screen -->
     <string name="method_inspector_search_hint">البحث في الدوال…</string>

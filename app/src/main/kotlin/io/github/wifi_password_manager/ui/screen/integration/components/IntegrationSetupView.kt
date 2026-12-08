@@ -5,9 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
@@ -23,17 +23,25 @@ import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.navigation.LocalBackButtonVisibility
 import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.Route
+import io.github.wifi_password_manager.ui.UiConfig
 import io.github.wifi_password_manager.ui.icons.Close
+import io.github.wifi_password_manager.ui.icons.IntegrationInstructions
+import io.github.wifi_password_manager.ui.icons.Tune
 import io.github.wifi_password_manager.ui.shared.BackButton
+import io.github.wifi_password_manager.ui.shared.ExpansionItem
+import io.github.wifi_password_manager.ui.shared.GroupedSection
+import io.github.wifi_password_manager.ui.shared.GroupedSectionItemDivider
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import kotlin.reflect.KClass
+
+data class SetupExtra(val key: String, val description: String)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IntegrationSetupView(
     action: String,
     receiverClass: KClass<out BroadcastReceiver>,
-    extras: LazyListScope.() -> Unit = {},
+    extras: List<SetupExtra> = emptyList(),
 ) {
     val navBackStack = LocalNavBackStack.current
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
@@ -65,28 +73,55 @@ fun IntegrationSetupView(
         },
     ) { innerPadding ->
         LazyColumn(
-            contentPadding = innerPadding + PaddingValues(24.dp),
+            contentPadding = innerPadding + PaddingValues(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            // Action
-            item { SetupInfoField(label = "Action", state = rememberTextFieldState(action)) }
-
-            extras()
-
-            // Package
             item {
-                SetupInfoField(
-                    label = "Package",
-                    state = rememberTextFieldState(BuildConfig.APPLICATION_ID),
-                )
+                GroupedSection(
+                    imageVector = IntegrationInstructions,
+                    title = stringResource(R.string.integration_intent_section),
+                ) {
+                    SetupInfoItem(label = "Action", value = action)
+                    GroupedSectionItemDivider()
+                    SetupInfoItem(label = "Package", value = BuildConfig.APPLICATION_ID)
+                    GroupedSectionItemDivider()
+                    SetupInfoItem(label = "Class", value = receiverClass.java.name)
+                    GroupedSectionItemDivider()
+                    ListItem(
+                        trailingContent = { Text(text = "Broadcast") },
+                        shapes = UiConfig.listItemShapes(),
+                        colors = UiConfig.listItemColors(),
+                    ) {
+                        Text(text = "Intent type")
+                    }
+                }
             }
 
-            // Class
+            if (extras.isNotEmpty()) {
+                item {
+                    GroupedSection(
+                        imageVector = Tune,
+                        title = stringResource(R.string.integration_optional_extras_section),
+                    ) {
+                        extras.forEachIndexed { index, extra ->
+                            if (index > 0) GroupedSectionItemDivider()
+                            SetupInfoItem(value = extra.key, description = extra.description)
+                        }
+                    }
+                }
+            }
+
             item {
-                SetupInfoField(
-                    label = "Class",
-                    state = rememberTextFieldState(receiverClass.java.name),
-                )
+                Card {
+                    ExpansionItem(
+                        content = { Text(text = stringResource(R.string.integration_adb_command)) },
+                    ) {
+                        SetupInfoItem(
+                            value =
+                                "adb shell am broadcast -a $action -n ${BuildConfig.APPLICATION_ID}/${receiverClass.java.name}",
+                        )
+                    }
+                }
             }
         }
     }

@@ -277,6 +277,9 @@
     <string name="allow_insecure_receiver_title">Allow Insecure Receiver</string>
     <string name="allow_insecure_receiver_description">Allows external apps to send intents to this app</string>
     <string name="integration_setup_title">Setup Information</string>
+    <string name="integration_intent_section">Intent Details</string>
+    <string name="integration_optional_extras_section">Optional Extras</string>
+    <string name="integration_adb_command">ADB Test Command</string>
     <string name="export_wifi_action">Export WiFi</string>
     <string name="persist_ephemeral_networks_action">Persist Ephemeral Networks</string>
 
@@ -310,9 +313,9 @@
     <string name="build_type_title">Build Type</string>
 
     <!-- Export WiFi Setup Screen -->
-    <string name="export_wifi_extra_format_hint">Export format: \'plain\' (JSON) or \'compressed\' (GZip). Defaults to \'plain\'.</string>
-    <string name="export_wifi_extra_password_hint">Optional password to encrypt the exported file. If provided, the extension will end with \'.bin\'.</string>
-    <string name="export_wifi_extra_filename_hint">Optional filename (without extension). Defaults to a timestamp.</string>
+    <string name="export_wifi_extra_format_hint">\'plain\' (JSON, default) or \'compressed\' (GZip).</string>
+    <string name="export_wifi_extra_password_hint">Encrypts the file (.bin).</string>
+    <string name="export_wifi_extra_filename_hint">Default: timestamp.</string>
 
     <!-- Method Inspector Screen -->
     <string name="method_inspector_search_hint">Search methods…</string>
