@@ -1,5 +1,6 @@
 package io.github.wifi_password_manager.receivers
 
+import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.ContentUris
 import android.content.Context
@@ -11,6 +12,7 @@ import android.util.Log
 import android.webkit.MimeTypeMap
 import androidx.core.content.contentValuesOf
 import androidx.core.database.getLongOrNull
+import io.github.wifi_password_manager.BuildConfig
 import io.github.wifi_password_manager.domain.model.ExportOption
 import io.github.wifi_password_manager.domain.repository.FileRepository
 import io.github.wifi_password_manager.domain.repository.SettingRepository
@@ -28,7 +30,7 @@ class ExportWifiReceiver : BroadcastReceiver(), KoinComponent {
     companion object {
         private const val TAG = "ExportWifiReceiver"
 
-        const val ACTION_EXPORT_WIFI = "io.github.wifi_password_manager.EXPORT_WIFI"
+        const val ACTION_EXPORT_WIFI = "${BuildConfig.APPLICATION_ID}.EXPORT_WIFI"
         const val EXTRA_FORMAT = "format"
         const val EXTRA_PASSWORD = "password"
         const val EXTRA_FILE_NAME = "fileName"
@@ -42,32 +44,44 @@ class ExportWifiReceiver : BroadcastReceiver(), KoinComponent {
         if (intent.action != ACTION_EXPORT_WIFI) return
 
         val appContext = context.applicationContext
-        val mimeTypeMap = MimeTypeMap.getSingleton()
-
         val pendingResult = goAsync()
-        CoroutineScope(Dispatchers.IO)
-            .launch {
-                if (!settingRepository.getCurrentSettings().allowInsecureReceiver) return@launch
-
-                val exportOption = extractExportOption(intent) ?: ExportOption.PLAIN
-                val password = intent.getStringExtra(EXTRA_PASSWORD)
-                val fileName = intent.getStringExtra(EXTRA_FILE_NAME) ?: defaultFileName
-
-                val extension = exportOption.getFileExtension(password)
-                val mimeType = mimeTypeMap.getMimeTypeFromExtension(extension) ?: "*/*"
-                val uri = getOutputUri(appContext, mimeType, fileName, extension) ?: return@launch
-
-                val bytes = getExportData(exportOption, password)
-                appContext.contentResolver.openOutputStream(uri, "wt")?.use { it.write(bytes) }
-            }
-            .invokeOnCompletion {
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val uri = export(appContext, intent)
+                Log.d(TAG, "Exported to $uri")
+                pendingResult.setResult(Activity.RESULT_OK, uri.toString(), null)
+            } catch (e: Exception) {
+                Log.e(TAG, "Export failed", e)
+                pendingResult.setResult(Activity.RESULT_CANCELED, e.message ?: e.toString(), null)
+            } finally {
                 pendingResult.finish()
-                if (it != null) {
-                    Log.e(TAG, "Job Failed during export", it)
-                } else {
-                    Log.d(TAG, "Job export process completed.")
-                }
             }
+        }
+    }
+
+    private suspend fun export(context: Context, intent: Intent): Uri {
+        check(settingRepository.getCurrentSettings().allowInsecureReceiver) {
+            "Insecure receiver is disabled in settings"
+        }
+
+        val exportOption = extractExportOption(intent) ?: ExportOption.PLAIN
+        val password = intent.getStringExtra(EXTRA_PASSWORD)
+        val fileName = intent.getStringExtra(EXTRA_FILE_NAME) ?: defaultFileName
+
+        val extension = exportOption.getFileExtension(password)
+        val mimeType = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension) ?: "*/*"
+        val uri =
+            checkNotNull(getOutputUri(context, mimeType, fileName, extension)) {
+                "Failed to create output file"
+            }
+
+        val bytes = getExportData(exportOption, password)
+        val stream =
+            checkNotNull(context.contentResolver.openOutputStream(uri, "wt")) {
+                "Failed to open output file: $uri"
+            }
+        stream.use { it.write(bytes) }
+        return uri
     }
 
     private val defaultFileName: String
