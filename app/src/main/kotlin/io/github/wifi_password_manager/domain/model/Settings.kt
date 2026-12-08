@@ -20,6 +20,8 @@ data class Settings(
     val secureScreenEnabled: Boolean = false,
     val allowCacheMode: Boolean = false,
     val allowInsecureReceiver: Boolean = false,
+    val requireReceiverToken: Boolean = false,
+    val receiverToken: String = "",
     val plaintextPasswords: Boolean = false,
     val pureBlackTheme: Boolean = false,
     val searchBarAtBottom: Boolean = false,

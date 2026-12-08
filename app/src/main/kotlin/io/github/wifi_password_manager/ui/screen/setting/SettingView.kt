@@ -248,6 +248,25 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                         Column {
                             GroupedSectionItemDivider()
 
+                            SwitchListItem(
+                                checked = settings.requireReceiverToken,
+                                onCheckedChange = {
+                                    onAction(SettingViewModel.Action.ToggleRequireReceiverToken(it))
+                                },
+                                supportingContent = {
+                                    Text(
+                                        text =
+                                            stringResource(
+                                                R.string.require_receiver_token_description,
+                                            ),
+                                    )
+                                },
+                            ) {
+                                Text(text = stringResource(R.string.require_receiver_token_title))
+                            }
+
+                            GroupedSectionItemDivider()
+
                             ListItem(
                                 onClick = {
                                     navBackStack.openSettingDetail(Route.ExportWifiSetupScreen)

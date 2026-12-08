@@ -9,12 +9,15 @@ import io.github.wifi_password_manager.receivers.ExportWifiReceiver
 import io.github.wifi_password_manager.ui.screen.integration.components.IntegrationSetupView
 import io.github.wifi_password_manager.ui.screen.integration.components.SetupExtra
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
+import io.github.wifi_password_manager.utils.Token
 
 @Composable
-fun ExportWifiSetupView() {
+fun ExportWifiSetupView(token: String?, onRegenerateToken: () -> Unit) {
     IntegrationSetupView(
         action = ExportWifiReceiver.ACTION_EXPORT_WIFI,
         receiverClass = ExportWifiReceiver::class,
+        token = token,
+        onRegenerateToken = onRegenerateToken,
         extras =
             listOf(
                 SetupExtra(
@@ -37,5 +40,5 @@ fun ExportWifiSetupView() {
 @Composable
 @PreviewWrapper(ThemeWrapper::class)
 private fun ExportWifiSetupViewPreview() {
-    ExportWifiSetupView()
+    ExportWifiSetupView(token = Token.generateToken(), onRegenerateToken = {})
 }

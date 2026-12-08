@@ -276,10 +276,14 @@
     <string name="external_integration_section">تكامل التطبيقات الخارجية</string>
     <string name="allow_insecure_receiver_title">السماح بالمستقبِل غير الآمن</string>
     <string name="allow_insecure_receiver_description">يسمح للتطبيقات الخارجية بإرسال نوايا (Intents) إلى هذا التطبيق</string>
+    <string name="require_receiver_token_title">طلب الرمز</string>
+    <string name="require_receiver_token_description">يجب أن ترسل التطبيقات الخارجية رمز الإعداد</string>
     <string name="integration_setup_title">معلومات الإعداد</string>
     <string name="integration_intent_section">تفاصيل Intent</string>
+    <string name="integration_token_section">المصادقة</string>
     <string name="integration_optional_extras_section">Extras اختيارية</string>
     <string name="integration_adb_command">أمر ADB للاختبار</string>
+    <string name="integration_regenerate_token">إعادة إنشاء الرمز</string>
     <string name="export_wifi_action">تصدير WiFi</string>
     <string name="persist_ephemeral_networks_action">حفظ الشبكات المؤقتة</string>
 

@@ -274,10 +274,14 @@
     <string name="external_integration_section">Внешняя интеграция приложений</string>
     <string name="allow_insecure_receiver_title">Разрешить небезопасный приёмник</string>
     <string name="allow_insecure_receiver_description">Разрешить внешним приложениям отправлять intents в это приложение</string>
+    <string name="require_receiver_token_title">Требовать токен</string>
+    <string name="require_receiver_token_description">Внешние приложения должны отправлять токен настройки</string>
     <string name="integration_setup_title">Информация о настройке</string>
     <string name="integration_intent_section">Параметры интента</string>
+    <string name="integration_token_section">Аутентификация</string>
     <string name="integration_optional_extras_section">Необязательные extras</string>
     <string name="integration_adb_command">Команда ADB для проверки</string>
+    <string name="integration_regenerate_token">Создать новый токен</string>
     <string name="export_wifi_action">Экспорт WiFi</string>
     <string name="persist_ephemeral_networks_action">Сохранить временные сети</string>
 

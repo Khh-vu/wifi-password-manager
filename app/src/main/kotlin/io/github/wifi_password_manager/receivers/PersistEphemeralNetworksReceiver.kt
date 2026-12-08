@@ -31,9 +31,8 @@ class PersistEphemeralNetworksReceiver : BroadcastReceiver(), KoinComponent {
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                check(settingRepository.getCurrentSettings().allowInsecureReceiver) {
-                    "Insecure receiver is disabled in settings"
-                }
+                val settings = settingRepository.getCurrentSettings()
+                settings.checkReceiverAccess(intent.getStringExtra(EXTRA_AUTH))
                 PersistEphemeralNetworksWorker.run(appContext)
                 pendingResult.setResult(Activity.RESULT_OK, null, null)
             } catch (e: Exception) {

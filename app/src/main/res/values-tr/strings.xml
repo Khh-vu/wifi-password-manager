@@ -272,10 +272,14 @@
     <string name="external_integration_section">Harici Uygulama Entegrasyonu</string>
     <string name="allow_insecure_receiver_title">Güvensiz Alıcıya İzin Ver</string>
     <string name="allow_insecure_receiver_description">Harici uygulamaların bu uygulamaya istek göndermesine izin verir</string>
+    <string name="require_receiver_token_title">Jeton Gerektir</string>
+    <string name="require_receiver_token_description">Harici uygulamalar kurulum jetonunu göndermelidir</string>
     <string name="integration_setup_title">Kurulum Bilgisi</string>
     <string name="integration_intent_section">Intent Ayrıntıları</string>
+    <string name="integration_token_section">Kimlik Doğrulama</string>
     <string name="integration_optional_extras_section">İsteğe Bağlı Extra\'lar</string>
     <string name="integration_adb_command">ADB Test Komutu</string>
+    <string name="integration_regenerate_token">Jetonu yeniden oluştur</string>
     <string name="export_wifi_action">WiFi\'ı Dışa Aktar</string>
     <string name="persist_ephemeral_networks_action">Geçici ağları hatırla</string>
 

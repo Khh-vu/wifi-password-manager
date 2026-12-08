@@ -276,10 +276,14 @@
     <string name="external_integration_section">External App Integration</string>
     <string name="allow_insecure_receiver_title">Allow Insecure Receiver</string>
     <string name="allow_insecure_receiver_description">Allows external apps to send intents to this app</string>
+    <string name="require_receiver_token_title">Require Token</string>
+    <string name="require_receiver_token_description">External apps must send the setup token</string>
     <string name="integration_setup_title">Setup Information</string>
     <string name="integration_intent_section">Intent Details</string>
+    <string name="integration_token_section">Authentication</string>
     <string name="integration_optional_extras_section">Optional Extras</string>
     <string name="integration_adb_command">ADB Test Command</string>
+    <string name="integration_regenerate_token">Regenerate token</string>
     <string name="export_wifi_action">Export WiFi</string>
     <string name="persist_ephemeral_networks_action">Persist Ephemeral Networks</string>
 

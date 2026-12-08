@@ -37,6 +37,8 @@ class SettingViewModel(
         data class ToggleAllowCacheMode(val value: Boolean) : Action
 
         data class ToggleAllowInsecureReceiver(val value: Boolean) : Action
+
+        data class ToggleRequireReceiverToken(val value: Boolean) : Action
     }
 
     sealed interface Event {
@@ -79,6 +81,9 @@ class SettingViewModel(
 
             is Action.ToggleAllowInsecureReceiver ->
                 updateSettings { it.copy(allowInsecureReceiver = action.value) }
+
+            is Action.ToggleRequireReceiverToken ->
+                updateSettings { it.copy(requireReceiverToken = action.value) }
         }
     }
 

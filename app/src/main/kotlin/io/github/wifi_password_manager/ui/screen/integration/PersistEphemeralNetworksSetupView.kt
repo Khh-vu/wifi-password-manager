@@ -8,10 +8,12 @@ import io.github.wifi_password_manager.ui.screen.integration.components.Integrat
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 
 @Composable
-fun PersistEphemeralNetworksSetupView() {
+fun PersistEphemeralNetworksSetupView(token: String?, onRegenerateToken: () -> Unit) {
     IntegrationSetupView(
         action = PersistEphemeralNetworksReceiver.ACTION_PERSIST_EPHEMERAL_NETWORKS,
         receiverClass = PersistEphemeralNetworksReceiver::class,
+        token = token,
+        onRegenerateToken = onRegenerateToken,
     )
 }
 
@@ -19,5 +21,8 @@ fun PersistEphemeralNetworksSetupView() {
 @Composable
 @PreviewWrapper(ThemeWrapper::class)
 private fun PersistEphemeralNetworksSetupViewPreview() {
-    PersistEphemeralNetworksSetupView()
+    PersistEphemeralNetworksSetupView(
+        token = "x7Kq2mVb9TzR4nLp0aYc8eWd3fGh6jUs1oPi5lNk-QA",
+        onRegenerateToken = {},
+    )
 }

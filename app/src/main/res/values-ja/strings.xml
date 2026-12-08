@@ -271,10 +271,14 @@
     <string name="external_integration_section">外部アプリ連携</string>
     <string name="allow_insecure_receiver_title">安全でないレシーバーを許可</string>
     <string name="allow_insecure_receiver_description">外部アプリがこのアプリにインテントを送信できるようにします</string>
+    <string name="require_receiver_token_title">トークンを必須にする</string>
+    <string name="require_receiver_token_description">外部アプリはセットアップトークンを送信する必要があります</string>
     <string name="integration_setup_title">セットアップ情報</string>
     <string name="integration_intent_section">インテントの詳細</string>
+    <string name="integration_token_section">認証</string>
     <string name="integration_optional_extras_section">オプションの Extra</string>
     <string name="integration_adb_command">ADB テストコマンド</string>
+    <string name="integration_regenerate_token">トークンを再生成</string>
     <string name="export_wifi_action">WiFiをエクスポート</string>
     <string name="persist_ephemeral_networks_action">一時ネットワークを保存</string>
 

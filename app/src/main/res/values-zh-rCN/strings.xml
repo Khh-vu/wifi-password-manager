@@ -271,10 +271,14 @@
     <string name="external_integration_section">外部应用集成</string>
     <string name="allow_insecure_receiver_title">允许不安全的接收器</string>
     <string name="allow_insecure_receiver_description">允许外部应用向此应用发送意图</string>
+    <string name="require_receiver_token_title">需要令牌</string>
+    <string name="require_receiver_token_description">外部应用必须发送设置令牌</string>
     <string name="integration_setup_title">设置信息</string>
     <string name="integration_intent_section">Intent 详情</string>
+    <string name="integration_token_section">身份验证</string>
     <string name="integration_optional_extras_section">可选 Extras</string>
     <string name="integration_adb_command">ADB 测试命令</string>
+    <string name="integration_regenerate_token">重新生成令牌</string>
     <string name="export_wifi_action">导出 WiFi</string>
     <string name="persist_ephemeral_networks_action">保留临时网络</string>
 

@@ -60,9 +60,8 @@ class ExportWifiReceiver : BroadcastReceiver(), KoinComponent {
     }
 
     private suspend fun export(context: Context, intent: Intent): Uri {
-        check(settingRepository.getCurrentSettings().allowInsecureReceiver) {
-            "Insecure receiver is disabled in settings"
-        }
+        val settings = settingRepository.getCurrentSettings()
+        settings.checkReceiverAccess(intent.getStringExtra(EXTRA_AUTH))
 
         val exportOption = extractExportOption(intent) ?: ExportOption.PLAIN
         val password = intent.getStringExtra(EXTRA_PASSWORD)
