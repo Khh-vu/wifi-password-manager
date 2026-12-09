@@ -29,7 +29,7 @@ fun rememberAppBackStack(): NavBackStack<NavKey> =
                         subclass(Route.LicenseScreen::class)
                         subclass(Route.ExportWifiSetupScreen::class)
                         subclass(Route.PersistEphemeralNetworksSetupScreen::class)
-                        subclass(Route.IWifiManagerMethodInspectorScreen::class)
+                        subclass(Route.MemberInspectorScreen::class)
                     }
                 }
             },

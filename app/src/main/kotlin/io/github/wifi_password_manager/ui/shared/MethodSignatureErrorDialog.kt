@@ -46,10 +46,10 @@ fun MethodSignatureErrorDialog(
     AlertDialog(
         modifier = modifier,
         onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(R.string.method_inspector_error_title)) },
+        title = { Text(text = stringResource(R.string.method_signature_error_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(text = stringResource(R.string.method_inspector_error_message))
+                Text(text = stringResource(R.string.method_signature_error_message))
                 Column(
                     modifier =
                         Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState()),
@@ -67,7 +67,7 @@ fun MethodSignatureErrorDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    val label = resources.getString(R.string.method_inspector_error_title)
+                    val label = resources.getString(R.string.method_signature_error_title)
                     scope.launch {
                         clipboard.setClipEntry(ClipData.newPlainText(label, report).toClipEntry())
                     }

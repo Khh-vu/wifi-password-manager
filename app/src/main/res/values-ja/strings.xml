@@ -316,17 +316,20 @@
     <string name="export_wifi_extra_password_hint">ファイルを暗号化（.bin）。</string>
     <string name="export_wifi_extra_filename_hint">デフォルト: タイムスタンプ。</string>
 
-    <!-- Method Inspector Screen -->
-    <string name="method_inspector_search_hint">メソッドを検索…</string>
-    <plurals name="method_inspector_title">
-        <item quantity="other">%d件のメソッド</item>
+    <!-- Member Inspector Screen -->
+    <string name="member_inspector_search_hint">メソッドとフィールドを検索…</string>
+    <plurals name="member_inspector_title">
+        <item quantity="other">%d件のメンバー</item>
     </plurals>
-    <string name="export_methods_success">メソッドをエクスポートしました</string>
-    <string name="export_methods_failed">メソッドのエクスポートに失敗しました</string>
+    <string name="export_members_success">メンバーをエクスポートしました</string>
+    <string name="export_members_failed">メンバーのエクスポートに失敗しました</string>
+    <string name="member_inspector_methods">メソッド</string>
+    <string name="member_inspector_instance_fields">インスタンスフィールド</string>
+    <string name="member_inspector_static_fields">静的フィールド</string>
 
-    <!-- Method Inspector Error Dialog -->
-    <string name="method_inspector_error_title">メソッドシグネチャエラー</string>
-    <string name="method_inspector_error_message">この端末のWiFiシステムサービスは、このアプリが対応していないメソッドシグネチャを使用しています。下のレポートをコピーして開発者に送信してください。今後のアップデートで修正されます。</string>
+    <!-- Method Signature Error Dialog -->
+    <string name="method_signature_error_title">メソッドシグネチャエラー</string>
+    <string name="method_signature_error_message">この端末のWiFiシステムサービスは、このアプリが対応していないメソッドシグネチャを使用しています。下のレポートをコピーして開発者に送信してください。今後のアップデートで修正されます。</string>
 
     <!-- Quick Settings Tiles -->
     <string name="auto_persist">自動保存</string>

@@ -1,4 +1,4 @@
-package io.github.wifi_password_manager.ui.screen.methodinspector
+package io.github.wifi_password_manager.ui.screen.memberinspector
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,22 +12,22 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
 @Composable
-fun <T : Any> MethodInspectorScreen(forClass: KClass<T>) {
+fun MemberInspectorScreen(forClass: KClass<*>) {
     val context = LocalContext.current
     val resources = LocalResources.current
 
-    val viewModel = koinViewModel<MethodInspectorViewModel<T>> { parametersOf(forClass) }
+    val viewModel = koinViewModel<MemberInspectorViewModel> { parametersOf(forClass) }
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     ObserveAsEvent(viewModel.event) { event ->
         when (event) {
-            is MethodInspectorViewModel.Event.ShowMessage -> {
+            is MemberInspectorViewModel.Event.ShowMessage -> {
                 context.toast(event.message.asString(resources))
             }
         }
     }
 
-    MethodInspectorView(
+    MemberInspectorView(
         state = state,
         searchState = viewModel.searchState,
         onAction = viewModel::onAction,

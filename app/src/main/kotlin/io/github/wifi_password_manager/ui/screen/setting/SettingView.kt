@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
 import io.github.wifi_password_manager.BuildConfig
 import io.github.wifi_password_manager.R
+import io.github.wifi_password_manager.domain.model.InspectorTarget
 import io.github.wifi_password_manager.domain.model.PrivilegedMode
 import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.Route
@@ -423,14 +424,17 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                     imageVector = BugReport,
                     title = stringResource(R.string.debugging),
                 ) {
-                    ListItem(
-                        onClick = {
-                            navBackStack.openSettingDetail(Route.IWifiManagerMethodInspectorScreen)
-                        },
-                        shapes = UiConfig.listItemShapes(),
-                        colors = UiConfig.listItemColors(),
-                    ) {
-                        Text(text = "IWifiManager Methods")
+                    InspectorTarget.entries.forEachIndexed { index, target ->
+                        if (index > 0) GroupedSectionItemDivider()
+                        ListItem(
+                            onClick = {
+                                navBackStack.openSettingDetail(Route.MemberInspectorScreen(target))
+                            },
+                            shapes = UiConfig.listItemShapes(),
+                            colors = UiConfig.listItemColors(),
+                        ) {
+                            Text(text = target.name)
+                        }
                     }
                 }
             }

@@ -8,7 +8,7 @@ import io.github.wifi_password_manager.domain.repository.WifiRepository
 import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.ui.screen.integration.IntegrationSetupViewModel
 import io.github.wifi_password_manager.ui.screen.locktimeout.LockTimeoutViewModel
-import io.github.wifi_password_manager.ui.screen.methodinspector.MethodInspectorViewModel
+import io.github.wifi_password_manager.ui.screen.memberinspector.MemberInspectorViewModel
 import io.github.wifi_password_manager.ui.screen.network.add.AddNetworkViewModel
 import io.github.wifi_password_manager.ui.screen.network.detail.NetworkDetailViewModel
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
@@ -65,6 +65,6 @@ class ViewModelModule {
         LockTimeoutViewModel(settingRepository)
 
     @KoinViewModel
-    fun <T : Any> methodInspectorViewModel(@InjectedParam forClass: KClass<T>, json: Json) =
-        MethodInspectorViewModel(forClass, json)
+    fun memberInspectorViewModel(@InjectedParam forClass: KClass<*>, json: Json) =
+        MemberInspectorViewModel(forClass, json)
 }

@@ -316,17 +316,20 @@
     <string name="export_wifi_extra_password_hint">加密文件（.bin）。</string>
     <string name="export_wifi_extra_filename_hint">默认：时间戳。</string>
 
-    <!-- Method Inspector Screen -->
-    <string name="method_inspector_search_hint">搜索方法…</string>
-    <plurals name="method_inspector_title">
-        <item quantity="other">%d 个方法</item>
+    <!-- Member Inspector Screen -->
+    <string name="member_inspector_search_hint">搜索方法和字段…</string>
+    <plurals name="member_inspector_title">
+        <item quantity="other">%d 个成员</item>
     </plurals>
-    <string name="export_methods_success">方法导出成功</string>
-    <string name="export_methods_failed">方法导出失败</string>
+    <string name="export_members_success">成员导出成功</string>
+    <string name="export_members_failed">成员导出失败</string>
+    <string name="member_inspector_methods">方法</string>
+    <string name="member_inspector_instance_fields">实例字段</string>
+    <string name="member_inspector_static_fields">静态字段</string>
 
-    <!-- Method Inspector Error Dialog -->
-    <string name="method_inspector_error_title">方法签名错误</string>
-    <string name="method_inspector_error_message">此设备的 WiFi 系统服务使用了本应用不支持的方法签名。请复制下方的报告并发送给开发者，以便在未来的更新中修复此问题。</string>
+    <!-- Method Signature Error Dialog -->
+    <string name="method_signature_error_title">方法签名错误</string>
+    <string name="method_signature_error_message">此设备的 WiFi 系统服务使用了本应用不支持的方法签名。请复制下方的报告并发送给开发者，以便在未来的更新中修复此问题。</string>
 
     <!-- Quick Settings Tiles -->
     <string name="auto_persist">自动保留</string>

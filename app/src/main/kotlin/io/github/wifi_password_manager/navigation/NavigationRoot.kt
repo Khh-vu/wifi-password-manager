@@ -1,6 +1,5 @@
 package io.github.wifi_password_manager.navigation
 
-import android.net.wifi.IWifiManager
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
@@ -28,7 +27,7 @@ import io.github.wifi_password_manager.ui.screen.integration.ExportWifiSetupScre
 import io.github.wifi_password_manager.ui.screen.integration.PersistEphemeralNetworksSetupScreen
 import io.github.wifi_password_manager.ui.screen.license.LicenseView
 import io.github.wifi_password_manager.ui.screen.locktimeout.LockTimeoutScreen
-import io.github.wifi_password_manager.ui.screen.methodinspector.MethodInspectorScreen
+import io.github.wifi_password_manager.ui.screen.memberinspector.MemberInspectorScreen
 import io.github.wifi_password_manager.ui.screen.network.add.AddNetworkScreen
 import io.github.wifi_password_manager.ui.screen.network.detail.NetworkDetailScreen
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListScreen
@@ -126,10 +125,8 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
                         ) {
                             PersistEphemeralNetworksSetupScreen()
                         }
-                        entry<Route.IWifiManagerMethodInspectorScreen>(
-                            metadata = settingDetailPane,
-                        ) {
-                            MethodInspectorScreen(IWifiManager::class)
+                        entry<Route.MemberInspectorScreen>(metadata = settingDetailPane) {
+                            MemberInspectorScreen(it.target.forClass)
                         }
                     },
             )

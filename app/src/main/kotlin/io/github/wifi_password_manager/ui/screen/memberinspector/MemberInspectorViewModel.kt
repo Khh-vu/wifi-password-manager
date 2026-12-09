@@ -1,6 +1,7 @@
-package io.github.wifi_password_manager.ui.screen.methodinspector
+package io.github.wifi_password_manager.ui.screen.memberinspector
 
 import android.util.Log
+import androidx.annotation.StringRes
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.Immutable
@@ -13,8 +14,11 @@ import io.github.vinceglb.filekit.dialogs.openFileSaver
 import io.github.vinceglb.filekit.exists
 import io.github.vinceglb.filekit.writeString
 import io.github.wifi_password_manager.R
-import io.github.wifi_password_manager.domain.model.MethodInspectorExport
+import io.github.wifi_password_manager.domain.model.Member
+import io.github.wifi_password_manager.domain.model.MemberInspectorExport
 import io.github.wifi_password_manager.utils.UiText
+import java.lang.reflect.Constructor
+import java.lang.reflect.Modifier
 import kotlin.reflect.KClass
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -39,23 +43,29 @@ import kotlinx.serialization.json.Json
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 
 @OptIn(FlowPreview::class)
-class MethodInspectorViewModel<T : Any>(
-    private val forClass: KClass<T>,
+class MemberInspectorViewModel(
+    private val forClass: KClass<*>,
     private val json: Json,
 ) : ViewModel() {
     companion object {
-        private const val TAG = "MethodInspectorViewModel"
+        private const val TAG = "MemberInspectorViewModel"
+    }
+
+    enum class Section(@StringRes val labelResId: Int) {
+        METHODS(R.string.member_inspector_methods),
+        INSTANCE_FIELDS(R.string.member_inspector_instance_fields),
+        STATIC_FIELDS(R.string.member_inspector_static_fields),
     }
 
     @Immutable
     data class State(
-        val methods: List<Pair<String, String>> = emptyList(),
+        val members: Map<Section, List<Member>> = emptyMap(),
         val isExporting: Boolean = false,
         val showingSearch: Boolean = false,
     )
 
     sealed interface Action {
-        data object ExportMethods : Action
+        data object ExportMembers : Action
 
         data object ToggleSearch : Action
     }
@@ -66,40 +76,69 @@ class MethodInspectorViewModel<T : Any>(
 
     private val methods =
         viewModelScope.async(Dispatchers.Default) {
-            HiddenApiBypass.getDeclaredMethods(forClass.java).associate {
-                it.name to it.toGenericString()
+            HiddenApiBypass.getDeclaredMethods(forClass.java)
+                .filterNot {
+                    it.isSynthetic ||
+                        (it is Constructor<*> && Modifier.isStatic(it.modifiers)) ||
+                        it.name in
+                            setOf(
+                                "writeToParcel",
+                                "describeContents",
+                                "toString",
+                                "equals",
+                                "hashCode",
+                            )
+                }
+                .map { Member(name = it.name, signature = it.toGenericString()) }
+        }
+
+    private val instanceFields =
+        viewModelScope.async(Dispatchers.Default) {
+            HiddenApiBypass.getInstanceFields(forClass.java).map {
+                Member(name = it.name, signature = it.toGenericString())
             }
+        }
+
+    private val staticFields =
+        viewModelScope.async(Dispatchers.Default) {
+            HiddenApiBypass.getStaticFields(forClass.java)
+                .filterNot { it.isSynthetic || it.name in setOf("CREATOR", "TAG") }
+                .map { Member(name = it.name, signature = it.toGenericString()) }
         }
 
     private val _isExporting = MutableStateFlow(false)
     private val _showingSearch = MutableStateFlow(false)
-    private val _methods = snapshotFlow {
+    private val _members = snapshotFlow {
         searchState.text
     }
         .debounce(200.milliseconds)
         .distinctUntilChanged()
         .map { searchText ->
             val query = searchText.trim()
-            methods
-                .await()
-                .let {
+            mapOf(
+                    Section.METHODS to methods.await(),
+                    Section.INSTANCE_FIELDS to instanceFields.await(),
+                    Section.STATIC_FIELDS to staticFields.await(),
+                )
+                .mapValues { [_, members] ->
                     if (query.isBlank()) {
-                        it
+                        members
                     } else {
-                        it.filter { [_, signature] -> signature.contains(query, ignoreCase = true) }
+                        members.filter { [_, signature] ->
+                            signature.contains(query, ignoreCase = true)
+                        }
                     }
                 }
-                .toList()
         }
 
     val state: StateFlow<State> =
         combine(
-                _methods,
+                _members,
                 _isExporting,
                 _showingSearch,
-            ) { methods, isExporting, showingSearch ->
+            ) { members, isExporting, showingSearch ->
                 State(
-                    methods = methods,
+                    members = members,
                     isExporting = isExporting,
                     showingSearch = showingSearch,
                 )
@@ -116,7 +155,7 @@ class MethodInspectorViewModel<T : Any>(
 
     fun onAction(action: Action) {
         when (action) {
-            is Action.ExportMethods -> onExportMethods()
+            is Action.ExportMembers -> onExportMembers()
             is Action.ToggleSearch -> onToggleSearch()
         }
     }
@@ -126,11 +165,11 @@ class MethodInspectorViewModel<T : Any>(
         searchState.clearText()
     }
 
-    private fun onExportMethods() {
+    private fun onExportMembers() {
         viewModelScope.launch {
             val file =
                 FileKit.openFileSaver(
-                    suggestedName = "${forClass.simpleName}_methods",
+                    suggestedName = "${forClass.simpleName}_members",
                     defaultExtension = "json",
                 ) ?: return@launch
 
@@ -138,7 +177,12 @@ class MethodInspectorViewModel<T : Any>(
 
             val result = runCatching {
                 withContext(Dispatchers.IO) {
-                    val data = MethodInspectorExport(methods = methods.await().values.toList())
+                    val data =
+                        MemberInspectorExport(
+                            methods = methods.await().map { it.signature },
+                            instanceFields = instanceFields.await().map { it.signature },
+                            staticFields = staticFields.await().map { it.signature },
+                        )
                     val jsonString = json.encodeToString(data)
                     file.writeString(jsonString)
                 }
@@ -147,13 +191,13 @@ class MethodInspectorViewModel<T : Any>(
             result.fold(
                 onSuccess = {
                     _event.send(
-                        Event.ShowMessage(UiText.StringResource(R.string.export_methods_success)),
+                        Event.ShowMessage(UiText.StringResource(R.string.export_members_success)),
                     )
                 },
                 onFailure = {
-                    Log.e(TAG, "Error exporting methods", it)
+                    Log.e(TAG, "Error exporting members", it)
                     _event.send(
-                        Event.ShowMessage(UiText.StringResource(R.string.export_methods_failed)),
+                        Event.ShowMessage(UiText.StringResource(R.string.export_members_failed)),
                     )
                     if (file.exists()) file.delete()
                 },

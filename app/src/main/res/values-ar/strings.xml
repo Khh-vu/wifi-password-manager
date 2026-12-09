@@ -321,22 +321,25 @@
     <string name="export_wifi_extra_password_hint">يشفّر الملف (.bin).</string>
     <string name="export_wifi_extra_filename_hint">الافتراضي: الطابع الزمني.</string>
 
-    <!-- Method Inspector Screen -->
-    <string name="method_inspector_search_hint">البحث في الدوال…</string>
-    <plurals name="method_inspector_title">
-        <item quantity="zero">لا دوال</item>
-        <item quantity="one">دالة واحدة</item>
-        <item quantity="two">دالتان</item>
-        <item quantity="few">%d دوال</item>
-        <item quantity="many">%d دالة</item>
-        <item quantity="other">%d دالة</item>
+    <!-- Member Inspector Screen -->
+    <string name="member_inspector_search_hint">البحث في الدوال والحقول…</string>
+    <plurals name="member_inspector_title">
+        <item quantity="zero">لا أعضاء</item>
+        <item quantity="one">عضو واحد</item>
+        <item quantity="two">عضوان</item>
+        <item quantity="few">%d أعضاء</item>
+        <item quantity="many">%d عضوًا</item>
+        <item quantity="other">%d عضو</item>
     </plurals>
-    <string name="export_methods_success">تم تصدير الدوال بنجاح</string>
-    <string name="export_methods_failed">فشل تصدير الدوال</string>
+    <string name="export_members_success">تم تصدير الأعضاء بنجاح</string>
+    <string name="export_members_failed">فشل تصدير الأعضاء</string>
+    <string name="member_inspector_methods">الدوال</string>
+    <string name="member_inspector_instance_fields">حقول المثيل</string>
+    <string name="member_inspector_static_fields">الحقول الثابتة</string>
 
-    <!-- Method Inspector Error Dialog -->
-    <string name="method_inspector_error_title">خطأ في توقيع الدالة</string>
-    <string name="method_inspector_error_message">تستخدم خدمة نظام WiFi في هذا الجهاز توقيع دالة (Method Signature) لا يدعمه هذا التطبيق. يرجى نسخ التقرير أدناه وإرساله إلى المطوّر ليتم إصلاح ذلك في تحديث مستقبلي.</string>
+    <!-- Method Signature Error Dialog -->
+    <string name="method_signature_error_title">خطأ في توقيع الدالة</string>
+    <string name="method_signature_error_message">تستخدم خدمة نظام WiFi في هذا الجهاز توقيع دالة (Method Signature) لا يدعمه هذا التطبيق. يرجى نسخ التقرير أدناه وإرساله إلى المطوّر ليتم إصلاح ذلك في تحديث مستقبلي.</string>
 
     <!-- Quick Settings Tiles -->
     <string name="auto_persist">حفظ تلقائي</string>

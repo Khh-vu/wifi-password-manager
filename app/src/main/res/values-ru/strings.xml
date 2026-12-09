@@ -319,20 +319,23 @@
     <string name="export_wifi_extra_password_hint">Шифрует файл (.bin).</string>
     <string name="export_wifi_extra_filename_hint">По умолчанию: временная метка.</string>
 
-    <!-- Method Inspector Screen -->
-    <string name="method_inspector_search_hint">Поиск методов…</string>
-    <plurals name="method_inspector_title">
-        <item quantity="one">Метод: %d</item>
-        <item quantity="few">Метода: %d</item>
-        <item quantity="many">Методов: %d</item>
-        <item quantity="other">Методов: %d</item>
+    <!-- Member Inspector Screen -->
+    <string name="member_inspector_search_hint">Поиск методов и полей…</string>
+    <plurals name="member_inspector_title">
+        <item quantity="one">Член: %d</item>
+        <item quantity="few">Члена: %d</item>
+        <item quantity="many">Членов: %d</item>
+        <item quantity="other">Членов: %d</item>
     </plurals>
-    <string name="export_methods_success">Методы успешно экспортированы</string>
-    <string name="export_methods_failed">Ошибка при экспорте методов</string>
+    <string name="export_members_success">Члены успешно экспортированы</string>
+    <string name="export_members_failed">Ошибка при экспорте членов</string>
+    <string name="member_inspector_methods">Методы</string>
+    <string name="member_inspector_instance_fields">Поля экземпляра</string>
+    <string name="member_inspector_static_fields">Статические поля</string>
 
-    <!-- Method Inspector Error Dialog -->
-    <string name="method_inspector_error_title">Ошибка сигнатуры метода</string>
-    <string name="method_inspector_error_message">Системная служба WiFi этого устройства использует сигнатуру метода, которую приложение не поддерживает. Пожалуйста, скопируйте отчёт ниже и отправьте его разработчику, чтобы это можно было исправить в будущем обновлении.</string>
+    <!-- Method Signature Error Dialog -->
+    <string name="method_signature_error_title">Ошибка сигнатуры метода</string>
+    <string name="method_signature_error_message">Системная служба WiFi этого устройства использует сигнатуру метода, которую приложение не поддерживает. Пожалуйста, скопируйте отчёт ниже и отправьте его разработчику, чтобы это можно было исправить в будущем обновлении.</string>
 
     <!-- Quick Settings Tiles -->
     <string name="auto_persist">Автосохранение</string>

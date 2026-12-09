@@ -321,18 +321,21 @@
     <string name="export_wifi_extra_password_hint">Encrypts the file (.bin).</string>
     <string name="export_wifi_extra_filename_hint">Default: timestamp.</string>
 
-    <!-- Method Inspector Screen -->
-    <string name="method_inspector_search_hint">Search methods…</string>
-    <plurals name="method_inspector_title">
-        <item quantity="one">%d Method</item>
-        <item quantity="other">%d Methods</item>
+    <!-- Member Inspector Screen -->
+    <string name="member_inspector_search_hint">Search methods and fields…</string>
+    <plurals name="member_inspector_title">
+        <item quantity="one">%d Member</item>
+        <item quantity="other">%d Members</item>
     </plurals>
-    <string name="export_methods_success">Methods exported successfully</string>
-    <string name="export_methods_failed">Failed to export methods</string>
+    <string name="export_members_success">Members exported successfully</string>
+    <string name="export_members_failed">Failed to export members</string>
+    <string name="member_inspector_methods">Methods</string>
+    <string name="member_inspector_instance_fields">Instance fields</string>
+    <string name="member_inspector_static_fields">Static fields</string>
 
-    <!-- Method Inspector Error Dialog -->
-    <string name="method_inspector_error_title">Method Signature Error</string>
-    <string name="method_inspector_error_message">This device\'s WiFi system service uses a method signature this app doesn\'t support. Please copy the report below and send it to the developer so it can be fixed in a future update.</string>
+    <!-- Method Signature Error Dialog -->
+    <string name="method_signature_error_title">Method Signature Error</string>
+    <string name="method_signature_error_message">This device\'s WiFi system service uses a method signature this app doesn\'t support. Please copy the report below and send it to the developer so it can be fixed in a future update.</string>
 
     <!-- Quick Settings Tiles -->
     <string name="auto_persist">Auto-persist</string>

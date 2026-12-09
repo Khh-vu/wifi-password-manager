@@ -317,18 +317,21 @@
     <string name="export_wifi_extra_password_hint">Dosyayı şifreler (.bin).</string>
     <string name="export_wifi_extra_filename_hint">Varsayılan: zaman damgası.</string>
 
-    <!-- Method Inspector Screen -->
-    <string name="method_inspector_search_hint">Metotları ara…</string>
-    <plurals name="method_inspector_title">
-        <item quantity="one">%d metot</item>
-        <item quantity="other">%d metot</item>
+    <!-- Member Inspector Screen -->
+    <string name="member_inspector_search_hint">Metot ve alanları ara…</string>
+    <plurals name="member_inspector_title">
+        <item quantity="one">%d üye</item>
+        <item quantity="other">%d üye</item>
     </plurals>
-    <string name="export_methods_success">Metotlar başarıyla dışa aktarıldı</string>
-    <string name="export_methods_failed">Metotları dışa aktarma başarısız</string>
+    <string name="export_members_success">Üyeler başarıyla dışa aktarıldı</string>
+    <string name="export_members_failed">Üyeleri dışa aktarma başarısız</string>
+    <string name="member_inspector_methods">Metotlar</string>
+    <string name="member_inspector_instance_fields">Örnek alanları</string>
+    <string name="member_inspector_static_fields">Statik alanlar</string>
 
-    <!-- Method Inspector Error Dialog -->
-    <string name="method_inspector_error_title">Metod İmzası Hatası</string>
-    <string name="method_inspector_error_message">Bu cihazın WiFi sistem hizmeti, bu uygulamanın desteklemediği bir metod imzası kullanıyor. Gelecekteki bir güncellemede düzeltilebilmesi için lütfen aşağıdaki raporu kopyalayıp geliştiriciye gönderin.</string>
+    <!-- Method Signature Error Dialog -->
+    <string name="method_signature_error_title">Metod İmzası Hatası</string>
+    <string name="method_signature_error_message">Bu cihazın WiFi sistem hizmeti, bu uygulamanın desteklemediği bir metod imzası kullanıyor. Gelecekteki bir güncellemede düzeltilebilmesi için lütfen aşağıdaki raporu kopyalayıp geliştiriciye gönderin.</string>
 
     <!-- Quick Settings Tiles -->
     <string name="auto_persist">Otomatik hatırla</string>
