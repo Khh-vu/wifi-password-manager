@@ -308,6 +308,15 @@
     <string name="about_section">Hakkında</string>
     <string name="license_title">Lisans</string>
     <string name="license_description">Açık kaynak lisansları görüntüle</string>
+    <plurals name="license_library_count">
+        <item quantity="one">%d kütüphane</item>
+        <item quantity="other">%d kütüphane</item>
+    </plurals>
+    <string name="license_no_license">Lisans yok</string>
+    <string name="license_website">Web sitesi</string>
+    <string name="license_author">Yazar</string>
+    <string name="license_no_text_title">Lisans metni mevcut değil</string>
+    <string name="license_no_text_description">Bu kütüphanenin paket meta verileri lisans metni içermiyor.</string>
     <string name="source_code_title">Kaynak Kodu</string>
     <string name="version_title">Sürüm</string>
     <string name="build_type_title">Yapı Türü</string>

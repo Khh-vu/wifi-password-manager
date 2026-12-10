@@ -6,22 +6,16 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -48,9 +42,6 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.composeunstyled.Thumb
-import com.composeunstyled.ThumbVisibility
-import com.composeunstyled.UnstyledVerticalScrollbar
 import com.composeunstyled.rememberScrollbarState
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.Member
@@ -67,8 +58,8 @@ import io.github.wifi_password_manager.ui.shared.ExpansionItem
 import io.github.wifi_password_manager.ui.shared.LoadingDialog
 import io.github.wifi_password_manager.ui.shared.SearchBar
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
+import io.github.wifi_password_manager.ui.shared.VerticalScrollbar
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
-import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -185,7 +176,6 @@ fun MemberInspectorView(
         },
     ) { innerPadding ->
         val listState = rememberLazyListState()
-        val scrollbarState = rememberScrollbarState(listState)
 
         Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
@@ -224,37 +214,11 @@ fun MemberInspectorView(
                 }
             }
 
-            UnstyledVerticalScrollbar(
-                scrollbarState = scrollbarState,
-                modifier =
-                    Modifier.align(Alignment.TopEnd)
-                        .fillMaxHeight()
-                        .width(8.dp)
-                        .padding(
-                            top = innerPadding.calculateTopPadding(),
-                            bottom = innerPadding.calculateBottomPadding(),
-                        )
-                        .background(
-                            MaterialTheme.colorScheme.onSurface.copy(alpha = .2f),
-                            CircleShape,
-                        ),
-            ) {
-                Thumb(
-                    modifier =
-                        Modifier.fillMaxWidth()
-                            .heightIn(min = 36.dp)
-                            .background(
-                                MaterialTheme.colorScheme.primary.copy(alpha = .9f),
-                                CircleShape,
-                            ),
-                    thumbVisibility =
-                        ThumbVisibility.HideWhileIdle(
-                            enter = fadeIn(),
-                            exit = fadeOut(),
-                            hideDelay = 500.milliseconds,
-                        ),
-                )
-            }
+            VerticalScrollbar(
+                modifier = Modifier.align(Alignment.TopEnd),
+                scrollbarState = rememberScrollbarState(listState),
+                contentPadding = innerPadding,
+            )
         }
     }
 

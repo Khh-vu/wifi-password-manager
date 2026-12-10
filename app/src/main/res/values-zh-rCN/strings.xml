@@ -307,6 +307,14 @@
     <string name="about_section">关于</string>
     <string name="license_title">许可证</string>
     <string name="license_description">查看开源许可证</string>
+    <plurals name="license_library_count">
+        <item quantity="other">%d 个库</item>
+    </plurals>
+    <string name="license_no_license">无许可证</string>
+    <string name="license_website">网站</string>
+    <string name="license_author">作者</string>
+    <string name="license_no_text_title">无可用的许可证文本</string>
+    <string name="license_no_text_description">此库的软件包元数据中未包含许可证文本。</string>
     <string name="source_code_title">源代码</string>
     <string name="version_title">版本</string>
     <string name="build_type_title">构建类型</string>

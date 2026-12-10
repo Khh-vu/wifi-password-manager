@@ -19,7 +19,9 @@ sealed interface Route : NavKey {
 
     @Serializable data object LockTimeoutScreen : SettingDetail, NavKey
 
-    @Serializable data object LicenseScreen : SettingDetail, NavKey
+    @Serializable data object LicenseListScreen : SettingDetail, NavKey
+
+    @Serializable data class LicenseDetailScreen(val uniqueId: String) : SettingDetail, NavKey
 
     @Serializable data object ExportWifiSetupScreen : SettingDetail, NavKey
 

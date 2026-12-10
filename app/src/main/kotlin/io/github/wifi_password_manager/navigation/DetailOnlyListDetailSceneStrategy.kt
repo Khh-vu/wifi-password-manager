@@ -20,5 +20,8 @@ class DetailOnlyListDetailSceneStrategy<T : Any>(private val delegate: ListDetai
 
         fun detailPane(sceneKey: Any = Unit): Map<String, Any> =
             ListDetailSceneStrategy.detailPane(sceneKey) + (DETAIL_KEY to true)
+
+        fun extraPane(sceneKey: Any = Unit): Map<String, Any> =
+            ListDetailSceneStrategy.extraPane(sceneKey) + (DETAIL_KEY to true)
     }
 }

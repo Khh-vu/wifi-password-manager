@@ -312,6 +312,15 @@
     <string name="about_section">About</string>
     <string name="license_title">License</string>
     <string name="license_description">See open source licenses</string>
+    <plurals name="license_library_count">
+        <item quantity="one">%d library</item>
+        <item quantity="other">%d libraries</item>
+    </plurals>
+    <string name="license_no_license">No license</string>
+    <string name="license_website">Website</string>
+    <string name="license_author">Author</string>
+    <string name="license_no_text_title">No license text available</string>
+    <string name="license_no_text_description">This library\'s package metadata does not include license text.</string>
     <string name="source_code_title">Source Code</string>
     <string name="version_title">Version</string>
     <string name="build_type_title">Build Type</string>

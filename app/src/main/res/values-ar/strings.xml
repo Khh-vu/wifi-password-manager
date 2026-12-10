@@ -312,6 +312,19 @@
     <string name="about_section">حول</string>
     <string name="license_title">الترخيص</string>
     <string name="license_description">عرض تراخيص المصادر المفتوحة</string>
+    <plurals name="license_library_count">
+        <item quantity="zero">لا مكتبات</item>
+        <item quantity="one">مكتبة واحدة</item>
+        <item quantity="two">مكتبتان</item>
+        <item quantity="few">%d مكتبات</item>
+        <item quantity="many">%d مكتبة</item>
+        <item quantity="other">%d مكتبة</item>
+    </plurals>
+    <string name="license_no_license">بدون ترخيص</string>
+    <string name="license_website">الموقع الإلكتروني</string>
+    <string name="license_author">المؤلف</string>
+    <string name="license_no_text_title">نص الترخيص غير متوفر</string>
+    <string name="license_no_text_description">لا تتضمن بيانات الحزمة الوصفية لهذه المكتبة نص الترخيص.</string>
     <string name="source_code_title">كود المصدر</string>
     <string name="version_title">الإصدار</string>
     <string name="build_type_title">نوع البناء</string>

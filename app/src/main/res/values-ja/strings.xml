@@ -307,6 +307,14 @@
     <string name="about_section">このアプリについて</string>
     <string name="license_title">ライセンス</string>
     <string name="license_description">オープンソースライセンスを表示</string>
+    <plurals name="license_library_count">
+        <item quantity="other">%d 件のライブラリ</item>
+    </plurals>
+    <string name="license_no_license">ライセンスなし</string>
+    <string name="license_website">ウェブサイト</string>
+    <string name="license_author">作成者</string>
+    <string name="license_no_text_title">ライセンス本文がありません</string>
+    <string name="license_no_text_description">このライブラリのパッケージメタデータには、ライセンス本文が含まれていません。</string>
     <string name="source_code_title">ソースコード</string>
     <string name="version_title">バージョン</string>
     <string name="build_type_title">ビルドタイプ</string>

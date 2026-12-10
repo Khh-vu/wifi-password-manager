@@ -365,7 +365,7 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                     title = stringResource(R.string.about_section),
                 ) {
                     ListItem(
-                        onClick = { navBackStack.openSettingDetail(Route.LicenseScreen) },
+                        onClick = { navBackStack.openSettingDetail(Route.LicenseListScreen) },
                         supportingContent = {
                             Text(text = stringResource(R.string.license_description))
                         },

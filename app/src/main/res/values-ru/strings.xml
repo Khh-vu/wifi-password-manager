@@ -310,6 +310,17 @@
     <string name="about_section">О приложении</string>
     <string name="license_title">Лицензия</string>
     <string name="license_description">Просмотреть лицензии открытого ПО</string>
+    <plurals name="license_library_count">
+        <item quantity="one">%d библиотека</item>
+        <item quantity="few">%d библиотеки</item>
+        <item quantity="many">%d библиотек</item>
+        <item quantity="other">%d библиотеки</item>
+    </plurals>
+    <string name="license_no_license">Нет лицензии</string>
+    <string name="license_website">Веб-сайт</string>
+    <string name="license_author">Автор</string>
+    <string name="license_no_text_title">Текст лицензии недоступен</string>
+    <string name="license_no_text_description">Метаданные пакета этой библиотеки не содержат текста лицензии.</string>
     <string name="source_code_title">Исходный код</string>
     <string name="version_title">Версия</string>
     <string name="build_type_title">Тип сборки</string>

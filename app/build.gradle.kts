@@ -190,7 +190,6 @@ dependencies {
 
     // AboutLibraries
     implementation(libs.aboutlibraries.compose.core)
-    implementation(libs.aboutlibraries.compose.m3)
     implementation(libs.aboutlibraries.core)
 
     // Compose Unstyled

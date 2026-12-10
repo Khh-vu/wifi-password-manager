@@ -26,7 +26,8 @@ fun rememberAppBackStack(): NavBackStack<NavKey> =
                         subclass(Route.AddNetworkScreen::class)
                         subclass(Route.SettingScreen::class)
                         subclass(Route.LockTimeoutScreen::class)
-                        subclass(Route.LicenseScreen::class)
+                        subclass(Route.LicenseListScreen::class)
+                        subclass(Route.LicenseDetailScreen::class)
                         subclass(Route.ExportWifiSetupScreen::class)
                         subclass(Route.PersistEphemeralNetworksSetupScreen::class)
                         subclass(Route.MemberInspectorScreen::class)
@@ -44,6 +45,11 @@ fun NavBackStack<NavKey>.openNetworkDetail(network: WifiNetwork) {
 fun NavBackStack<NavKey>.openSettingDetail(route: Route.SettingDetail) {
     removeAll { it is Route.SettingDetail }
     add(route)
+}
+
+fun NavBackStack<NavKey>.openLicenseDetail(uniqueId: String) {
+    removeAll { it is Route.LicenseDetailScreen }
+    add(Route.LicenseDetailScreen(uniqueId))
 }
 
 fun NavBackStack<NavKey>.closeSetting() {
