@@ -50,10 +50,10 @@ import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.Route
 import io.github.wifi_password_manager.ui.LocalSettings
 import io.github.wifi_password_manager.ui.UiConfig
-import io.github.wifi_password_manager.ui.icons.Close
 import io.github.wifi_password_manager.ui.icons.Download
 import io.github.wifi_password_manager.ui.icons.Search
 import io.github.wifi_password_manager.ui.shared.BackButton
+import io.github.wifi_password_manager.ui.shared.CloseButton
 import io.github.wifi_password_manager.ui.shared.ExpansionItem
 import io.github.wifi_password_manager.ui.shared.LoadingDialog
 import io.github.wifi_password_manager.ui.shared.SearchBar
@@ -131,13 +131,10 @@ fun MemberInspectorView(
                                 )
                             }
                             if (!LocalBackButtonVisibility.current) {
-                                TooltipIconButton(
+                                CloseButton(
                                     onClick = {
                                         navBackStack.removeAll { it is Route.SettingDetail }
                                     },
-                                    imageVector = Close,
-                                    tooltip = stringResource(R.string.close),
-                                    positioning = TooltipAnchorPosition.Below,
                                 )
                             }
                         },

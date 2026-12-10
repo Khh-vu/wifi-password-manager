@@ -18,7 +18,6 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -30,7 +29,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -65,7 +63,6 @@ import io.github.wifi_password_manager.navigation.LocalBackButtonVisibility
 import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.Route
 import io.github.wifi_password_manager.ui.UiConfig
-import io.github.wifi_password_manager.ui.icons.Close
 import io.github.wifi_password_manager.ui.icons.History
 import io.github.wifi_password_manager.ui.icons.Info
 import io.github.wifi_password_manager.ui.icons.Lock
@@ -73,12 +70,12 @@ import io.github.wifi_password_manager.ui.icons.Tune
 import io.github.wifi_password_manager.ui.icons.Wifi
 import io.github.wifi_password_manager.ui.screen.network.detail.components.NetworkActions
 import io.github.wifi_password_manager.ui.shared.BackButton
+import io.github.wifi_password_manager.ui.shared.CloseButton
 import io.github.wifi_password_manager.ui.shared.ForgetNetworkDialog
 import io.github.wifi_password_manager.ui.shared.GroupedSection
 import io.github.wifi_password_manager.ui.shared.GroupedSectionItemDivider
 import io.github.wifi_password_manager.ui.shared.PasswordItem
 import io.github.wifi_password_manager.ui.shared.SwitchListItem
-import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.shared.WifiQRDialog
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 import io.github.wifi_password_manager.utils.MOCK
@@ -86,7 +83,6 @@ import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NetworkDetailView(
     state: NetworkDetailViewModel.State,
@@ -140,13 +136,10 @@ fun NetworkDetailView(
                 },
                 actions = {
                     if (!LocalBackButtonVisibility.current) {
-                        TooltipIconButton(
+                        CloseButton(
                             onClick = {
                                 navBackStack.removeAll { it is Route.NetworkDetailScreen }
                             },
-                            imageVector = Close,
-                            tooltip = stringResource(R.string.close),
-                            positioning = TooltipAnchorPosition.Below,
                         )
                     }
                 },

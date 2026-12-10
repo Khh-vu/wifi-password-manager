@@ -11,14 +11,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -38,18 +36,17 @@ import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.navigation.LocalBackButtonVisibility
 import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.Route
-import io.github.wifi_password_manager.ui.icons.Close
 import io.github.wifi_password_manager.ui.icons.OpenInNew
 import io.github.wifi_password_manager.ui.screen.license.detail.components.LibraryInfoCard
 import io.github.wifi_password_manager.ui.screen.license.detail.components.LicenseTextCard
 import io.github.wifi_password_manager.ui.screen.license.detail.components.NoLicenseTextCard
 import io.github.wifi_password_manager.ui.screen.license.mockLibraries
 import io.github.wifi_password_manager.ui.shared.BackButton
-import io.github.wifi_password_manager.ui.shared.TooltipIconButton
+import io.github.wifi_password_manager.ui.shared.CloseButton
 import io.github.wifi_password_manager.ui.shared.VerticalScrollbar
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun LicenseDetailView(library: Library?) {
     val uriHandler = LocalUriHandler.current
@@ -87,13 +84,10 @@ fun LicenseDetailView(library: Library?) {
                         }
                     }
                     if (!LocalBackButtonVisibility.current) {
-                        TooltipIconButton(
+                        CloseButton(
                             onClick = {
                                 navBackStack.removeAll { it is Route.LicenseDetailScreen }
                             },
-                            imageVector = Close,
-                            tooltip = stringResource(R.string.close),
-                            positioning = TooltipAnchorPosition.Below,
                         )
                     }
                 },
