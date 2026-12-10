@@ -9,4 +9,6 @@ data class DeviceInfo(
     val model: String = Build.MODEL ?: "Unknown",
     val manufacturer: String = Build.MANUFACTURER ?: "Unknown",
     val osVersion: String = "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
+    val codename: String = Build.VERSION.CODENAME,
+    val previewSdkInt: Int = Build.VERSION.PREVIEW_SDK_INT,
 )
