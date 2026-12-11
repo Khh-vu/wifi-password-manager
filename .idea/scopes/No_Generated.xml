@@ -1,0 +1,3 @@
+<component name="DependencyValidationManager">
+  <scope name="No Generated" pattern="file:*//*&amp;&amp;!file:build//*&amp;&amp;!file:*/build//*&amp;&amp;!file:*//build//*&amp;&amp;!file:*.md&amp;&amp;!file:*//*.md" />
+</component>
