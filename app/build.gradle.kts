@@ -35,8 +35,8 @@ android {
         applicationId = "io.github.wifi_password_manager"
         minSdk { version = release(29) }
         targetSdk { version = release(37) }
-        versionCode = 26
-        versionName = "2.0.0-dev.2"
+        versionCode = 27
+        versionName = "2.0.0-dev.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField(
