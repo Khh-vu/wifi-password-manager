@@ -103,6 +103,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -114,6 +116,11 @@ jobs:
         with:
           name: release-files
           path: ./artifacts
+
+      - name: Attest artifacts
+        uses: actions/attest@v4
+        with:
+          subject-path: ./artifacts/apk/release/app-release.apk
 
       - name: Create GitHub Release
         env:
