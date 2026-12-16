@@ -34,6 +34,7 @@ fun NetworkActions(
     connected: Boolean,
     isConnecting: Boolean,
     isCacheMode: Boolean,
+    canShare: Boolean,
     onForget: () -> Unit,
     onShowQr: () -> Unit,
     onAction: (NetworkDetailViewModel.Action) -> Unit,
@@ -63,14 +64,16 @@ fun NetworkActions(
                     ),
             )
         }
-        if (isCacheMode) Spacer(Modifier.weight(1f))
-        ActionButton(
-            modifier = Modifier.weight(1f),
-            onClick = onShowQr,
-            imageVector = QrCode2,
-            label = stringResource(R.string.share),
-        )
-        if (isCacheMode) Spacer(Modifier.weight(1f))
+        if (canShare) {
+            if (isCacheMode) Spacer(Modifier.weight(1f))
+            ActionButton(
+                modifier = Modifier.weight(1f),
+                onClick = onShowQr,
+                imageVector = QrCode2,
+                label = stringResource(R.string.share),
+            )
+            if (isCacheMode) Spacer(Modifier.weight(1f))
+        }
     }
 }
 
@@ -114,6 +117,7 @@ private fun ConnectedNetworkActionsPreview() {
         connected = true,
         isConnecting = false,
         isCacheMode = false,
+        canShare = true,
         onForget = {},
         onShowQr = {},
         onAction = {},
@@ -128,6 +132,7 @@ private fun DisconnectedNetworkActionsPreview() {
         connected = false,
         isConnecting = false,
         isCacheMode = false,
+        canShare = true,
         onForget = {},
         onShowQr = {},
         onAction = {},
@@ -142,6 +147,7 @@ private fun CacheModeNetworkActionsPreview() {
         connected = false,
         isConnecting = false,
         isCacheMode = true,
+        canShare = true,
         onForget = {},
         onShowQr = {},
         onAction = {},

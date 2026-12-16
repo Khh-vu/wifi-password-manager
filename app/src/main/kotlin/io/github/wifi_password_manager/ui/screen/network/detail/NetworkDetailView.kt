@@ -1,6 +1,5 @@
 package io.github.wifi_password_manager.ui.screen.network.detail
 
-import android.content.ClipData
 import android.os.Build
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -43,15 +42,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -68,6 +64,8 @@ import io.github.wifi_password_manager.ui.icons.Info
 import io.github.wifi_password_manager.ui.icons.Lock
 import io.github.wifi_password_manager.ui.icons.Tune
 import io.github.wifi_password_manager.ui.icons.Wifi
+import io.github.wifi_password_manager.ui.screen.network.detail.components.CopyableItem
+import io.github.wifi_password_manager.ui.screen.network.detail.components.EnterpriseSection
 import io.github.wifi_password_manager.ui.screen.network.detail.components.NetworkActions
 import io.github.wifi_password_manager.ui.shared.BackButton
 import io.github.wifi_password_manager.ui.shared.CloseButton
@@ -189,18 +187,26 @@ fun NetworkDetailView(
                 }
             }
 
-            item {
-                NetworkActions(
-                    connected = connectionInfo != null,
-                    isConnecting = state.isConnecting,
-                    isCacheMode = state.isCacheMode,
-                    onForget = { showForgetConfirm = true },
-                    onShowQr = { showQr = true },
-                    onAction = onAction,
-                )
+            if (!state.isCacheMode || !network.isEap) {
+                item {
+                    NetworkActions(
+                        connected = connectionInfo != null,
+                        isConnecting = state.isConnecting,
+                        isCacheMode = state.isCacheMode,
+                        canShare = !network.isEap,
+                        onForget = { showForgetConfirm = true },
+                        onShowQr = { showQr = true },
+                        onAction = onAction,
+                    )
+                }
             }
 
-            if (network.securityType.none { it in WifiNetwork.SecurityType.withoutPassword }) {
+            network.enterprise?.let { item { EnterpriseSection(enterprise = it) } }
+
+            if (
+                network.password.isNotEmpty() &&
+                    network.securityType.none { it in WifiNetwork.SecurityType.withoutPassword }
+            ) {
                 item {
                     GroupedSection(
                         imageVector = Lock,
@@ -453,44 +459,6 @@ fun NetworkDetailView(
                 onAction(NetworkDetailViewModel.Action.Forget(it))
             },
         )
-    }
-}
-
-@Composable
-private fun CopyableItem(label: String, value: String?) {
-    val clipboard = LocalClipboard.current
-    val scope = rememberCoroutineScope()
-
-    val trailingContent =
-        @Composable {
-            Text(
-                text = value ?: stringResource(R.string.unknown),
-                fontFamily = FontFamily.Monospace.takeIf { value != null },
-            )
-        }
-
-    if (value == null) {
-        ListItem(
-            trailingContent = trailingContent,
-            shapes = UiConfig.listItemShapes(),
-            colors = UiConfig.listItemColors(),
-        ) {
-            Text(text = label)
-        }
-    } else {
-        ListItem(
-            onClick = {},
-            onLongClick = {
-                scope.launch {
-                    clipboard.setClipEntry(ClipData.newPlainText(label, value).toClipEntry())
-                }
-            },
-            trailingContent = trailingContent,
-            shapes = UiConfig.listItemShapes(),
-            colors = UiConfig.listItemColors(),
-        ) {
-            Text(text = label)
-        }
     }
 }
 

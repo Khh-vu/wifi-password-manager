@@ -31,6 +31,7 @@ import io.github.wifi_password_manager.domain.repository.WifiRepository
 import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.manager.SystemApiErrorReporter
 import io.github.wifi_password_manager.manager.isSystemApiMismatch
+import io.github.wifi_password_manager.utils.withoutEap
 import kotlin.collections.map
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
@@ -140,6 +141,11 @@ class WifiRepositoryImpl(
         return sameSsid.filter { it.networkId in netIds }
     }
 
+    private fun WifiNetwork.isSameNetwork(other: WifiNetwork): Boolean =
+        ssid == other.ssid &&
+            password == other.password &&
+            securityType.any(other.securityType::contains)
+
     private suspend fun markNotExistInSystem(networks: List<WifiNetwork>) {
         wifiNetworkDao.markNotExistInSystem(
             networks.flatMap { old -> old.securityType.map { old.ssid to it.name } },
@@ -238,11 +244,7 @@ class WifiRepositoryImpl(
         return withDataSource(false) { source ->
             val configs = source.getPrivilegedConfiguredNetworks()
             val networks = configs.map(WifiNetwork::fromWifiConfiguration)
-            if (networks.isEmpty()) {
-                wifiNetworkDao.markAllNotExistInSystem()
-            } else {
-                wifiNetworkDao.syncNetworks(networks.map { it.toEntity() })
-            }
+            wifiNetworkDao.syncNetworks(networks.map { it.toEntity() })
             true
         }
     }
@@ -252,10 +254,16 @@ class WifiRepositoryImpl(
             source
                 .getPrivilegedConfiguredNetworks()
                 .map(WifiNetwork::fromWifiConfiguration)
-                .filter { it.ssid == network.ssid && it.password == network.password }
+                .filter { it.isSameNetwork(network) }
                 .forEach { source.forget(it.networkId) }
         }
-        if (removeFromApp) wifiNetworkDao.deleteNetwork(network.ssid, network.password)
+        if (removeFromApp) {
+            wifiNetworkDao.deleteNetwork(
+                network.ssid,
+                network.password,
+                network.securityType.map { it.name },
+            )
+        }
         refresh()
     }
 
@@ -300,10 +308,7 @@ class WifiRepositoryImpl(
             withDataSource(false) { source ->
                 val configs =
                     source.getPrivilegedConfiguredNetworks().filter { config ->
-                        val saved = WifiNetwork.fromWifiConfiguration(config)
-                        saved.ssid == network.ssid &&
-                            saved.securityType.any { it in network.securityType } &&
-                            saved.password == network.password
+                        WifiNetwork.fromWifiConfiguration(config).isSameNetwork(network)
                     }
                 configs.isNotEmpty() &&
                     configs
@@ -327,6 +332,7 @@ class WifiRepositoryImpl(
     ): ImportResult {
         val cards =
             networks
+                .withoutEap()
                 .groupBy { it.ssid to it.password }
                 .values
                 .map { duplicateNetworks ->
@@ -372,17 +378,24 @@ class WifiRepositoryImpl(
                     it.password == network.password
                 }
 
-            withDataSource(Unit) { source ->
-                if (same.isNotEmpty()) {
-                    val _ = same.any { source.connect(netId = it.networkId) }
-                    return@withDataSource
+            val requested =
+                withDataSource(false) { source ->
+                    if (same.isNotEmpty()) {
+                        return@withDataSource same.any { source.connect(netId = it.networkId) }
+                    }
+
+                    if (network.isEap) return@withDataSource false
+
+                    others.map { it.networkId }.toSet().forEach { source.forget(it) }
+                    markNotExistInSystem(others)
+                    network.copy(existInSystem = false).toWifiConfigurations().any {
+                        source.connect(config = it)
+                    }
                 }
 
-                others.map { it.networkId }.toSet().forEach { source.forget(it) }
-                markNotExistInSystem(others)
-                for (config in network.copy(existInSystem = false).toWifiConfigurations()) {
-                    if (source.connect(config = config)) return@withDataSource
-                }
+            if (network.isEap && !requested) {
+                refresh()
+                return@withContext false
             }
 
             withDataSource(false) { source ->
@@ -407,7 +420,7 @@ class WifiRepositoryImpl(
                     source
                         .getPrivilegedConfiguredNetworks()
                         .map(WifiNetwork::fromWifiConfiguration)
-                        .filter { it.ssid == network.ssid && it.password == network.password }
+                        .filter { it.isSameNetwork(network) }
                         .forEach { source.forget(it.networkId) }
                     others
                         .flatMap { it.copy(existInSystem = false).toWifiConfigurations() }

@@ -225,7 +225,7 @@ fun AddNetworkView(
                         expanded = expanded,
                         onDismissRequest = { expanded = false },
                     ) {
-                        WifiNetwork.SecurityType.entries.forEach { security ->
+                        WifiNetwork.SecurityType.noEap.forEach { security ->
                             DropdownMenuItem(
                                 text = { Text(text = stringResource(security.labelResId)) },
                                 onClick = {
@@ -325,7 +325,7 @@ private fun AddNetworkViewPreview() {
     AddNetworkView(
         state =
             AddNetworkViewModel.State(
-                security = WifiNetwork.SecurityType.entries.random(),
+                security = WifiNetwork.SecurityType.noEap.random(),
                 canSaveToDevice = true,
                 saveToDevice = Random.nextBoolean(),
             ),

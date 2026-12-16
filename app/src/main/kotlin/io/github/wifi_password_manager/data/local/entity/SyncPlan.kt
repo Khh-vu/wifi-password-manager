@@ -1,5 +1,7 @@
 package io.github.wifi_password_manager.data.local.entity
 
+import io.github.wifi_password_manager.domain.model.WifiNetwork.SecurityType
+
 data class SyncPlan(val upserts: List<WifiNetworkEntity>, val deletes: List<WifiNetworkEntity>)
 
 fun planSync(
@@ -30,11 +32,14 @@ fun planSync(
             }
         stamped.copy(note = old?.note ?: notes[network.ssid to network.password])
     }
-    val notInSystem =
+    val [deletedEap, notInSystem] =
         existing
             .filter { it.existInSystem && it.key !in matched }
-            .map { it.copy(existInSystem = false) }
-    return SyncPlan(upserts = upserts + notInSystem, deletes = deletes)
+            .partition { it.securityTypes == SecurityType.EAP.name }
+    return SyncPlan(
+        upserts = upserts + notInSystem.map { it.copy(existInSystem = false) },
+        deletes = deletes + deletedEap,
+    )
 }
 
 private fun WifiNetworkEntity.withTimestamps(
@@ -58,4 +63,5 @@ private fun WifiNetworkEntity.hasSameSettings(other: WifiNetworkEntity): Boolean
         hidden == other.hidden &&
         autojoin == other.autojoin &&
         meteredOverride == other.meteredOverride &&
-        macRandomizationSetting == other.macRandomizationSetting
+        macRandomizationSetting == other.macRandomizationSetting &&
+        enterprise == other.enterprise

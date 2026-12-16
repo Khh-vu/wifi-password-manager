@@ -1,7 +1,9 @@
 package io.github.wifi_password_manager.data.local.entity
 
 import androidx.room3.ColumnInfo
+import androidx.room3.Embedded
 import androidx.room3.Entity
+import io.github.wifi_password_manager.domain.model.EnterpriseConfig
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 
 @Entity(tableName = "wifi_networks", primaryKeys = ["ssid", "securityTypes", "password"])
@@ -19,6 +21,7 @@ data class WifiNetworkEntity(
     val randomizedMacAddress: String? = null,
     val createdAt: Long? = null,
     val updatedAt: Long? = null,
+    @Embedded(prefix = "eap_") val enterprise: EnterpriseConfig? = null,
 )
 
 val WifiNetworkEntity.key
@@ -37,6 +40,7 @@ fun WifiNetwork.toEntity(): WifiNetworkEntity {
         meteredOverride = meteredOverride,
         macRandomizationSetting = macRandomizationSetting,
         randomizedMacAddress = randomizedMacAddress,
+        enterprise = enterprise,
     )
 }
 
@@ -55,5 +59,6 @@ fun WifiNetworkEntity.toDomain(): WifiNetwork {
         randomizedMacAddress = randomizedMacAddress,
         createdAt = createdAt,
         updatedAt = updatedAt,
+        enterprise = enterprise,
     )
 }

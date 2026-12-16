@@ -11,6 +11,7 @@
     <string name="close">关闭</string>
     <string name="undo">撤销</string>
     <string name="unknown">未知</string>
+    <string name="unknown_value">未知 (%1$d)</string>
     <string name="on">开</string>
     <string name="off">关</string>
     <string name="warning">警告</string>
@@ -50,6 +51,12 @@
     <string name="security_wpa2">WPA/WPA2</string>
     <string name="security_wpa3">WPA3-个人版</string>
     <string name="security_wep">WEP</string>
+    <string name="security_eap">企业级 (EAP)</string>
+    <string name="eap_method">EAP 方法</string>
+    <string name="eap_phase2">阶段 2 身份验证</string>
+    <string name="eap_identity">身份</string>
+    <string name="eap_anonymous_identity">匿名身份</string>
+    <string name="eap_domain">域名</string>
 
     <!-- WiFi Network: Metered -->
     <string name="metered_section">按流量计费</string>

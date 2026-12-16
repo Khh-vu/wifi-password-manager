@@ -58,6 +58,12 @@ public class WifiConfigurationHidden {
 
     public boolean shared;
 
+    public WifiEnterpriseConfig enterpriseConfig;
+
+    public boolean isEnterprise() {
+        throw new RuntimeException("Stub!");
+    }
+
     @RequiresApi(Build.VERSION_CODES.R)
     public boolean allowAutojoin;
 

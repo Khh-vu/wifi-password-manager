@@ -50,27 +50,22 @@ fun ForgetNetworkDialog(
     onDismiss: () -> Unit,
     onConfirm: (Boolean) -> Unit,
 ) {
-    val title = stringResource(R.string.forget_confirmation_title)
-    if (network.existInSystem) {
-        ForgetDialog(
-            modifier = modifier,
-            title = title,
-            message = stringResource(R.string.forget_removed_from_device, network.ssid),
-            removeFromAppMessage =
-                stringResource(R.string.forget_removed_from_device_and_app, network.ssid),
-            onDismiss = onDismiss,
-            onConfirm = onConfirm,
-        )
-    } else {
-        ForgetDialog(
-            modifier = modifier,
-            title = title,
-            message = stringResource(R.string.forget_removed_from_app, network.ssid),
-            removeFromAppMessage = null,
-            onDismiss = onDismiss,
-            onConfirm = { onConfirm(true) },
-        )
-    }
+    val deviceAndApp = stringResource(R.string.forget_removed_from_device_and_app, network.ssid)
+    val canKeepInApp = network.existInSystem && !network.isEap
+    ForgetDialog(
+        modifier = modifier,
+        title = stringResource(R.string.forget_confirmation_title),
+        message =
+            when {
+                network.isEap -> deviceAndApp
+                network.existInSystem ->
+                    stringResource(R.string.forget_removed_from_device, network.ssid)
+                else -> stringResource(R.string.forget_removed_from_app, network.ssid)
+            },
+        removeFromAppMessage = deviceAndApp.takeIf { canKeepInApp },
+        onDismiss = onDismiss,
+        onConfirm = { onConfirm(it || !canKeepInApp) },
+    )
 }
 
 @Composable

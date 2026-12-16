@@ -11,6 +11,7 @@
     <string name="close">Закрыть</string>
     <string name="undo">Отменить</string>
     <string name="unknown">Неизвестно</string>
+    <string name="unknown_value">Неизвестно (%1$d)</string>
     <string name="on">Вкл.</string>
     <string name="off">Выкл.</string>
     <string name="warning">Внимание</string>
@@ -50,6 +51,12 @@
     <string name="security_wpa2">WPA/WPA2</string>
     <string name="security_wpa3">WPA3-Personal</string>
     <string name="security_wep">WEP</string>
+    <string name="security_eap">Корпоративная (EAP)</string>
+    <string name="eap_method">Метод EAP</string>
+    <string name="eap_phase2">Фаза 2</string>
+    <string name="eap_identity">Идентификатор</string>
+    <string name="eap_anonymous_identity">Анонимный идентификатор</string>
+    <string name="eap_domain">Домен</string>
 
     <!-- WiFi Network: Metered -->
     <string name="metered_section">Лимитное подключение</string>

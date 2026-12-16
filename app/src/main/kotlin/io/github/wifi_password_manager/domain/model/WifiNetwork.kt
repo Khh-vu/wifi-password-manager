@@ -35,6 +35,7 @@ data class WifiNetwork(
     @Transient val randomizedMacAddress: String? = null,
     @Transient val createdAt: Long? = null,
     @Transient val updatedAt: Long? = null,
+    @Transient val enterprise: EnterpriseConfig? = null,
 ) {
     @Serializable
     enum class SecurityType(@StringRes val labelResId: Int) {
@@ -42,11 +43,13 @@ data class WifiNetwork(
         OWE(R.string.security_owe),
         WPA2(R.string.security_wpa2),
         WPA3(R.string.security_wpa3),
-        WEP(R.string.security_wep);
+        WEP(R.string.security_wep),
+        EAP(R.string.security_eap);
 
         companion object {
             val withoutPassword: Set<SecurityType> = setOf(OPEN, OWE)
             val withPassword: Set<SecurityType> = setOf(WPA2, WPA3, WEP)
+            val noEap: Set<SecurityType> = setOf(OPEN, OWE, WPA2, WPA3, WEP)
         }
     }
 
@@ -81,6 +84,9 @@ data class WifiNetwork(
                 get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) AUTO else PERSISTENT
         }
     }
+
+    val isEap: Boolean
+        get() = SecurityType.EAP in securityType
 
     val securityLabel: String
         @Composable

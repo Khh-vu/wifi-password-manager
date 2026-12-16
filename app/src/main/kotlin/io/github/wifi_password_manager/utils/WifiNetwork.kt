@@ -22,7 +22,7 @@ val WifiNetwork.Companion.MOCK
         }
 
 fun List<WifiNetwork>.groupBySsidAndPassword(): List<WifiNetwork> = groupBy {
-    it.ssid to it.password
+    Triple(it.ssid, it.password, it.isEap)
 }
     .values
     .map { rows ->
@@ -41,3 +41,9 @@ fun List<WifiNetwork>.groupBySsidAndPassword(): List<WifiNetwork> = groupBy {
             it.existInSystem
         },
     )
+
+fun List<WifiNetwork>.withoutEap(): List<WifiNetwork> = mapNotNull { network ->
+    (network.securityType - SecurityType.EAP)
+        .takeIf { it.isNotEmpty() }
+        ?.let { network.copy(securityType = it) }
+}

@@ -11,6 +11,7 @@
     <string name="close">إغلاق</string>
     <string name="undo">تراجع</string>
     <string name="unknown">غير معروف</string>
+    <string name="unknown_value">غير معروف (%1$d)</string>
     <string name="on">تشغيل</string>
     <string name="off">إيقاف</string>
     <string name="warning">تحذير</string>
@@ -50,6 +51,12 @@
     <string name="security_wpa2">WPA/WPA2</string>
     <string name="security_wpa3">WPA3-Personal</string>
     <string name="security_wep">WEP</string>
+    <string name="security_eap">مؤسسية (EAP)</string>
+    <string name="eap_method">طريقة EAP</string>
+    <string name="eap_phase2">المرحلة 2</string>
+    <string name="eap_identity">الهوية</string>
+    <string name="eap_anonymous_identity">الهوية المجهولة</string>
+    <string name="eap_domain">النطاق</string>
 
     <!-- WiFi Network: Metered -->
     <string name="metered_section">الاستخدام المحدود</string>

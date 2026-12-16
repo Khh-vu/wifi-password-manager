@@ -5,12 +5,14 @@ import android.net.wifi.WifiConfiguration
 import android.net.wifi.WifiConfigurationHidden
 import android.os.Build
 import dev.rikka.tools.refine.Refine
+import io.github.wifi_password_manager.domain.model.EnterpriseConfig
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.domain.model.WifiNetwork.SecurityType
 
 val WifiConfigurationHidden.simpleKey: String
     get() {
         return when {
+            isEnterprise -> enterpriseConfig?.password.orEmpty()
             !preSharedKey.isNullOrBlank() -> preSharedKey.removeSurrounding("\"")
             !wepKeys.all { it.isNullOrBlank() } ->
                 wepKeys.filterNotNull().joinToString("\n") { it.removeSurrounding("\"") }
@@ -22,12 +24,13 @@ val WifiConfigurationHidden.simpleKey: String
 val WifiConfigurationHidden.securityType: SecurityType
     get() {
         return when {
+            isEnterprise -> SecurityType.EAP
+
             allowedKeyManagement.get(WifiConfiguration.KeyMgmt.SAE) -> SecurityType.WPA3
 
             allowedKeyManagement.get(WifiConfiguration.KeyMgmt.OWE) -> SecurityType.OWE
 
             allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA_PSK) ||
-                allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA_EAP) ||
                 allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA2_PSK) -> SecurityType.WPA2
 
             allowedKeyManagement.get(WifiConfiguration.KeyMgmt.NONE) && wepKeys[0] != null ->
@@ -61,17 +64,22 @@ fun WifiNetwork.Companion.fromWifiConfiguration(config: WifiConfiguration): Wifi
         macRandomizationSetting = network.macRandomizationSetting,
         randomizedMacAddress =
             network.randomizedMacAddress.toString().takeIf { it != "02:00:00:00:00:00" },
+        enterprise =
+            if (!network.isEnterprise || network.enterpriseConfig == null) null
+            else EnterpriseConfig.fromWifiEnterpriseConfig(network.enterpriseConfig),
     )
 }
 
 @SuppressLint("InlinedApi")
 fun WifiNetwork.toWifiConfigurations(): List<WifiConfiguration> {
-    return securityType.map { type ->
+    return securityType.mapNotNull { type ->
         val config =
             WifiConfigurationHidden().apply {
                 networkId = if (existInSystem) this@toWifiConfigurations.networkId else -1
                 SSID = "\"$ssid\""
                 when (type) {
+                    SecurityType.EAP -> return@mapNotNull null
+
                     SecurityType.OPEN -> {
                         setSecurityParams(WifiConfiguration.SECURITY_TYPE_OPEN)
                     }

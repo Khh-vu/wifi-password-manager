@@ -11,6 +11,7 @@
     <string name="close">閉じる</string>
     <string name="undo">元に戻す</string>
     <string name="unknown">不明</string>
+    <string name="unknown_value">不明 (%1$d)</string>
     <string name="on">オン</string>
     <string name="off">オフ</string>
     <string name="warning">警告</string>
@@ -50,6 +51,12 @@
     <string name="security_wpa2">WPA/WPA2</string>
     <string name="security_wpa3">WPA3-Personal</string>
     <string name="security_wep">WEP</string>
+    <string name="security_eap">エンタープライズ (EAP)</string>
+    <string name="eap_method">EAP 方式</string>
+    <string name="eap_phase2">フェーズ 2 認証</string>
+    <string name="eap_identity">ID</string>
+    <string name="eap_anonymous_identity">匿名 ID</string>
+    <string name="eap_domain">ドメイン</string>
 
     <!-- WiFi Network: Metered -->
     <string name="metered_section">従量制</string>

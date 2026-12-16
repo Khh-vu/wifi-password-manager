@@ -69,10 +69,13 @@ interface WifiNetworkDao {
         }
     }
 
-    @Query("UPDATE wifi_networks SET existInSystem = 0") suspend fun markAllNotExistInSystem()
-
-    @Query("DELETE FROM wifi_networks WHERE ssid = :ssid AND password = :password")
-    suspend fun deleteNetwork(ssid: String, password: String)
+    @Query(
+        """
+            DELETE FROM wifi_networks
+            WHERE ssid = :ssid AND password = :password AND securityTypes IN (:securityTypes)
+        """,
+    )
+    suspend fun deleteNetwork(ssid: String, password: String, securityTypes: List<String>)
 
     @Query("DELETE FROM wifi_networks") suspend fun clearNetworks()
 

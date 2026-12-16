@@ -64,76 +64,80 @@ fun WifiCardDropdownMenu(
             )
         }
 
-        Spacer(Modifier.height(MenuDefaults.GroupSpacing))
+        if (!isCacheMode || !network.isEap) {
+            Spacer(Modifier.height(MenuDefaults.GroupSpacing))
 
-        DropdownMenuGroup(
-            shapes = MenuDefaults.groupShapes(shape = MenuDefaults.middleGroupShape),
-        ) {
-            if (!isCacheMode) {
-                DropdownMenuItem(
-                    onClick = {
-                        onDismissRequest()
-                        onForgetRequest()
-                    },
-                    text = { Text(text = stringResource(R.string.forget_action)) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Delete,
-                            contentDescription = stringResource(R.string.forget_action),
-                        )
-                    },
-                    colors =
-                        MenuDefaults.itemColors(
-                            textColor = MaterialTheme.colorScheme.error,
-                            leadingIconColor = MaterialTheme.colorScheme.error,
-                        ),
-                )
-
-                DropdownMenuItem(
-                    onClick = {
-                        onDismissRequest()
-                        if (connected) {
-                            onAction(NetworkListViewModel.Action.Disconnect)
-                        } else {
-                            onAction(NetworkListViewModel.Action.Connect(network))
-                        }
-                    },
-                    text = {
-                        Text(
-                            text =
-                                stringResource(
-                                    if (connected) R.string.disconnect_action
-                                    else R.string.connect_action,
-                                ),
-                        )
-                    },
-                    enabled = connectionStatus !is WifiConnectionStatus.Connecting,
-                    leadingIcon = {
-                        Icon(
-                            imageVector = if (connected) Close else Wifi,
-                            contentDescription =
-                                stringResource(
-                                    if (connected) R.string.disconnect_action
-                                    else R.string.connect_action,
-                                ),
-                        )
-                    },
-                )
-            }
-
-            DropdownMenuItem(
-                onClick = {
-                    onDismissRequest()
-                    onShowWifiQrRequest()
-                },
-                text = { Text(text = stringResource(R.string.wifi_qr_code)) },
-                leadingIcon = {
-                    Icon(
-                        imageVector = QrCode2,
-                        contentDescription = stringResource(R.string.show_wifi_qr_code),
+            DropdownMenuGroup(
+                shapes = MenuDefaults.groupShapes(shape = MenuDefaults.middleGroupShape),
+            ) {
+                if (!isCacheMode) {
+                    DropdownMenuItem(
+                        onClick = {
+                            onDismissRequest()
+                            onForgetRequest()
+                        },
+                        text = { Text(text = stringResource(R.string.forget_action)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Delete,
+                                contentDescription = stringResource(R.string.forget_action),
+                            )
+                        },
+                        colors =
+                            MenuDefaults.itemColors(
+                                textColor = MaterialTheme.colorScheme.error,
+                                leadingIconColor = MaterialTheme.colorScheme.error,
+                            ),
                     )
-                },
-            )
+
+                    DropdownMenuItem(
+                        onClick = {
+                            onDismissRequest()
+                            if (connected) {
+                                onAction(NetworkListViewModel.Action.Disconnect)
+                            } else {
+                                onAction(NetworkListViewModel.Action.Connect(network))
+                            }
+                        },
+                        text = {
+                            Text(
+                                text =
+                                    stringResource(
+                                        if (connected) R.string.disconnect_action
+                                        else R.string.connect_action,
+                                    ),
+                            )
+                        },
+                        enabled = connectionStatus !is WifiConnectionStatus.Connecting,
+                        leadingIcon = {
+                            Icon(
+                                imageVector = if (connected) Close else Wifi,
+                                contentDescription =
+                                    stringResource(
+                                        if (connected) R.string.disconnect_action
+                                        else R.string.connect_action,
+                                    ),
+                            )
+                        },
+                    )
+                }
+
+                if (!network.isEap) {
+                    DropdownMenuItem(
+                        onClick = {
+                            onDismissRequest()
+                            onShowWifiQrRequest()
+                        },
+                        text = { Text(text = stringResource(R.string.wifi_qr_code)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = QrCode2,
+                                contentDescription = stringResource(R.string.show_wifi_qr_code),
+                            )
+                        },
+                    )
+                }
+            }
         }
 
         Spacer(Modifier.height(MenuDefaults.GroupSpacing))

@@ -10,6 +10,7 @@ import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.domain.model.WifiNetwork.SecurityType
 import io.github.wifi_password_manager.domain.repository.FileRepository
 import io.github.wifi_password_manager.utils.Crypto
+import io.github.wifi_password_manager.utils.withoutEap
 import java.io.ByteArrayOutputStream
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
@@ -33,10 +34,11 @@ class FileRepositoryImpl(private val json: Json, private val dispatcher: Corouti
         password: String?,
     ): ByteArray =
         withContext(dispatcher) {
+            val exported = networks.withoutEap()
             val data =
                 when (option) {
-                    ExportOption.PLAIN -> json.encodeToString(networks).toByteArray()
-                    ExportOption.COMPRESSED -> networksToGZip(networks)
+                    ExportOption.PLAIN -> json.encodeToString(exported).toByteArray()
+                    ExportOption.COMPRESSED -> networksToGZip(exported)
                 }
             if (password.isNullOrEmpty()) data else Crypto.encrypt(data, password, option)
         }

@@ -37,7 +37,8 @@ class AddNetworkViewModel(
         fun passwordError(security: WifiNetwork.SecurityType, password: String): Int? =
             when (security) {
                 WifiNetwork.SecurityType.OPEN,
-                WifiNetwork.SecurityType.OWE -> null
+                WifiNetwork.SecurityType.OWE,
+                WifiNetwork.SecurityType.EAP -> null
                 WifiNetwork.SecurityType.WPA2 ->
                     R.string.password_error_wpa2.takeIf { password.length !in 8..63 }
                 WifiNetwork.SecurityType.WPA3 ->

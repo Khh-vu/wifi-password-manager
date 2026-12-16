@@ -14,7 +14,7 @@ import io.github.wifi_password_manager.data.local.entity.WifiNetworkFtsEntity
 
 @Database(
     entities = [WifiNetworkEntity::class, WifiNetworkFtsEntity::class],
-    version = 9,
+    version = 10,
     autoMigrations =
         [
             AutoMigration(2, 3),
@@ -24,6 +24,7 @@ import io.github.wifi_password_manager.data.local.entity.WifiNetworkFtsEntity
             AutoMigration(6, 7, spec = AppDatabase.Migration6To7Spec::class),
             AutoMigration(7, 8, spec = AppDatabase.Migration7To8Spec::class),
             AutoMigration(8, 9, spec = AppDatabase.Migration8To9Spec::class),
+            AutoMigration(9, 10, spec = AppDatabase.Migration9To10Spec::class),
         ],
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -69,6 +70,28 @@ abstract class AppDatabase : RoomDatabase() {
     @DeleteColumn(tableName = "wifi_networks", columnName = "private")
     class Migration8To9Spec : AutoMigrationSpec {
         override suspend fun onPostMigrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                "INSERT INTO `wifi_networks_fts`(`wifi_networks_fts`) VALUES('rebuild')",
+            )
+        }
+    }
+
+    class Migration9To10Spec : AutoMigrationSpec {
+        override suspend fun onPostMigrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                """
+                DELETE FROM `wifi_networks`
+                WHERE `securityTypes` = 'WPA2' AND `password` = '' AND `existInSystem` = 0
+                """
+                    .trimIndent(),
+            )
+            connection.execSQL(
+                """
+                UPDATE `wifi_networks` SET `securityTypes` = 'EAP'
+                WHERE `securityTypes` = 'WPA2' AND `password` = '' AND `existInSystem` = 1
+                """
+                    .trimIndent(),
+            )
             connection.execSQL(
                 "INSERT INTO `wifi_networks_fts`(`wifi_networks_fts`) VALUES('rebuild')",
             )

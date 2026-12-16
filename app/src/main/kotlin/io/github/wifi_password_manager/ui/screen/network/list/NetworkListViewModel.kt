@@ -107,6 +107,11 @@ class NetworkListViewModel(
             labelResId = R.string.security_wep,
             matches = { SecurityType.WEP in it.securityType },
         ),
+        EAP(
+            group = Group.SECURITY,
+            labelResId = R.string.security_eap,
+            matches = { SecurityType.EAP in it.securityType },
+        ),
         HAS_NOTE(
             group = Group.ATTRIBUTES,
             labelResId = R.string.filter_has_note,

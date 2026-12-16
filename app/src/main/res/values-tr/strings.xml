@@ -11,6 +11,7 @@
     <string name="close">Kapat</string>
     <string name="undo">Geri al</string>
     <string name="unknown">Bilinmiyor</string>
+    <string name="unknown_value">Bilinmiyor (%1$d)</string>
     <string name="on">Açık</string>
     <string name="off">Kapalı</string>
     <string name="warning">Uyarı</string>
@@ -50,6 +51,12 @@
     <string name="security_wpa2">WPA/WPA2</string>
     <string name="security_wpa3">WPA3-Kişisel</string>
     <string name="security_wep">WEP</string>
+    <string name="security_eap">Kurumsal (EAP)</string>
+    <string name="eap_method">EAP yöntemi</string>
+    <string name="eap_phase2">2. aşama</string>
+    <string name="eap_identity">Kimlik</string>
+    <string name="eap_anonymous_identity">Anonim kimlik</string>
+    <string name="eap_domain">Alan adı</string>
 
     <!-- WiFi Network: Metered -->
     <string name="metered_section">Sayaçlı bağlantı</string>

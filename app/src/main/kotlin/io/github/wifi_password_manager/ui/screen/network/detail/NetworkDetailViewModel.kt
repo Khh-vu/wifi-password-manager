@@ -124,7 +124,9 @@ class NetworkDetailViewModel(
             wifiRepository.getAllNetworks().collect { networks ->
                 val live =
                     networks.groupBySsidAndPassword().find {
-                        it.ssid == network.ssid && it.password == network.password
+                        it.ssid == network.ssid &&
+                            it.password == network.password &&
+                            it.isEap == network.isEap
                     }
                 if (live == null) {
                     _event.send(Event.Close)
