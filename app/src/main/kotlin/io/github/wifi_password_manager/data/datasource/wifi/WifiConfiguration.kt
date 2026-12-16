@@ -23,20 +23,27 @@ val WifiConfigurationHidden.simpleKey: String
 
 val WifiConfigurationHidden.securityType: SecurityType
     get() {
-        return when {
-            isEnterprise -> SecurityType.EAP
-
-            allowedKeyManagement.get(WifiConfiguration.KeyMgmt.SAE) -> SecurityType.WPA3
-
-            allowedKeyManagement.get(WifiConfiguration.KeyMgmt.OWE) -> SecurityType.OWE
-
-            allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA_PSK) ||
-                allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA2_PSK) -> SecurityType.WPA2
-
-            allowedKeyManagement.get(WifiConfiguration.KeyMgmt.NONE) && wepKeys[0] != null ->
-                SecurityType.WEP
-
-            else -> SecurityType.OPEN
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            when {
+                isEnterprise -> SecurityType.EAP
+                isSecurityType(WifiConfiguration.SECURITY_TYPE_SAE) -> SecurityType.WPA3
+                isSecurityType(WifiConfiguration.SECURITY_TYPE_OWE) -> SecurityType.OWE
+                isSecurityType(WifiConfiguration.SECURITY_TYPE_PSK) -> SecurityType.WPA2
+                isSecurityType(WifiConfiguration.SECURITY_TYPE_WEP) -> SecurityType.WEP
+                else -> SecurityType.OPEN
+            }
+        } else {
+            when {
+                isEnterprise -> SecurityType.EAP
+                allowedKeyManagement.get(WifiConfiguration.KeyMgmt.SAE) -> SecurityType.WPA3
+                allowedKeyManagement.get(WifiConfiguration.KeyMgmt.OWE) -> SecurityType.OWE
+                allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA_PSK) ||
+                    allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WPA2_PSK) ->
+                    SecurityType.WPA2
+                allowedKeyManagement.get(WifiConfiguration.KeyMgmt.NONE) &&
+                    wepKeys.any { it != null } -> SecurityType.WEP
+                else -> SecurityType.OPEN
+            }
         }
     }
 

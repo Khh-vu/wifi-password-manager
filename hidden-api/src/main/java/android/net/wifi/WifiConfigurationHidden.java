@@ -22,6 +22,11 @@ public class WifiConfigurationHidden {
         throw new RuntimeException("Stub!");
     }
 
+    @RequiresApi(Build.VERSION_CODES.S)
+    public boolean isSecurityType(int securityType) {
+        throw new RuntimeException("Stub!");
+    }
+
     public int networkId;
 
     public String SSID;
