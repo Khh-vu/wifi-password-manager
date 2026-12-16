@@ -29,3 +29,15 @@ fun List<WifiNetwork>.withoutEap(): List<WifiNetwork> = mapNotNull { network ->
         .takeIf { it.isNotEmpty() }
         ?.let { network.copy(securityType = it) }
 }
+
+data class AvailableActions(val forget: Boolean, val connect: Boolean, val share: Boolean) {
+    val any: Boolean
+        get() = forget || connect || share
+}
+
+fun WifiNetwork.availableActions(isCacheMode: Boolean) =
+    AvailableActions(
+        forget = !isCacheMode || !existInSystem,
+        connect = !isCacheMode,
+        share = !isEap,
+    )

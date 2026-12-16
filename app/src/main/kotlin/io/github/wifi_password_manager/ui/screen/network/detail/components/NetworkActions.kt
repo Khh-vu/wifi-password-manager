@@ -3,7 +3,6 @@ package io.github.wifi_password_manager.ui.screen.network.detail.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButtonDefaults
@@ -27,26 +26,28 @@ import io.github.wifi_password_manager.ui.icons.Wifi
 import io.github.wifi_password_manager.ui.screen.network.detail.NetworkDetailViewModel
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
+import io.github.wifi_password_manager.utils.AvailableActions
 
 @Composable
 fun NetworkActions(
     modifier: Modifier = Modifier,
     connected: Boolean,
     isConnecting: Boolean,
-    isCacheMode: Boolean,
-    canShare: Boolean,
+    actions: AvailableActions,
     onForget: () -> Unit,
     onShowQr: () -> Unit,
     onAction: (NetworkDetailViewModel.Action) -> Unit,
 ) {
     Row(modifier = modifier) {
-        if (!isCacheMode) {
+        if (actions.forget) {
             ActionButton(
                 modifier = Modifier.weight(1f),
                 onClick = onForget,
                 imageVector = Delete,
                 label = stringResource(R.string.forget_action),
             )
+        }
+        if (actions.connect) {
             ActionButton(
                 modifier = Modifier.weight(1f),
                 onClick = {
@@ -64,15 +65,13 @@ fun NetworkActions(
                     ),
             )
         }
-        if (canShare) {
-            if (isCacheMode) Spacer(Modifier.weight(1f))
+        if (actions.share) {
             ActionButton(
                 modifier = Modifier.weight(1f),
                 onClick = onShowQr,
                 imageVector = QrCode2,
                 label = stringResource(R.string.share),
             )
-            if (isCacheMode) Spacer(Modifier.weight(1f))
         }
     }
 }
@@ -116,8 +115,7 @@ private fun ConnectedNetworkActionsPreview() {
     NetworkActions(
         connected = true,
         isConnecting = false,
-        isCacheMode = false,
-        canShare = true,
+        actions = AvailableActions(forget = true, connect = true, share = true),
         onForget = {},
         onShowQr = {},
         onAction = {},
@@ -131,8 +129,7 @@ private fun DisconnectedNetworkActionsPreview() {
     NetworkActions(
         connected = false,
         isConnecting = false,
-        isCacheMode = false,
-        canShare = true,
+        actions = AvailableActions(forget = true, connect = true, share = true),
         onForget = {},
         onShowQr = {},
         onAction = {},
@@ -146,8 +143,21 @@ private fun CacheModeNetworkActionsPreview() {
     NetworkActions(
         connected = false,
         isConnecting = false,
-        isCacheMode = true,
-        canShare = true,
+        actions = AvailableActions(forget = false, connect = false, share = true),
+        onForget = {},
+        onShowQr = {},
+        onAction = {},
+    )
+}
+
+@PreviewLightDark
+@Composable
+@PreviewWrapper(ThemeWrapper::class)
+private fun CacheModeAppOnlyNetworkActionsPreview() {
+    NetworkActions(
+        connected = false,
+        isConnecting = false,
+        actions = AvailableActions(forget = true, connect = false, share = true),
         onForget = {},
         onShowQr = {},
         onAction = {},

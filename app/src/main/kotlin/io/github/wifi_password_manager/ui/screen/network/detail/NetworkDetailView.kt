@@ -77,6 +77,7 @@ import io.github.wifi_password_manager.ui.shared.PasswordItem
 import io.github.wifi_password_manager.ui.shared.SwitchListItem
 import io.github.wifi_password_manager.ui.shared.WifiQRDialog
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
+import io.github.wifi_password_manager.utils.availableActions
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.launch
@@ -187,13 +188,13 @@ fun NetworkDetailView(
                 }
             }
 
-            if (!state.isCacheMode || !network.isEap) {
+            val actions = network.availableActions(state.isCacheMode)
+            if (actions.any) {
                 item {
                     NetworkActions(
                         connected = connectionInfo != null,
                         isConnecting = state.isConnecting,
-                        isCacheMode = state.isCacheMode,
-                        canShare = !network.isEap,
+                        actions = actions,
                         onForget = { showForgetConfirm = true },
                         onShowQr = { showQr = true },
                         onAction = onAction,

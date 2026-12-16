@@ -28,6 +28,7 @@ import io.github.wifi_password_manager.ui.icons.Wifi
 import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
+import io.github.wifi_password_manager.utils.availableActions
 
 @Composable
 fun WifiCardDropdownMenu(
@@ -44,6 +45,7 @@ fun WifiCardDropdownMenu(
     val navBackStack = LocalNavBackStack.current
     val connected =
         connectionStatus is WifiConnectionStatus.Connected && connectionStatus.matches(network)
+    val actions = network.availableActions(isCacheMode)
 
     DropdownMenuPopup(
         modifier = modifier,
@@ -64,13 +66,13 @@ fun WifiCardDropdownMenu(
             )
         }
 
-        if (!isCacheMode || !network.isEap) {
+        if (actions.any) {
             Spacer(Modifier.height(MenuDefaults.GroupSpacing))
 
             DropdownMenuGroup(
                 shapes = MenuDefaults.groupShapes(shape = MenuDefaults.middleGroupShape),
             ) {
-                if (!isCacheMode) {
+                if (actions.forget) {
                     DropdownMenuItem(
                         onClick = {
                             onDismissRequest()
@@ -89,7 +91,9 @@ fun WifiCardDropdownMenu(
                                 leadingIconColor = MaterialTheme.colorScheme.error,
                             ),
                     )
+                }
 
+                if (actions.connect) {
                     DropdownMenuItem(
                         onClick = {
                             onDismissRequest()
@@ -122,7 +126,7 @@ fun WifiCardDropdownMenu(
                     )
                 }
 
-                if (!network.isEap) {
+                if (actions.share) {
                     DropdownMenuItem(
                         onClick = {
                             onDismissRequest()
