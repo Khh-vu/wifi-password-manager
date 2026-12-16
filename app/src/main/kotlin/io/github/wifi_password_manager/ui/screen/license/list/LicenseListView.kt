@@ -33,7 +33,7 @@ import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.Route
 import io.github.wifi_password_manager.navigation.openLicenseDetail
 import io.github.wifi_password_manager.ui.UiConfig
-import io.github.wifi_password_manager.ui.screen.license.mockLibraries
+import io.github.wifi_password_manager.ui.preview.mockLibraries
 import io.github.wifi_password_manager.ui.shared.BackButton
 import io.github.wifi_password_manager.ui.shared.CloseButton
 import io.github.wifi_password_manager.ui.shared.GroupedSection

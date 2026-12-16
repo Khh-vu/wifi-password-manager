@@ -64,6 +64,7 @@ import io.github.wifi_password_manager.ui.icons.Info
 import io.github.wifi_password_manager.ui.icons.Lock
 import io.github.wifi_password_manager.ui.icons.Tune
 import io.github.wifi_password_manager.ui.icons.Wifi
+import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.screen.network.detail.components.CopyableItem
 import io.github.wifi_password_manager.ui.screen.network.detail.components.EnterpriseSection
 import io.github.wifi_password_manager.ui.screen.network.detail.components.NetworkActions
@@ -76,7 +77,6 @@ import io.github.wifi_password_manager.ui.shared.PasswordItem
 import io.github.wifi_password_manager.ui.shared.SwitchListItem
 import io.github.wifi_password_manager.ui.shared.WifiQRDialog
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
-import io.github.wifi_password_manager.utils.MOCK
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.launch
@@ -205,7 +205,7 @@ fun NetworkDetailView(
 
             if (
                 network.password.isNotEmpty() &&
-                    network.securityType.none { it in WifiNetwork.SecurityType.withoutPassword }
+                    network.securityType.none { it in WifiNetwork.SecurityType.noPassword }
             ) {
                 item {
                     GroupedSection(
@@ -466,7 +466,7 @@ fun NetworkDetailView(
 @Composable
 @PreviewWrapper(ThemeWrapper::class)
 private fun ConnectedNetworkDetailViewPreview() {
-    val network = WifiNetwork.MOCK.random()
+    val network = mockWifiNetworks.first { it.existInSystem }
     NetworkDetailView(
         state = NetworkDetailViewModel.State(network),
         connectionInfo =
@@ -485,7 +485,7 @@ private fun ConnectedNetworkDetailViewPreview() {
 @Composable
 @PreviewWrapper(ThemeWrapper::class)
 private fun SavedNetworkDetailViewPreview() {
-    val network = WifiNetwork.MOCK.random().copy(existInSystem = true)
+    val network = mockWifiNetworks.first { it.existInSystem && it.note != null }
     NetworkDetailView(
         state = NetworkDetailViewModel.State(network, NetworkDetailViewModel.NoteStatus.Saved),
         connectionInfo = null,
@@ -498,7 +498,7 @@ private fun SavedNetworkDetailViewPreview() {
 @Composable
 @PreviewWrapper(ThemeWrapper::class)
 private fun AppOnlyNetworkDetailViewPreview() {
-    val network = WifiNetwork.MOCK.random().copy(existInSystem = false)
+    val network = mockWifiNetworks.first { !it.existInSystem }
     NetworkDetailView(
         state = NetworkDetailViewModel.State(network),
         connectionInfo = null,
@@ -511,7 +511,7 @@ private fun AppOnlyNetworkDetailViewPreview() {
 @Composable
 @PreviewWrapper(ThemeWrapper::class)
 private fun CacheModeNetworkDetailViewPreview() {
-    val network = WifiNetwork.MOCK.random()
+    val network = mockWifiNetworks.first { it.isEap }
     NetworkDetailView(
         state = NetworkDetailViewModel.State(network, isCacheMode = true),
         connectionInfo = null,

@@ -25,9 +25,9 @@ import io.github.wifi_password_manager.ui.icons.Delete
 import io.github.wifi_password_manager.ui.icons.EditNote
 import io.github.wifi_password_manager.ui.icons.QrCode2
 import io.github.wifi_password_manager.ui.icons.Wifi
+import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
-import io.github.wifi_password_manager.utils.MOCK
 
 @Composable
 fun WifiCardDropdownMenu(
@@ -190,7 +190,7 @@ private fun WifiCardDropdownMenuPreview() {
     WifiCardDropdownMenu(
         expanded = true,
         onDismissRequest = {},
-        network = WifiNetwork.MOCK.random(),
+        network = mockWifiNetworks.first { it.existInSystem },
         connectionStatus = WifiConnectionStatus.Disconnected,
         onShowWifiQrRequest = {},
         onForgetRequest = {},
@@ -202,7 +202,7 @@ private fun WifiCardDropdownMenuPreview() {
 @Composable
 @PreviewWrapper(SurfaceWrapper::class)
 private fun ConnectingWifiCardDropdownMenuPreview() {
-    val network = WifiNetwork.MOCK.random()
+    val network = mockWifiNetworks.first { it.existInSystem }
     WifiCardDropdownMenu(
         expanded = true,
         onDismissRequest = {},
@@ -218,7 +218,7 @@ private fun ConnectingWifiCardDropdownMenuPreview() {
 @Composable
 @PreviewWrapper(SurfaceWrapper::class)
 private fun ConnectedWifiCardDropdownMenuPreview() {
-    val network = WifiNetwork.MOCK.random()
+    val network = mockWifiNetworks.first { it.existInSystem }
     WifiCardDropdownMenu(
         expanded = true,
         onDismissRequest = {},

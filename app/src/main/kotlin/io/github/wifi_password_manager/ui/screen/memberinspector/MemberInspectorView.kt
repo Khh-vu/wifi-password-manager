@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composeunstyled.rememberScrollbarState
 import io.github.wifi_password_manager.R
-import io.github.wifi_password_manager.domain.model.Member
 import io.github.wifi_password_manager.navigation.LocalBackButtonVisibility
 import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.Route
@@ -52,6 +51,7 @@ import io.github.wifi_password_manager.ui.LocalSettings
 import io.github.wifi_password_manager.ui.UiConfig
 import io.github.wifi_password_manager.ui.icons.Download
 import io.github.wifi_password_manager.ui.icons.Search
+import io.github.wifi_password_manager.ui.preview.mockMembers
 import io.github.wifi_password_manager.ui.shared.BackButton
 import io.github.wifi_password_manager.ui.shared.CloseButton
 import io.github.wifi_password_manager.ui.shared.ExpansionItem
@@ -234,8 +234,8 @@ private fun MemberInspectorViewPreview() {
                 members =
                     MemberInspectorViewModel.Section.entries
                         .zip(
-                            Member.MOCK.chunked(
-                                Member.MOCK.size / MemberInspectorViewModel.Section.entries.size,
+                            mockMembers.chunked(
+                                mockMembers.size / MemberInspectorViewModel.Section.entries.size,
                             ),
                         )
                         .toMap(),
@@ -255,8 +255,8 @@ private fun SearchMemberInspectorViewPreview() {
                 members =
                     MemberInspectorViewModel.Section.entries
                         .zip(
-                            Member.MOCK.chunked(
-                                Member.MOCK.size / MemberInspectorViewModel.Section.entries.size,
+                            mockMembers.chunked(
+                                mockMembers.size / MemberInspectorViewModel.Section.entries.size,
                             ),
                         )
                         .toMap(),

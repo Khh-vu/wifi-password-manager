@@ -24,8 +24,8 @@ import androidx.compose.ui.unit.dp
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.ui.icons.Warning
+import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
-import io.github.wifi_password_manager.utils.MOCK
 
 @Composable
 fun ForgetAllDialog(
@@ -141,7 +141,7 @@ private fun ForgetAllDialogPreview() {
 @PreviewWrapper(SurfaceWrapper::class)
 private fun ForgetNetworkDialogPreview() {
     ForgetNetworkDialog(
-        network = WifiNetwork.MOCK.random().copy(existInSystem = true),
+        network = mockWifiNetworks.first { it.existInSystem },
         onDismiss = {},
         onConfirm = {},
     )
@@ -152,7 +152,7 @@ private fun ForgetNetworkDialogPreview() {
 @PreviewWrapper(SurfaceWrapper::class)
 private fun AppOnlyForgetNetworkDialogPreview() {
     ForgetNetworkDialog(
-        network = WifiNetwork.MOCK.random().copy(existInSystem = false),
+        network = mockWifiNetworks.first { !it.existInSystem },
         onDismiss = {},
         onConfirm = {},
     )

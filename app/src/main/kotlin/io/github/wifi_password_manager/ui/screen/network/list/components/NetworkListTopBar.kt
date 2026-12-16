@@ -26,16 +26,15 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.sp
 import io.github.wifi_password_manager.R
-import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.Route
 import io.github.wifi_password_manager.ui.LocalSettings
 import io.github.wifi_password_manager.ui.icons.Settings
+import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
 import io.github.wifi_password_manager.ui.shared.SearchBar
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
-import io.github.wifi_password_manager.utils.MOCK
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -127,7 +126,7 @@ fun NetworkListTopBar(
 @PreviewWrapper(ThemeWrapper::class)
 private fun NetworkListTopBarPreview() {
     NetworkListTopBar(
-        state = NetworkListViewModel.State(savedNetworks = WifiNetwork.MOCK),
+        state = NetworkListViewModel.State(savedNetworks = mockWifiNetworks),
         searchState = rememberTextFieldState(),
         scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(),
         onAction = {},
@@ -139,7 +138,7 @@ private fun NetworkListTopBarPreview() {
 @PreviewWrapper(ThemeWrapper::class)
 private fun SearchNetworkListTopBarPreview() {
     NetworkListTopBar(
-        state = NetworkListViewModel.State(showingSearch = true, savedNetworks = WifiNetwork.MOCK),
+        state = NetworkListViewModel.State(showingSearch = true, savedNetworks = mockWifiNetworks),
         searchState = rememberTextFieldState(),
         scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(),
         onAction = {},

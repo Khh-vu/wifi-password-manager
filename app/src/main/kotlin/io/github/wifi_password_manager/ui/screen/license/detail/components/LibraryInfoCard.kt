@@ -22,7 +22,7 @@ import com.mikepenz.aboutlibraries.entity.Library
 import com.mikepenz.aboutlibraries.ui.compose.util.author
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.ui.UiConfig
-import io.github.wifi_password_manager.ui.screen.license.mockLibraries
+import io.github.wifi_password_manager.ui.preview.mockLibraries
 import io.github.wifi_password_manager.ui.shared.GroupedSectionItemDivider
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 

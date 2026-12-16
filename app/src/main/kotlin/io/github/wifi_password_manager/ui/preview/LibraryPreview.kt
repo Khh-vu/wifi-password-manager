@@ -1,4 +1,4 @@
-package io.github.wifi_password_manager.ui.screen.license
+package io.github.wifi_password_manager.ui.preview
 
 import com.mikepenz.aboutlibraries.entity.Developer
 import com.mikepenz.aboutlibraries.entity.Library

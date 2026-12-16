@@ -2,24 +2,6 @@ package io.github.wifi_password_manager.utils
 
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.domain.model.WifiNetwork.SecurityType
-import kotlin.random.Random
-
-val WifiNetwork.Companion.MOCK
-    get() =
-        List(20) {
-            val type = SecurityType.entries.random()
-            WifiNetwork(
-                networkId = it,
-                ssid = "ssid $it",
-                password = if (type in SecurityType.withPassword) "password $it" else "",
-                securityType = setOf(type),
-                hidden = Random.nextBoolean(),
-                autojoin = Random.nextBoolean(),
-                private = Random.nextBoolean(),
-                note = "Note $it".takeIf { Random.nextBoolean() },
-                existInSystem = it % 3 != 0,
-            )
-        }
 
 fun List<WifiNetwork>.groupBySsidAndPassword(): List<WifiNetwork> = groupBy {
     Triple(it.ssid, it.password, it.isEap)

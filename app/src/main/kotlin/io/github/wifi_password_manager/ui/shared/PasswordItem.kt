@@ -36,8 +36,8 @@ import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.ui.LocalSettings
 import io.github.wifi_password_manager.ui.icons.ContentCopy
+import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
-import io.github.wifi_password_manager.utils.MOCK
 import kotlinx.coroutines.launch
 
 private fun WifiNetwork.passwordClipEntry(isSensitive: Boolean = true): ClipEntry {
@@ -149,7 +149,7 @@ fun PasswordItem(
 @PreviewWrapper(ThemeWrapper::class)
 private fun PasswordItemPreview() {
     PasswordItem(
-        network = WifiNetwork.MOCK.random(),
+        network = mockWifiNetworks.first { it.password.isNotEmpty() },
         connected = false,
         colors = ListItemDefaults.colors(),
     )
@@ -160,7 +160,7 @@ private fun PasswordItemPreview() {
 @PreviewWrapper(ThemeWrapper::class)
 private fun ConnectedPasswordItemPreview() {
     PasswordItem(
-        network = WifiNetwork.MOCK.random(),
+        network = mockWifiNetworks.first { it.password.isNotEmpty() },
         connected = true,
         colors = ListItemDefaults.colors(),
     )
@@ -171,7 +171,7 @@ private fun ConnectedPasswordItemPreview() {
 @PreviewWrapper(ThemeWrapper::class)
 private fun NoLabelPasswordItemPreview() {
     PasswordItem(
-        network = WifiNetwork.MOCK.random(),
+        network = mockWifiNetworks.first { it.password.isNotEmpty() },
         connected = false,
         colors = ListItemDefaults.colors(),
         showLabel = false,

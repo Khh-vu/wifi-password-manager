@@ -21,10 +21,10 @@ import androidx.window.core.layout.WindowSizeClass
 import com.composeunstyled.rememberScrollbarState
 import io.github.wifi_password_manager.domain.model.WifiConnectionStatus
 import io.github.wifi_password_manager.domain.model.WifiNetwork
+import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
 import io.github.wifi_password_manager.ui.shared.VerticalScrollbar
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
-import io.github.wifi_password_manager.utils.MOCK
 
 @Composable
 fun NetworkList(
@@ -85,7 +85,7 @@ fun NetworkList(
 @PreviewWrapper(SurfaceWrapper::class)
 private fun NetworkListPreview() {
     NetworkList(
-        networks = WifiNetwork.MOCK,
+        networks = mockWifiNetworks,
         connectionStatus = WifiConnectionStatus.Disconnected,
         onAction = {},
     )
@@ -96,7 +96,7 @@ private fun NetworkListPreview() {
 @PreviewWrapper(SurfaceWrapper::class)
 private fun AdaptiveNetworkListPreview() {
     NetworkList(
-        networks = WifiNetwork.MOCK,
+        networks = mockWifiNetworks,
         connectionStatus = WifiConnectionStatus.Disconnected,
         onAction = {},
     )

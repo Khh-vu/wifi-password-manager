@@ -29,8 +29,8 @@ import io.github.alexzhirkevich.qrose.wifi
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.domain.model.WifiNetwork.SecurityType
+import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
-import io.github.wifi_password_manager.utils.MOCK
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,5 +88,5 @@ fun WifiQRDialog(
 @Composable
 @PreviewWrapper(SurfaceWrapper::class)
 private fun WifiQRDialogPreview() {
-    WifiQRDialog(network = WifiNetwork.MOCK.random(), onDismiss = {})
+    WifiQRDialog(network = mockWifiNetworks.first { !it.isEap }, onDismiss = {})
 }

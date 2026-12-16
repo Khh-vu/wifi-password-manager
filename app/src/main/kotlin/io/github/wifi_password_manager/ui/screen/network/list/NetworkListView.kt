@@ -57,9 +57,9 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import io.github.wifi_password_manager.R
-import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.ui.LocalSettings
 import io.github.wifi_password_manager.ui.icons.ArrowUpward
+import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.screen.network.list.components.ExportDialog
 import io.github.wifi_password_manager.ui.screen.network.list.components.ImportOptionDialog
 import io.github.wifi_password_manager.ui.screen.network.list.components.ImportPasswordDialog
@@ -71,7 +71,6 @@ import io.github.wifi_password_manager.ui.shared.ForgetAllDialog
 import io.github.wifi_password_manager.ui.shared.LoadingDialog
 import io.github.wifi_password_manager.ui.shared.SearchBar
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
-import io.github.wifi_password_manager.utils.MOCK
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -306,7 +305,7 @@ fun NetworkListView(
 @PreviewWrapper(ThemeWrapper::class)
 private fun NetworkListViewPreview() {
     NetworkListView(
-        state = NetworkListViewModel.State(savedNetworks = WifiNetwork.MOCK),
+        state = NetworkListViewModel.State(savedNetworks = mockWifiNetworks),
         searchState = rememberTextFieldState(),
         onAction = {},
         onScanQr = {},
@@ -333,7 +332,7 @@ private fun SearchNetworkListViewPreview() {
         state =
             NetworkListViewModel.State(
                 showingSearch = true,
-                savedNetworks = WifiNetwork.MOCK,
+                savedNetworks = mockWifiNetworks,
             ),
         searchState = rememberTextFieldState(),
         onAction = {},

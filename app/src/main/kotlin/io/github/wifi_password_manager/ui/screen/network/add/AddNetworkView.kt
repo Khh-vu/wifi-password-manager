@@ -239,7 +239,7 @@ fun AddNetworkView(
                 }
             }
 
-            if (state.security !in WifiNetwork.SecurityType.withoutPassword) {
+            if (state.security !in WifiNetwork.SecurityType.noPassword) {
                 item {
                     PasswordTextField(
                         modifier = fieldModifier,

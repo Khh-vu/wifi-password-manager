@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.dp
 import com.mikepenz.aboutlibraries.ui.compose.util.strippedLicenseContent
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.ui.icons.Gavel
-import io.github.wifi_password_manager.ui.screen.license.apache2
-import io.github.wifi_password_manager.ui.screen.license.mit
+import io.github.wifi_password_manager.ui.preview.apache2
+import io.github.wifi_password_manager.ui.preview.mit
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
 import kotlin.random.Random
 

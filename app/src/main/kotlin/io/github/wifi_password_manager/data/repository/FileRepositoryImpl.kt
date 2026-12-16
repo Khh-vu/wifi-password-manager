@@ -78,7 +78,7 @@ class FileRepositoryImpl(private val json: Json, private val dispatcher: Corouti
                 }
             list.map { network ->
                 if (network.password.isNotBlank()) {
-                    val type = network.securityType.filter { it !in SecurityType.withoutPassword }
+                    val type = network.securityType.filter { it !in SecurityType.noPassword }
                     network.copy(securityType = type.toSet())
                 } else {
                     network

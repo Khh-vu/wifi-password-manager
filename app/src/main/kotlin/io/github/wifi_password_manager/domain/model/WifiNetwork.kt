@@ -47,8 +47,7 @@ data class WifiNetwork(
         EAP(R.string.security_eap);
 
         companion object {
-            val withoutPassword: Set<SecurityType> = setOf(OPEN, OWE)
-            val withPassword: Set<SecurityType> = setOf(WPA2, WPA3, WEP)
+            val noPassword: Set<SecurityType> = setOf(OPEN, OWE)
             val noEap: Set<SecurityType> = setOf(OPEN, OWE, WPA2, WPA3, WEP)
         }
     }

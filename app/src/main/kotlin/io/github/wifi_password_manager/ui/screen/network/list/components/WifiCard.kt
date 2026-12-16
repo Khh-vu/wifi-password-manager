@@ -33,13 +33,13 @@ import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.openNetworkDetail
 import io.github.wifi_password_manager.ui.icons.MoreVert
+import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
 import io.github.wifi_password_manager.ui.shared.ForgetNetworkDialog
 import io.github.wifi_password_manager.ui.shared.PasswordItem
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.shared.WifiQRDialog
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
-import io.github.wifi_password_manager.utils.MOCK
 
 private sealed interface OptionState {
     data object WifiQR : OptionState
@@ -224,7 +224,7 @@ private fun WifiCardPreview() {
         contentPadding = PaddingValues(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        itemsIndexed(WifiNetwork.MOCK) { index, network ->
+        itemsIndexed(mockWifiNetworks) { index, network ->
             WifiCard(
                 network = network,
                 connectionStatus =
@@ -247,7 +247,7 @@ private fun ConnectingWifiCardPreview() {
         contentPadding = PaddingValues(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        itemsIndexed(WifiNetwork.MOCK) { index, network ->
+        itemsIndexed(mockWifiNetworks) { index, network ->
             WifiCard(
                 network = network,
                 connectionStatus =
@@ -270,7 +270,7 @@ private fun ExpandedWifiCardPreview() {
         contentPadding = PaddingValues(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        itemsIndexed(WifiNetwork.MOCK) { index, network ->
+        itemsIndexed(mockWifiNetworks) { index, network ->
             WifiCard(
                 network = network,
                 connectionStatus =
