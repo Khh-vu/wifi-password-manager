@@ -32,7 +32,6 @@ import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.manager.SystemApiErrorReporter
 import io.github.wifi_password_manager.manager.isSystemApiMismatch
 import io.github.wifi_password_manager.utils.withoutEap
-import kotlin.collections.map
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -250,21 +249,39 @@ class WifiRepositoryImpl(
     }
 
     override suspend fun forgetNetwork(network: WifiNetwork, removeFromApp: Boolean) {
-        withDataSource(Unit) { source ->
-            source
-                .getPrivilegedConfiguredNetworks()
-                .map(WifiNetwork::fromWifiConfiguration)
-                .filter { it.isSameNetwork(network) }
-                .forEach { source.forget(it.networkId) }
-        }
-        if (removeFromApp) {
-            wifiNetworkDao.deleteNetwork(
-                network.ssid,
-                network.password,
-                network.securityType.map { it.name },
-            )
-        }
+        forgetNetworks(listOf(network), removeFromApp)
+    }
+
+    override suspend fun forgetNetworks(
+        networks: List<WifiNetwork>,
+        removeFromApp: Boolean,
+    ): List<WifiNetwork> {
+        val onDevice = networks.filter { it.existInSystem }
+        val failed =
+            withDataSource(onDevice) { source ->
+                val configs =
+                    source.getPrivilegedConfiguredNetworks().map(WifiNetwork::fromWifiConfiguration)
+                onDevice.filter { network ->
+                    configs
+                        .asSequence()
+                        .filter { it.isSameNetwork(network) }
+                        .map { it.networkId }
+                        .toSet()
+                        .map { source.forget(it) }
+                        .any { !it }
+                }
+            }
+        networks
+            .filter { it !in failed && (removeFromApp || it.isEap || !it.existInSystem) }
+            .forEach { network ->
+                wifiNetworkDao.deleteNetwork(
+                    network.ssid,
+                    network.password,
+                    network.securityType.map { it.name },
+                )
+            }
         refresh()
+        return failed
     }
 
     override suspend fun forgetAll(clearCache: Boolean): Boolean {
@@ -367,6 +384,12 @@ class WifiRepositoryImpl(
 
     override suspend fun updateNote(ssid: String, password: String, note: String?) {
         wifiNetworkDao.updateNote(ssid, password, note)
+    }
+
+    override suspend fun clearNotes(networks: List<WifiNetwork>) {
+        wifiNetworkDao.clearNotes(
+            networks.filter { it.note != null }.map { it.ssid to it.password },
+        )
     }
 
     override suspend fun disconnect(): Boolean = withDataSource(false) { it.disconnect() }

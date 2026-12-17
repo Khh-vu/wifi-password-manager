@@ -14,6 +14,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
@@ -29,12 +30,16 @@ import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.navigation.LocalNavBackStack
 import io.github.wifi_password_manager.navigation.Route
 import io.github.wifi_password_manager.ui.LocalSettings
+import io.github.wifi_password_manager.ui.icons.Close
+import io.github.wifi_password_manager.ui.icons.Deselect
+import io.github.wifi_password_manager.ui.icons.SelectAll
 import io.github.wifi_password_manager.ui.icons.Settings
 import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
 import io.github.wifi_password_manager.ui.shared.SearchBar
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
+import io.github.wifi_password_manager.utils.selectionKey
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,6 +53,11 @@ fun NetworkListTopBar(
     val searchAtBottom = LocalSettings.current.searchBarAtBottom
 
     val topBarColors = TopAppBarDefaults.topAppBarColors()
+    val transparentColors =
+        topBarColors.copy(
+            containerColor = Color.Transparent,
+            scrolledContainerColor = Color.Transparent,
+        )
 
     Surface(
         color =
@@ -57,7 +67,14 @@ fun NetworkListTopBar(
                 FastOutLinearInEasing.transform(scrollBehavior.state.overlappedFraction),
             ),
     ) {
-        if (!state.showingSearch || !searchAtBottom) {
+        if (state.selectionMode) {
+            SelectionTopBar(
+                state = state,
+                scrollBehavior = scrollBehavior,
+                colors = transparentColors,
+                onAction = onAction,
+            )
+        } else if (!state.showingSearch || !searchAtBottom) {
             AnimatedContent(
                 targetState = state.showingSearch,
                 transitionSpec = { fadeIn() togetherWith fadeOut() },
@@ -109,16 +126,59 @@ fun NetworkListTopBar(
                             )
                         },
                         scrollBehavior = scrollBehavior,
-                        colors =
-                            topBarColors.copy(
-                                containerColor = Color.Transparent,
-                                scrolledContainerColor = Color.Transparent,
-                            ),
+                        colors = transparentColors,
                     )
                 }
             }
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SelectionTopBar(
+    state: NetworkListViewModel.State,
+    scrollBehavior: TopAppBarScrollBehavior,
+    colors: TopAppBarColors,
+    onAction: (NetworkListViewModel.Action) -> Unit,
+) {
+    val allVisibleSelected = state.savedNetworks.all { it.selectionKey in state.selection }
+
+    TopAppBar(
+        navigationIcon = {
+            TooltipIconButton(
+                onClick = { onAction(NetworkListViewModel.Action.ClearSelection) },
+                imageVector = Close,
+                tooltip = stringResource(R.string.close),
+                positioning = TooltipAnchorPosition.Below,
+            )
+        },
+        title = {
+            Text(
+                text =
+                    pluralStringResource(
+                        R.plurals.selected_count,
+                        state.selection.size,
+                        state.selection.size,
+                    ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
+        actions = {
+            TooltipIconButton(
+                onClick = { onAction(NetworkListViewModel.Action.ToggleSelectAllVisible) },
+                imageVector = if (allVisibleSelected) Deselect else SelectAll,
+                tooltip =
+                    stringResource(
+                        if (allVisibleSelected) R.string.deselect_all else R.string.select_all,
+                    ),
+                positioning = TooltipAnchorPosition.Below,
+            )
+        },
+        scrollBehavior = scrollBehavior,
+        colors = colors,
+    )
 }
 
 @PreviewLightDark
@@ -139,6 +199,23 @@ private fun NetworkListTopBarPreview() {
 private fun SearchNetworkListTopBarPreview() {
     NetworkListTopBar(
         state = NetworkListViewModel.State(showingSearch = true, savedNetworks = mockWifiNetworks),
+        searchState = rememberTextFieldState(),
+        scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(),
+        onAction = {},
+    )
+}
+
+@PreviewLightDark
+@Composable
+@PreviewWrapper(ThemeWrapper::class)
+private fun SelectionNetworkListTopBarPreview() {
+    NetworkListTopBar(
+        state =
+            NetworkListViewModel.State(
+                savedNetworks = mockWifiNetworks,
+                selection = mockWifiNetworks.take(2).map { it.selectionKey }.toSet(),
+                selectionMode = true,
+            ),
         searchState = rememberTextFieldState(),
         scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(),
         onAction = {},

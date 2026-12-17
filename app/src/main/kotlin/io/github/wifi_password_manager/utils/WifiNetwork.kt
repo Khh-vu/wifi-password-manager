@@ -3,8 +3,11 @@ package io.github.wifi_password_manager.utils
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.domain.model.WifiNetwork.SecurityType
 
+val WifiNetwork.selectionKey: Triple<String, String, Boolean>
+    get() = Triple(ssid, password, isEap)
+
 fun List<WifiNetwork>.groupBySsidAndPassword(): List<WifiNetwork> = groupBy {
-    Triple(it.ssid, it.password, it.isEap)
+    it.selectionKey
 }
     .values
     .map { rows ->

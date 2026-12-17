@@ -24,6 +24,14 @@
     <string name="share">Поделиться</string>
     <string name="export_label">Экспорт</string>
     <string name="import_label">Импорт</string>
+    <string name="select_all">Выбрать все</string>
+    <string name="deselect_all">Снять выбор</string>
+    <plurals name="selected_count">
+        <item quantity="one">Выбрано: %d</item>
+        <item quantity="few">Выбрано: %d</item>
+        <item quantity="many">Выбрано: %d</item>
+        <item quantity="other">Выбрано: %d</item>
+    </plurals>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">Развернуть</string>
@@ -223,6 +231,52 @@
     <string name="forget_success">Все сети успешно удалены</string>
     <string name="forget_failed">Не удалось удалить все сети</string>
     <string name="no_network_to_forget">Сети для удаления не найдены</string>
+
+    <!-- Network List: Bulk Actions -->
+    <string name="delete_action">Удалить</string>
+    <string name="forget_networks_failed">Не удалось забыть сети</string>
+    <plurals name="forget_networks_confirmation_title">
+        <item quantity="one">Забыть %d сеть?</item>
+        <item quantity="few">Забыть %d сети?</item>
+        <item quantity="many">Забыть %d сетей?</item>
+        <item quantity="other">Забыть %d сети?</item>
+    </plurals>
+    <plurals name="forget_networks_removed_from_device">
+        <item quantity="one">%d сеть будет удалена с этого устройства. Это действие нельзя отменить.</item>
+        <item quantity="few">%d сети будут удалены с этого устройства. Это действие нельзя отменить.</item>
+        <item quantity="many">%d сетей будут удалены с этого устройства. Это действие нельзя отменить.</item>
+        <item quantity="other">%d сети будут удалены с этого устройства. Это действие нельзя отменить.</item>
+    </plurals>
+    <plurals name="forget_networks_removed_from_device_and_app">
+        <item quantity="one">%d сеть будет удалена с этого устройства и из приложения. Это действие нельзя отменить.</item>
+        <item quantity="few">%d сети будут удалены с этого устройства и из приложения. Это действие нельзя отменить.</item>
+        <item quantity="many">%d сетей будут удалены с этого устройства и из приложения. Это действие нельзя отменить.</item>
+        <item quantity="other">%d сети будут удалены с этого устройства и из приложения. Это действие нельзя отменить.</item>
+    </plurals>
+    <plurals name="forgot_networks">
+        <item quantity="one">Забыта %d сеть</item>
+        <item quantity="few">Забыто %d сети</item>
+        <item quantity="many">Забыто %d сетей</item>
+        <item quantity="other">Забыто %d сети</item>
+    </plurals>
+    <plurals name="forgot_networks_partial">
+        <item quantity="one">Забыто %1$d из %2$d сети</item>
+        <item quantity="few">Забыто %1$d из %2$d сетей</item>
+        <item quantity="many">Забыто %1$d из %2$d сетей</item>
+        <item quantity="other">Забыто %1$d из %2$d сети</item>
+    </plurals>
+    <plurals name="delete_notes_confirmation_title">
+        <item quantity="one">Удалить заметку у %d сети?</item>
+        <item quantity="few">Удалить заметки у %d сетей?</item>
+        <item quantity="many">Удалить заметки у %d сетей?</item>
+        <item quantity="other">Удалить заметки у %d сети?</item>
+    </plurals>
+    <plurals name="notes_deleted">
+        <item quantity="one">Удалена %d заметка</item>
+        <item quantity="few">Удалено %d заметки</item>
+        <item quantity="many">Удалено %d заметок</item>
+        <item quantity="other">Удалено %d заметки</item>
+    </plurals>
 
     <!-- Network Detail Screen -->
     <string name="network_detail_connection">Подключение</string>

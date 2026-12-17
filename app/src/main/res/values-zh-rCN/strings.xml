@@ -24,6 +24,11 @@
     <string name="share">分享</string>
     <string name="export_label">导出</string>
     <string name="import_label">导入</string>
+    <string name="select_all">全选</string>
+    <string name="deselect_all">取消全选</string>
+    <plurals name="selected_count">
+        <item quantity="other">已选择 %d 项</item>
+    </plurals>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">展开</string>
@@ -220,6 +225,31 @@
     <string name="forget_success">已成功忘记所有网络</string>
     <string name="forget_failed">忘记所有网络失败</string>
     <string name="no_network_to_forget">未找到可忘记的网络</string>
+
+    <!-- Network List: Bulk Actions -->
+    <string name="delete_action">删除</string>
+    <string name="forget_networks_failed">忘记网络失败</string>
+    <plurals name="forget_networks_confirmation_title">
+        <item quantity="other">忘记 %d 个网络？</item>
+    </plurals>
+    <plurals name="forget_networks_removed_from_device">
+        <item quantity="other">%d 个网络将从本设备中移除。此操作无法撤销。</item>
+    </plurals>
+    <plurals name="forget_networks_removed_from_device_and_app">
+        <item quantity="other">%d 个网络将从本设备和应用中移除。此操作无法撤销。</item>
+    </plurals>
+    <plurals name="forgot_networks">
+        <item quantity="other">已忘记 %d 个网络</item>
+    </plurals>
+    <plurals name="forgot_networks_partial">
+        <item quantity="other">已忘记 %1$d 个网络（共 %2$d 个）</item>
+    </plurals>
+    <plurals name="delete_notes_confirmation_title">
+        <item quantity="other">删除 %d 个网络的备注？</item>
+    </plurals>
+    <plurals name="notes_deleted">
+        <item quantity="other">已删除 %d 条备注</item>
+    </plurals>
 
     <!-- Network Detail Screen -->
     <string name="network_detail_connection">连接</string>

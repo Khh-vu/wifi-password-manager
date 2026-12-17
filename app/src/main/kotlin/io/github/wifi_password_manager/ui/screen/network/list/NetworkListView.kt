@@ -60,6 +60,7 @@ import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.ui.LocalSettings
 import io.github.wifi_password_manager.ui.icons.ArrowUpward
 import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
+import io.github.wifi_password_manager.ui.screen.network.list.components.DeleteNotesDialog
 import io.github.wifi_password_manager.ui.screen.network.list.components.ExportDialog
 import io.github.wifi_password_manager.ui.screen.network.list.components.ImportOptionDialog
 import io.github.wifi_password_manager.ui.screen.network.list.components.ImportPasswordDialog
@@ -68,6 +69,7 @@ import io.github.wifi_password_manager.ui.screen.network.list.components.Network
 import io.github.wifi_password_manager.ui.screen.network.list.components.NetworkListTopBar
 import io.github.wifi_password_manager.ui.screen.network.list.components.SortFilterButton
 import io.github.wifi_password_manager.ui.shared.ForgetAllDialog
+import io.github.wifi_password_manager.ui.shared.ForgetNetworksDialog
 import io.github.wifi_password_manager.ui.shared.LoadingDialog
 import io.github.wifi_password_manager.ui.shared.SearchBar
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
@@ -82,6 +84,7 @@ fun NetworkListView(
     onScanQr: () -> Unit,
 ) {
     val searchAtBottom = LocalSettings.current.searchBarAtBottom
+    val showingSearch = state.showingSearch && !state.selectionMode
 
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val gridState = rememberLazyGridState()
@@ -101,7 +104,7 @@ fun NetworkListView(
         }
 
     val toolbarPadding =
-        if (state.showingSearch) {
+        if (showingSearch) {
             PaddingValues()
         } else {
             PaddingValues(
@@ -117,8 +120,10 @@ fun NetworkListView(
         }
     }
 
-    BackHandler(enabled = state.showingSearch) {
-        onAction(NetworkListViewModel.Action.ToggleSearch)
+    BackHandler(enabled = showingSearch) { onAction(NetworkListViewModel.Action.ToggleSearch) }
+
+    BackHandler(enabled = state.selectionMode) {
+        onAction(NetworkListViewModel.Action.ClearSelection)
     }
 
     Scaffold(
@@ -133,7 +138,7 @@ fun NetworkListView(
         },
         bottomBar = {
             if (searchAtBottom) {
-                AnimatedVisibility(visible = state.showingSearch) {
+                AnimatedVisibility(visible = showingSearch) {
                     SearchBar(
                         showingSearch = state.showingSearch,
                         state = searchState,
@@ -187,7 +192,7 @@ fun NetworkListView(
             Modifier.fillMaxSize()
                 .then(
                     when {
-                        searchAtBottom && state.showingSearch -> Modifier.statusBarsPadding()
+                        searchAtBottom && showingSearch -> Modifier.statusBarsPadding()
                         !searchAtBottom -> Modifier.imePadding()
                         else -> Modifier
                     },
@@ -238,6 +243,8 @@ fun NetworkListView(
                     networks = state.savedNetworks,
                     connectionStatus = state.connectionStatus,
                     isCacheMode = state.isCacheMode,
+                    selectionMode = state.selectionMode,
+                    selection = state.selection,
                     onAction = onAction,
                 )
             }
@@ -247,7 +254,7 @@ fun NetworkListView(
             modifier = Modifier.fillMaxSize().padding(innerPadding).then(insetsPaddingModifier),
         ) {
             AnimatedVisibility(
-                visible = !state.showingSearch,
+                visible = !showingSearch,
                 modifier =
                     Modifier.align(Alignment.BottomCenter)
                         .padding(FloatingToolbarDefaults.ScreenOffset),
@@ -270,6 +277,22 @@ fun NetworkListView(
             ForgetAllDialog(
                 onDismiss = { onAction(NetworkListViewModel.Action.HideForgetAllDialog) },
                 onConfirm = { onAction(NetworkListViewModel.Action.ConfirmForgetAllNetworks(it)) },
+            )
+        }
+
+        state.showBulkForgetDialog -> {
+            ForgetNetworksDialog(
+                networks = state.selectedNetworks,
+                onDismiss = { onAction(NetworkListViewModel.Action.HideBulkForgetDialog) },
+                onConfirm = { onAction(NetworkListViewModel.Action.ConfirmBulkForget(it)) },
+            )
+        }
+
+        state.showBulkDeleteNoteDialog -> {
+            DeleteNotesDialog(
+                count = state.selectedNetworks.count { it.note != null },
+                onDismiss = { onAction(NetworkListViewModel.Action.HideBulkDeleteNoteDialog) },
+                onConfirm = { onAction(NetworkListViewModel.Action.ConfirmBulkDeleteNote) },
             )
         }
 

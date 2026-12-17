@@ -29,6 +29,7 @@ import io.github.wifi_password_manager.domain.repository.WifiRepository
 import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.utils.UiText
 import io.github.wifi_password_manager.utils.groupBySsidAndPassword
+import io.github.wifi_password_manager.utils.selectionKey
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import javax.crypto.AEADBadTagException
@@ -47,6 +48,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -151,7 +153,15 @@ class NetworkListViewModel(
         val showExportDialog: Boolean = false,
         val showImportModeDialog: Boolean = false,
         val showImportPasswordDialog: Boolean = false,
-    )
+        val selection: Set<Triple<String, String, Boolean>> = emptySet(),
+        val selectionMode: Boolean = false,
+        val showBulkForgetDialog: Boolean = false,
+        val showBulkDeleteNoteDialog: Boolean = false,
+        val exportSelected: Boolean = false,
+    ) {
+        val selectedNetworks: List<WifiNetwork>
+            get() = savedNetworks.filter { it.selectionKey in selection }
+    }
 
     sealed interface Action {
         data object Refresh : Action
@@ -193,6 +203,26 @@ class NetworkListViewModel(
         data object HideForgetAllDialog : Action
 
         data class ConfirmForgetAllNetworks(val clearCache: Boolean) : Action
+
+        data class ToggleSelection(val network: WifiNetwork) : Action
+
+        data object ToggleSelectAllVisible : Action
+
+        data object ClearSelection : Action
+
+        data object ShowBulkForgetDialog : Action
+
+        data object HideBulkForgetDialog : Action
+
+        data class ConfirmBulkForget(val removeFromApp: Boolean) : Action
+
+        data object ExportSelected : Action
+
+        data object ShowBulkDeleteNoteDialog : Action
+
+        data object HideBulkDeleteNoteDialog : Action
+
+        data object ConfirmBulkDeleteNote : Action
     }
 
     sealed interface Event {
@@ -289,6 +319,16 @@ class NetworkListViewModel(
     @Volatile private var pendingImportFiles: List<PlatformFile> = emptyList()
     @Volatile private var pendingImportToDevice = false
 
+    init {
+        wifiRepository
+            .getAllNetworks()
+            .onEach { networks ->
+                val keys = networks.map { it.selectionKey }.toSet()
+                _uiState.update { it.copy(selection = it.selection intersect keys) }
+            }
+            .launchIn(viewModelScope)
+    }
+
     fun onAction(action: Action) {
         when (action) {
             is Action.Refresh -> onRefresh()
@@ -311,12 +351,113 @@ class NetworkListViewModel(
             is Action.HideImportDialog -> onHideImportDialog()
             is Action.ConfirmImportWithPassword -> onConfirmImportWithPassword(action.password)
             is Action.ShowExportDialog -> onShowExportDialog()
-            is Action.HideExportDialog -> _uiState.update { it.copy(showExportDialog = false) }
+            is Action.HideExportDialog ->
+                _uiState.update { it.copy(showExportDialog = false, exportSelected = false) }
             is Action.ConfirmExport -> onExportNetworks(action.option, action.password)
             is Action.ShowForgetAllDialog -> onShowForgetAllDialog()
             is Action.HideForgetAllDialog ->
                 _uiState.update { it.copy(showForgetAllDialog = false) }
             is Action.ConfirmForgetAllNetworks -> onForgetAllNetworks(action.clearCache)
+            is Action.ToggleSelection ->
+                _uiState.update {
+                    it.copy(
+                        selection =
+                            if (action.network.selectionKey in it.selection) {
+                                it.selection - action.network.selectionKey
+                            } else {
+                                it.selection + action.network.selectionKey
+                            },
+                        selectionMode = true,
+                    )
+                }
+            is Action.ToggleSelectAllVisible -> onToggleSelectAllVisible()
+            is Action.ClearSelection ->
+                _uiState.update { it.copy(selection = emptySet(), selectionMode = false) }
+            is Action.ShowBulkForgetDialog ->
+                _uiState.update { it.copy(showBulkForgetDialog = true) }
+            is Action.HideBulkForgetDialog ->
+                _uiState.update { it.copy(showBulkForgetDialog = false) }
+            is Action.ConfirmBulkForget -> onBulkForget(action.removeFromApp)
+            is Action.ExportSelected ->
+                _uiState.update { it.copy(showExportDialog = true, exportSelected = true) }
+            is Action.ShowBulkDeleteNoteDialog ->
+                _uiState.update { it.copy(showBulkDeleteNoteDialog = true) }
+            is Action.HideBulkDeleteNoteDialog ->
+                _uiState.update { it.copy(showBulkDeleteNoteDialog = false) }
+            is Action.ConfirmBulkDeleteNote -> onBulkDeleteNote()
+        }
+    }
+
+    private fun onToggleSelectAllVisible() {
+        val visibleKeys = state.value.savedNetworks.map { it.selectionKey }.toSet()
+        _uiState.update {
+            it.copy(
+                selection =
+                    if (it.selection.containsAll(visibleKeys)) {
+                        it.selection - visibleKeys
+                    } else {
+                        it.selection + visibleKeys
+                    },
+            )
+        }
+    }
+
+    private fun onBulkForget(removeFromApp: Boolean) {
+        val networks = state.value.selectedNetworks
+        _uiState.update { it.copy(isLoading = true, showBulkForgetDialog = false) }
+        viewModelScope.launch {
+            runCatching { wifiRepository.forgetNetworks(networks, removeFromApp) }
+                .fold(
+                    onSuccess = { failed ->
+                        _uiState.update {
+                            it.copy(
+                                selection = failed.map { network -> network.selectionKey }.toSet(),
+                                selectionMode = failed.isNotEmpty(),
+                            )
+                        }
+                        val message =
+                            if (failed.isEmpty()) {
+                                UiText.PluralResource(
+                                    R.plurals.forgot_networks,
+                                    networks.size,
+                                    networks.size,
+                                )
+                            } else {
+                                UiText.PluralResource(
+                                    R.plurals.forgot_networks_partial,
+                                    networks.size,
+                                    networks.size - failed.size,
+                                    networks.size,
+                                )
+                            }
+                        _event.send(Event.ShowMessage(message))
+                    },
+                    onFailure = {
+                        if (it is CancellationException) throw it
+                        Log.e(TAG, "Failed to forget selected networks", it)
+                        _event.send(
+                            Event.ShowMessage(
+                                UiText.StringResource(R.string.forget_networks_failed),
+                            ),
+                        )
+                    },
+                )
+
+            _uiState.update { it.copy(isLoading = false) }
+        }
+    }
+
+    private fun onBulkDeleteNote() {
+        val networks = state.value.selectedNetworks.filter { it.note != null }
+        _uiState.update { it.copy(showBulkDeleteNoteDialog = false) }
+        viewModelScope.launch {
+            wifiRepository.clearNotes(networks)
+            _uiState.update { it.copy(selection = emptySet(), selectionMode = false) }
+            _event.send(
+                Event.ShowMessage(
+                    UiText.PluralResource(R.plurals.notes_deleted, networks.size, networks.size),
+                ),
+            )
         }
     }
 
@@ -418,12 +559,13 @@ class NetworkListViewModel(
                 _event.send(Event.ShowMessage(UiText.StringResource(R.string.no_network_to_export)))
                 return@launch
             }
-            _uiState.update { it.copy(showExportDialog = true) }
+            _uiState.update { it.copy(showExportDialog = true, exportSelected = false) }
         }
     }
 
     private fun onExportNetworks(option: ExportOption, password: String) {
-        _uiState.update { it.copy(showExportDialog = false) }
+        val selectedNetworks = state.value.selectedNetworks.takeIf { _uiState.value.exportSelected }
+        _uiState.update { it.copy(showExportDialog = false, exportSelected = false) }
         viewModelScope.launch {
             val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss")
             val file =
@@ -434,12 +576,19 @@ class NetworkListViewModel(
 
             runCatching {
                     withContext(Dispatchers.IO) {
-                        val networks = wifiRepository.getAllNetworksList().groupBySsidAndPassword()
+                        val networks =
+                            selectedNetworks
+                                ?: wifiRepository.getAllNetworksList().groupBySsidAndPassword()
                         file.write(fileRepository.encodeNetworks(networks, option, password))
                     }
                 }
                 .fold(
                     onSuccess = {
+                        if (selectedNetworks != null) {
+                            _uiState.update {
+                                it.copy(selection = emptySet(), selectionMode = false)
+                            }
+                        }
                         _event.send(
                             Event.ShowMessage(
                                 UiText.StringResource(R.string.export_networks_success),

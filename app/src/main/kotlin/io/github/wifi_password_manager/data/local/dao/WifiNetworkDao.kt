@@ -83,4 +83,9 @@ interface WifiNetworkDao {
 
     @Query("UPDATE wifi_networks SET note = :note WHERE ssid = :ssid AND password = :password")
     suspend fun updateNote(ssid: String, password: String, note: String?)
+
+    @Transaction
+    suspend fun clearNotes(ssidAndPasswords: List<Pair<String, String>>) {
+        ssidAndPasswords.forEach { [ssid, password] -> updateNote(ssid, password, null) }
+    }
 }

@@ -1,5 +1,6 @@
 package io.github.wifi_password_manager.ui.screen.network.list.components
 
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
@@ -21,8 +22,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -54,16 +58,23 @@ fun WifiCard(
     connectionStatus: WifiConnectionStatus,
     isCacheMode: Boolean = false,
     expanded: Boolean = false,
+    selectionMode: Boolean = false,
+    selected: Boolean = false,
     onAction: (NetworkListViewModel.Action) -> Unit,
 ) {
     val navBackStack = LocalNavBackStack.current
     var optionState by remember { mutableStateOf<OptionState?>(null) }
     val connected =
         connectionStatus is WifiConnectionStatus.Connected && connectionStatus.matches(network)
+    val contentColor =
+        when {
+            selected -> MaterialTheme.colorScheme.onTertiaryContainer
+            connected -> MaterialTheme.colorScheme.onPrimaryContainer
+            else -> ListItemDefaults.colors().supportingContentColor
+        }
 
     val itemColors =
-        if (connected) {
-            val contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        if (connected || selected) {
             ListItemDefaults.colors(
                 containerColor = Color.Transparent,
                 headlineColor = contentColor,
@@ -77,31 +88,52 @@ fun WifiCard(
         }
 
     Card(
-        onClick = { navBackStack.openNetworkDetail(network) },
-        modifier = modifier,
+        modifier =
+            modifier
+                .clip(CardDefaults.shape)
+                .combinedClickable(
+                    onClick = {
+                        if (selectionMode) {
+                            onAction(NetworkListViewModel.Action.ToggleSelection(network))
+                        } else {
+                            navBackStack.openNetworkDetail(network)
+                        }
+                    },
+                    onLongClick = {
+                        onAction(NetworkListViewModel.Action.ToggleSelection(network))
+                    },
+                )
+                .semantics { if (selectionMode) this.selected = selected },
         colors =
-            if (connected) {
-                CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-            } else {
-                CardDefaults.cardColors()
+            when {
+                selected ->
+                    CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                    )
+                connected ->
+                    CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    )
+                else -> CardDefaults.cardColors()
             },
     ) {
         SSIDItem(
             network = network,
             connectionStatus = connectionStatus,
             isCacheMode = isCacheMode,
+            selectionMode = selectionMode,
             colors = itemColors,
             onOptionStateChange = { optionState = it },
             onAction = onAction,
         )
 
         if (network.password.isNotEmpty() || expanded) {
-            Separator(connected = connected)
-            PasswordItem(network = network, connected = connected, colors = itemColors)
+            Separator(color = contentColor)
+            PasswordItem(network = network, connected = connected || selected, colors = itemColors)
         }
 
         if (network.note != null) {
-            Separator(connected = connected)
+            Separator(color = contentColor)
             NoteItem(
                 network = network,
                 colors = itemColors,
@@ -130,13 +162,8 @@ fun WifiCard(
 }
 
 @Composable
-private fun Separator(modifier: Modifier = Modifier, connected: Boolean = false) {
-    HorizontalDivider(
-        modifier = modifier.padding(horizontal = 16.dp),
-        color =
-            if (connected) MaterialTheme.colorScheme.onPrimaryContainer
-            else ListItemDefaults.colors().supportingContentColor,
-    )
+private fun Separator(modifier: Modifier = Modifier, color: Color) {
+    HorizontalDivider(modifier = modifier.padding(horizontal = 16.dp), color = color)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -146,6 +173,7 @@ private fun SSIDItem(
     network: WifiNetwork,
     connectionStatus: WifiConnectionStatus,
     isCacheMode: Boolean = false,
+    selectionMode: Boolean = false,
     colors: ListItemColors,
     onOptionStateChange: (OptionState?) -> Unit,
     onAction: (NetworkListViewModel.Action) -> Unit,
@@ -167,23 +195,25 @@ private fun SSIDItem(
             )
         },
         trailingContent = {
-            TooltipIconButton(
-                onClick = { expanded = true },
-                imageVector = MoreVert,
-                tooltip = stringResource(R.string.more_options),
-                positioning = TooltipAnchorPosition.Below,
-            )
+            if (!selectionMode) {
+                TooltipIconButton(
+                    onClick = { expanded = true },
+                    imageVector = MoreVert,
+                    tooltip = stringResource(R.string.more_options),
+                    positioning = TooltipAnchorPosition.Below,
+                )
 
-            WifiCardDropdownMenu(
-                expanded = expanded,
-                onDismissRequest = { expanded = false },
-                network = network,
-                connectionStatus = connectionStatus,
-                isCacheMode = isCacheMode,
-                onShowWifiQrRequest = { onOptionStateChange(OptionState.WifiQR) },
-                onForgetRequest = { onOptionStateChange(OptionState.ForgetConfirm) },
-                onAction = onAction,
-            )
+                WifiCardDropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = { expanded = false },
+                    network = network,
+                    connectionStatus = connectionStatus,
+                    isCacheMode = isCacheMode,
+                    onShowWifiQrRequest = { onOptionStateChange(OptionState.WifiQR) },
+                    onForgetRequest = { onOptionStateChange(OptionState.ForgetConfirm) },
+                    onAction = onAction,
+                )
+            }
         },
         colors = colors,
     ) {
@@ -280,6 +310,26 @@ private fun ExpandedWifiCardPreview() {
                         WifiConnectionStatus.Disconnected
                     },
                 expanded = true,
+                onAction = {},
+            )
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+@PreviewWrapper(SurfaceWrapper::class)
+private fun SelectedWifiCardPreview() {
+    LazyColumn(
+        contentPadding = PaddingValues(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        itemsIndexed(mockWifiNetworks) { index, network ->
+            WifiCard(
+                network = network,
+                connectionStatus = WifiConnectionStatus.Disconnected,
+                selectionMode = true,
+                selected = index % 2 == 0,
                 onAction = {},
             )
         }

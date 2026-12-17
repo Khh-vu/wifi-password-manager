@@ -24,6 +24,12 @@
     <string name="share">Paylaş</string>
     <string name="export_label">Dışa Aktar</string>
     <string name="import_label">İçe Aktar</string>
+    <string name="select_all">Tümünü seç</string>
+    <string name="deselect_all">Tüm seçimi kaldır</string>
+    <plurals name="selected_count">
+        <item quantity="one">%d seçildi</item>
+        <item quantity="other">%d seçildi</item>
+    </plurals>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">Genişlet</string>
@@ -221,6 +227,38 @@
     <string name="forget_success">Tüm ağlar başarıyla unutuldu</string>
     <string name="forget_failed">Tüm ağları unutma başarısız</string>
     <string name="no_network_to_forget">Unutulacak ağ bulunamadı</string>
+
+    <!-- Network List: Bulk Actions -->
+    <string name="delete_action">Sil</string>
+    <string name="forget_networks_failed">Ağları unutma başarısız</string>
+    <plurals name="forget_networks_confirmation_title">
+        <item quantity="one">%d ağ unutulsun mu?</item>
+        <item quantity="other">%d ağ unutulsun mu?</item>
+    </plurals>
+    <plurals name="forget_networks_removed_from_device">
+        <item quantity="one">%d ağ bu cihazdan kaldırılacak. Bu işlem geri alınamaz.</item>
+        <item quantity="other">%d ağ bu cihazdan kaldırılacak. Bu işlem geri alınamaz.</item>
+    </plurals>
+    <plurals name="forget_networks_removed_from_device_and_app">
+        <item quantity="one">%d ağ bu cihazdan ve uygulamadan kaldırılacak. Bu işlem geri alınamaz.</item>
+        <item quantity="other">%d ağ bu cihazdan ve uygulamadan kaldırılacak. Bu işlem geri alınamaz.</item>
+    </plurals>
+    <plurals name="forgot_networks">
+        <item quantity="one">%d ağ unutuldu</item>
+        <item quantity="other">%d ağ unutuldu</item>
+    </plurals>
+    <plurals name="forgot_networks_partial">
+        <item quantity="one">%2$d ağdan %1$d tanesi unutuldu</item>
+        <item quantity="other">%2$d ağdan %1$d tanesi unutuldu</item>
+    </plurals>
+    <plurals name="delete_notes_confirmation_title">
+        <item quantity="one">%d ağın notu silinsin mi?</item>
+        <item quantity="other">%d ağın notları silinsin mi?</item>
+    </plurals>
+    <plurals name="notes_deleted">
+        <item quantity="one">%d not silindi</item>
+        <item quantity="other">%d not silindi</item>
+    </plurals>
 
     <!-- Network Detail Screen -->
     <string name="network_detail_connection">Bağlantı</string>

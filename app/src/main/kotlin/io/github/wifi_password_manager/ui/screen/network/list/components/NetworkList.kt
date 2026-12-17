@@ -25,6 +25,7 @@ import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
 import io.github.wifi_password_manager.ui.shared.VerticalScrollbar
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
+import io.github.wifi_password_manager.utils.selectionKey
 
 @Composable
 fun NetworkList(
@@ -35,6 +36,8 @@ fun NetworkList(
     networks: List<WifiNetwork>,
     connectionStatus: WifiConnectionStatus,
     isCacheMode: Boolean = false,
+    selectionMode: Boolean = false,
+    selection: Set<Triple<String, String, Boolean>> = emptySet(),
     onAction: (NetworkListViewModel.Action) -> Unit,
 ) {
     val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
@@ -59,7 +62,7 @@ fun NetworkList(
         ) {
             items(
                 items = networks,
-                key = { "${it.ssid}|${it.securityType.sorted().joinToString(",")}|${it.password}" },
+                key = { it.selectionKey },
                 contentType = { it.password.isEmpty() },
             ) { network ->
                 WifiCard(
@@ -67,6 +70,8 @@ fun NetworkList(
                     connectionStatus = connectionStatus,
                     isCacheMode = isCacheMode,
                     expanded = !isCompact,
+                    selectionMode = selectionMode,
+                    selected = network.selectionKey in selection,
                     onAction = onAction,
                 )
             }

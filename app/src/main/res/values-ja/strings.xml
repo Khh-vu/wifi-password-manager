@@ -24,6 +24,11 @@
     <string name="share">共有</string>
     <string name="export_label">エクスポート</string>
     <string name="import_label">インポート</string>
+    <string name="select_all">すべて選択</string>
+    <string name="deselect_all">すべて選択解除</string>
+    <plurals name="selected_count">
+        <item quantity="other">%d件選択中</item>
+    </plurals>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">展開</string>
@@ -220,6 +225,31 @@
     <string name="forget_success">すべてのネットワークを削除しました</string>
     <string name="forget_failed">すべてのネットワークの削除に失敗しました</string>
     <string name="no_network_to_forget">削除するネットワークが見つかりません</string>
+
+    <!-- Network List: Bulk Actions -->
+    <string name="delete_action">削除</string>
+    <string name="forget_networks_failed">ネットワークの削除に失敗しました</string>
+    <plurals name="forget_networks_confirmation_title">
+        <item quantity="other">%d件のネットワークを削除しますか？</item>
+    </plurals>
+    <plurals name="forget_networks_removed_from_device">
+        <item quantity="other">%d件のネットワークがこのデバイスから削除されます。この操作は取り消せません。</item>
+    </plurals>
+    <plurals name="forget_networks_removed_from_device_and_app">
+        <item quantity="other">%d件のネットワークがこのデバイスとアプリから削除されます。この操作は取り消せません。</item>
+    </plurals>
+    <plurals name="forgot_networks">
+        <item quantity="other">%d件のネットワークを削除しました</item>
+    </plurals>
+    <plurals name="forgot_networks_partial">
+        <item quantity="other">%2$d件中%1$d件のネットワークを削除しました</item>
+    </plurals>
+    <plurals name="delete_notes_confirmation_title">
+        <item quantity="other">%d件のネットワークのメモを削除しますか？</item>
+    </plurals>
+    <plurals name="notes_deleted">
+        <item quantity="other">%d件のメモを削除しました</item>
+    </plurals>
 
     <!-- Network Detail Screen -->
     <string name="network_detail_connection">接続</string>

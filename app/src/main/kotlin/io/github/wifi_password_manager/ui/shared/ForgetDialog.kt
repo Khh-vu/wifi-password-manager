@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -61,6 +62,32 @@ fun ForgetNetworkDialog(
                 network.existInSystem ->
                     stringResource(R.string.forget_removed_from_device, network.ssid)
                 else -> stringResource(R.string.forget_removed_from_app, network.ssid)
+            },
+        removeFromAppMessage = deviceAndApp.takeIf { canKeepInApp },
+        onDismiss = onDismiss,
+        onConfirm = { onConfirm(it || !canKeepInApp) },
+    )
+}
+
+@Composable
+fun ForgetNetworksDialog(
+    modifier: Modifier = Modifier,
+    networks: List<WifiNetwork>,
+    onDismiss: () -> Unit,
+    onConfirm: (Boolean) -> Unit,
+) {
+    val count = networks.size
+    val deviceAndApp =
+        pluralStringResource(R.plurals.forget_networks_removed_from_device_and_app, count, count)
+    val canKeepInApp = networks.any { it.existInSystem && !it.isEap }
+    ForgetDialog(
+        modifier = modifier,
+        title = pluralStringResource(R.plurals.forget_networks_confirmation_title, count, count),
+        message =
+            if (canKeepInApp) {
+                pluralStringResource(R.plurals.forget_networks_removed_from_device, count, count)
+            } else {
+                deviceAndApp
             },
         removeFromAppMessage = deviceAndApp.takeIf { canKeepInApp },
         onDismiss = onDismiss,
@@ -156,4 +183,11 @@ private fun AppOnlyForgetNetworkDialogPreview() {
         onDismiss = {},
         onConfirm = {},
     )
+}
+
+@PreviewLightDark
+@Composable
+@PreviewWrapper(SurfaceWrapper::class)
+private fun ForgetNetworksDialogPreview() {
+    ForgetNetworksDialog(networks = mockWifiNetworks, onDismiss = {}, onConfirm = {})
 }

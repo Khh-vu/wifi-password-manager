@@ -20,6 +20,11 @@ interface WifiRepository {
 
     suspend fun forgetNetwork(network: WifiNetwork, removeFromApp: Boolean)
 
+    suspend fun forgetNetworks(
+        networks: List<WifiNetwork>,
+        removeFromApp: Boolean,
+    ): List<WifiNetwork>
+
     suspend fun forgetAll(clearCache: Boolean): Boolean
 
     suspend fun addManual(network: WifiNetwork): Boolean
@@ -33,6 +38,8 @@ interface WifiRepository {
     suspend fun persistEphemeralNetworks()
 
     suspend fun updateNote(ssid: String, password: String, note: String?)
+
+    suspend fun clearNotes(networks: List<WifiNetwork>)
 
     suspend fun disconnect(): Boolean
 

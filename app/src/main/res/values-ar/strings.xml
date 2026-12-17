@@ -24,6 +24,16 @@
     <string name="share">مشاركة</string>
     <string name="export_label">تصدير</string>
     <string name="import_label">استيراد</string>
+    <string name="select_all">تحديد الكل</string>
+    <string name="deselect_all">إلغاء تحديد الكل</string>
+    <plurals name="selected_count">
+        <item quantity="zero">لم يتم تحديد أي عنصر</item>
+        <item quantity="one">تم تحديد عنصر واحد</item>
+        <item quantity="two">تم تحديد عنصرين</item>
+        <item quantity="few">تم تحديد %d عناصر</item>
+        <item quantity="many">تم تحديد %d عنصرًا</item>
+        <item quantity="other">تم تحديد %d عنصر</item>
+    </plurals>
 
     <!-- Common: Accessibility -->
     <string name="expand_description">توسيع</string>
@@ -225,6 +235,66 @@
     <string name="forget_success">تم نسيان جميع الشبكات بنجاح</string>
     <string name="forget_failed">فشل نسيان جميع الشبكات</string>
     <string name="no_network_to_forget">لم يتم العثور على شبكات لنسيانها</string>
+
+    <!-- Network List: Bulk Actions -->
+    <string name="delete_action">حذف</string>
+    <string name="forget_networks_failed">فشل نسيان الشبكات</string>
+    <plurals name="forget_networks_confirmation_title">
+        <item quantity="zero">نسيان %d شبكة؟</item>
+        <item quantity="one">نسيان شبكة واحدة؟</item>
+        <item quantity="two">نسيان شبكتين؟</item>
+        <item quantity="few">نسيان %d شبكات؟</item>
+        <item quantity="many">نسيان %d شبكة؟</item>
+        <item quantity="other">نسيان %d شبكة؟</item>
+    </plurals>
+    <plurals name="forget_networks_removed_from_device">
+        <item quantity="zero">ستتم إزالة %d شبكة من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="one">ستتم إزالة شبكة واحدة من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="two">ستتم إزالة شبكتين من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="few">ستتم إزالة %d شبكات من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="many">ستتم إزالة %d شبكة من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="other">ستتم إزالة %d شبكة من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء.</item>
+    </plurals>
+    <plurals name="forget_networks_removed_from_device_and_app">
+        <item quantity="zero">ستتم إزالة %d شبكة من هذا الجهاز ومن التطبيق. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="one">ستتم إزالة شبكة واحدة من هذا الجهاز ومن التطبيق. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="two">ستتم إزالة شبكتين من هذا الجهاز ومن التطبيق. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="few">ستتم إزالة %d شبكات من هذا الجهاز ومن التطبيق. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="many">ستتم إزالة %d شبكة من هذا الجهاز ومن التطبيق. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="other">ستتم إزالة %d شبكة من هذا الجهاز ومن التطبيق. لا يمكن التراجع عن هذا الإجراء.</item>
+    </plurals>
+    <plurals name="forgot_networks">
+        <item quantity="zero">تم نسيان %d شبكة</item>
+        <item quantity="one">تم نسيان شبكة واحدة</item>
+        <item quantity="two">تم نسيان شبكتين</item>
+        <item quantity="few">تم نسيان %d شبكات</item>
+        <item quantity="many">تم نسيان %d شبكة</item>
+        <item quantity="other">تم نسيان %d شبكة</item>
+    </plurals>
+    <plurals name="forgot_networks_partial">
+        <item quantity="zero">تم نسيان %1$d من %2$d شبكة</item>
+        <item quantity="one">تم نسيان %1$d من شبكة واحدة</item>
+        <item quantity="two">تم نسيان %1$d من شبكتين</item>
+        <item quantity="few">تم نسيان %1$d من %2$d شبكات</item>
+        <item quantity="many">تم نسيان %1$d من %2$d شبكة</item>
+        <item quantity="other">تم نسيان %1$d من %2$d شبكة</item>
+    </plurals>
+    <plurals name="delete_notes_confirmation_title">
+        <item quantity="zero">حذف ملاحظات %d شبكة؟</item>
+        <item quantity="one">حذف ملاحظة شبكة واحدة؟</item>
+        <item quantity="two">حذف ملاحظات شبكتين؟</item>
+        <item quantity="few">حذف ملاحظات %d شبكات؟</item>
+        <item quantity="many">حذف ملاحظات %d شبكة؟</item>
+        <item quantity="other">حذف ملاحظات %d شبكة؟</item>
+    </plurals>
+    <plurals name="notes_deleted">
+        <item quantity="zero">تم حذف %d ملاحظة</item>
+        <item quantity="one">تم حذف ملاحظة واحدة</item>
+        <item quantity="two">تم حذف ملاحظتين</item>
+        <item quantity="few">تم حذف %d ملاحظات</item>
+        <item quantity="many">تم حذف %d ملاحظة</item>
+        <item quantity="other">تم حذف %d ملاحظة</item>
+    </plurals>
 
     <!-- Network Detail Screen -->
     <string name="network_detail_connection">الاتصال</string>

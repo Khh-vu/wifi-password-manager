@@ -38,10 +38,13 @@ import io.github.wifi_password_manager.ui.icons.MoreVert
 import io.github.wifi_password_manager.ui.icons.QrCodeScanner
 import io.github.wifi_password_manager.ui.icons.Refresh
 import io.github.wifi_password_manager.ui.icons.Search
+import io.github.wifi_password_manager.ui.icons.SpeakerNotesOff
 import io.github.wifi_password_manager.ui.icons.Upload
+import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.screen.network.list.NetworkListViewModel
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
+import io.github.wifi_password_manager.utils.selectionKey
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,6 +54,11 @@ fun NetworkListToolbar(
     onAction: (NetworkListViewModel.Action) -> Unit,
     onScanQr: () -> Unit,
 ) {
+    if (state.selectionMode) {
+        SelectionToolbar(modifier = modifier, state = state, onAction = onAction)
+        return
+    }
+
     val navBackStack = LocalNavBackStack.current
 
     HorizontalFloatingToolbar(
@@ -107,6 +115,40 @@ fun NetworkListToolbar(
         }
 
         MoreMenuButton(isCacheMode = state.isCacheMode, onAction = onAction)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SelectionToolbar(
+    modifier: Modifier = Modifier,
+    state: NetworkListViewModel.State,
+    onAction: (NetworkListViewModel.Action) -> Unit,
+) {
+    HorizontalFloatingToolbar(expanded = true, modifier = modifier) {
+        if (!state.isCacheMode) {
+            TooltipIconButton(
+                onClick = { onAction(NetworkListViewModel.Action.ShowBulkForgetDialog) },
+                enabled = state.selection.isNotEmpty(),
+                imageVector = Delete,
+                tooltip = stringResource(R.string.forget_action),
+                positioning = TooltipAnchorPosition.Above,
+            )
+        }
+        TooltipIconButton(
+            onClick = { onAction(NetworkListViewModel.Action.ExportSelected) },
+            enabled = state.selection.isNotEmpty(),
+            imageVector = Upload,
+            tooltip = stringResource(R.string.export_action),
+            positioning = TooltipAnchorPosition.Above,
+        )
+        TooltipIconButton(
+            onClick = { onAction(NetworkListViewModel.Action.ShowBulkDeleteNoteDialog) },
+            enabled = state.selectedNetworks.any { it.note != null },
+            imageVector = SpeakerNotesOff,
+            tooltip = stringResource(R.string.delete_note),
+            positioning = TooltipAnchorPosition.Above,
+        )
     }
 }
 
@@ -198,6 +240,39 @@ private fun BottomNetworkListToolbarPreview() {
 private fun CacheModeNetworkListToolbarPreview() {
     NetworkListToolbar(
         state = NetworkListViewModel.State(isCacheMode = true),
+        onAction = {},
+        onScanQr = {},
+    )
+}
+
+@PreviewLightDark
+@Composable
+@PreviewWrapper(ThemeWrapper::class)
+private fun SelectionNetworkListToolbarPreview() {
+    NetworkListToolbar(
+        state =
+            NetworkListViewModel.State(
+                savedNetworks = mockWifiNetworks,
+                selection = mockWifiNetworks.take(2).map { it.selectionKey }.toSet(),
+                selectionMode = true,
+            ),
+        onAction = {},
+        onScanQr = {},
+    )
+}
+
+@PreviewLightDark
+@Composable
+@PreviewWrapper(ThemeWrapper::class)
+private fun CacheModeSelectionNetworkListToolbarPreview() {
+    NetworkListToolbar(
+        state =
+            NetworkListViewModel.State(
+                savedNetworks = mockWifiNetworks,
+                isCacheMode = true,
+                selection = mockWifiNetworks.take(2).map { it.selectionKey }.toSet(),
+                selectionMode = true,
+            ),
         onAction = {},
         onScanQr = {},
     )
