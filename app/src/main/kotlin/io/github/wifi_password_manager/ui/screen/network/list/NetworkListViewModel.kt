@@ -138,6 +138,20 @@ class NetworkListViewModel(
         UPDATED(R.string.sort_updated),
     }
 
+    sealed interface Dialog {
+        data object ForgetAll : Dialog
+
+        data class Export(val selectedOnly: Boolean) : Dialog
+
+        data object ImportMode : Dialog
+
+        data class ImportPassword(val files: List<PlatformFile>, val toDevice: Boolean) : Dialog
+
+        data object BulkForget : Dialog
+
+        data object BulkDeleteNote : Dialog
+    }
+
     @Immutable
     data class State(
         val savedNetworks: List<WifiNetwork> = emptyList(),
@@ -149,15 +163,9 @@ class NetworkListViewModel(
         val sortAscending: Boolean = true,
         val isLoading: Boolean = false,
         val isRefreshing: Boolean = false,
-        val showForgetAllDialog: Boolean = false,
-        val showExportDialog: Boolean = false,
-        val showImportModeDialog: Boolean = false,
-        val showImportPasswordDialog: Boolean = false,
+        val dialog: Dialog? = null,
         val selection: Set<Triple<String, String, Boolean>> = emptySet(),
         val selectionMode: Boolean = false,
-        val showBulkForgetDialog: Boolean = false,
-        val showBulkDeleteNoteDialog: Boolean = false,
-        val exportSelected: Boolean = false,
     ) {
         val selectedNetworks: List<WifiNetwork>
             get() = savedNetworks.filter { it.selectionKey in selection }
@@ -188,19 +196,15 @@ class NetworkListViewModel(
 
         data class ChooseImportMode(val toDevice: Boolean) : Action
 
-        data object HideImportDialog : Action
+        data object DismissDialog : Action
 
         data class ConfirmImportWithPassword(val password: String) : Action
 
         data object ShowExportDialog : Action
 
-        data object HideExportDialog : Action
-
         data class ConfirmExport(val option: ExportOption, val password: String) : Action
 
         data object ShowForgetAllDialog : Action
-
-        data object HideForgetAllDialog : Action
 
         data class ConfirmForgetAllNetworks(val clearCache: Boolean) : Action
 
@@ -212,15 +216,11 @@ class NetworkListViewModel(
 
         data object ShowBulkForgetDialog : Action
 
-        data object HideBulkForgetDialog : Action
-
         data class ConfirmBulkForget(val removeFromApp: Boolean) : Action
 
         data object ExportSelected : Action
 
         data object ShowBulkDeleteNoteDialog : Action
-
-        data object HideBulkDeleteNoteDialog : Action
 
         data object ConfirmBulkDeleteNote : Action
     }
@@ -316,9 +316,6 @@ class NetworkListViewModel(
     private val _event = Channel<Event>()
     val event = _event.receiveAsFlow()
 
-    @Volatile private var pendingImportFiles: List<PlatformFile> = emptyList()
-    @Volatile private var pendingImportToDevice = false
-
     init {
         wifiRepository
             .getAllNetworks()
@@ -348,15 +345,11 @@ class NetworkListViewModel(
             is Action.Forget -> onForget(action.network, action.removeFromApp)
             is Action.ImportNetworks -> onImportNetworks()
             is Action.ChooseImportMode -> onChooseImportMode(action.toDevice)
-            is Action.HideImportDialog -> onHideImportDialog()
+            is Action.DismissDialog -> _uiState.update { it.copy(dialog = null) }
             is Action.ConfirmImportWithPassword -> onConfirmImportWithPassword(action.password)
             is Action.ShowExportDialog -> onShowExportDialog()
-            is Action.HideExportDialog ->
-                _uiState.update { it.copy(showExportDialog = false, exportSelected = false) }
             is Action.ConfirmExport -> onExportNetworks(action.option, action.password)
             is Action.ShowForgetAllDialog -> onShowForgetAllDialog()
-            is Action.HideForgetAllDialog ->
-                _uiState.update { it.copy(showForgetAllDialog = false) }
             is Action.ConfirmForgetAllNetworks -> onForgetAllNetworks(action.clearCache)
             is Action.ToggleSelection ->
                 _uiState.update {
@@ -374,16 +367,12 @@ class NetworkListViewModel(
             is Action.ClearSelection ->
                 _uiState.update { it.copy(selection = emptySet(), selectionMode = false) }
             is Action.ShowBulkForgetDialog ->
-                _uiState.update { it.copy(showBulkForgetDialog = true) }
-            is Action.HideBulkForgetDialog ->
-                _uiState.update { it.copy(showBulkForgetDialog = false) }
+                _uiState.update { it.copy(dialog = Dialog.BulkForget) }
             is Action.ConfirmBulkForget -> onBulkForget(action.removeFromApp)
             is Action.ExportSelected ->
-                _uiState.update { it.copy(showExportDialog = true, exportSelected = true) }
+                _uiState.update { it.copy(dialog = Dialog.Export(selectedOnly = true)) }
             is Action.ShowBulkDeleteNoteDialog ->
-                _uiState.update { it.copy(showBulkDeleteNoteDialog = true) }
-            is Action.HideBulkDeleteNoteDialog ->
-                _uiState.update { it.copy(showBulkDeleteNoteDialog = false) }
+                _uiState.update { it.copy(dialog = Dialog.BulkDeleteNote) }
             is Action.ConfirmBulkDeleteNote -> onBulkDeleteNote()
         }
     }
@@ -404,7 +393,7 @@ class NetworkListViewModel(
 
     private fun onBulkForget(removeFromApp: Boolean) {
         val networks = state.value.selectedNetworks
-        _uiState.update { it.copy(isLoading = true, showBulkForgetDialog = false) }
+        _uiState.update { it.copy(isLoading = true, dialog = null) }
         viewModelScope.launch {
             runCatching { wifiRepository.forgetNetworks(networks, removeFromApp) }
                 .fold(
@@ -449,7 +438,7 @@ class NetworkListViewModel(
 
     private fun onBulkDeleteNote() {
         val networks = state.value.selectedNetworks.filter { it.note != null }
-        _uiState.update { it.copy(showBulkDeleteNoteDialog = false) }
+        _uiState.update { it.copy(dialog = null) }
         viewModelScope.launch {
             wifiRepository.clearNotes(networks)
             _uiState.update { it.copy(selection = emptySet(), selectionMode = false) }
@@ -559,13 +548,17 @@ class NetworkListViewModel(
                 _event.send(Event.ShowMessage(UiText.StringResource(R.string.no_network_to_export)))
                 return@launch
             }
-            _uiState.update { it.copy(showExportDialog = true, exportSelected = false) }
+            _uiState.update { it.copy(dialog = Dialog.Export(selectedOnly = false)) }
         }
     }
 
     private fun onExportNetworks(option: ExportOption, password: String) {
-        val selectedNetworks = state.value.selectedNetworks.takeIf { _uiState.value.exportSelected }
-        _uiState.update { it.copy(showExportDialog = false, exportSelected = false) }
+        val selectedNetworks =
+            state.value.selectedNetworks.takeIf {
+                val dialog = _uiState.value.dialog
+                dialog is Dialog.Export && dialog.selectedOnly
+            }
+        _uiState.update { it.copy(dialog = null) }
         viewModelScope.launch {
             val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss")
             val file =
@@ -610,14 +603,14 @@ class NetworkListViewModel(
 
     private fun onImportNetworks() {
         if (privilegedManager.mode.value.hasPrivilegedAccess) {
-            _uiState.update { it.copy(showImportModeDialog = true) }
+            _uiState.update { it.copy(dialog = Dialog.ImportMode) }
         } else {
             pickAndImport(toDevice = false)
         }
     }
 
     private fun onChooseImportMode(toDevice: Boolean) {
-        _uiState.update { it.copy(showImportModeDialog = false) }
+        _uiState.update { it.copy(dialog = null) }
         pickAndImport(toDevice)
     }
 
@@ -632,9 +625,7 @@ class NetworkListViewModel(
 
             val hasEncryptedFiles = files.any { it.extension.lowercase() == "bin" }
             if (hasEncryptedFiles) {
-                pendingImportFiles = files
-                pendingImportToDevice = toDevice
-                _uiState.update { it.copy(showImportPasswordDialog = true) }
+                _uiState.update { it.copy(dialog = Dialog.ImportPassword(files, toDevice)) }
                 return@launch
             }
 
@@ -642,16 +633,10 @@ class NetworkListViewModel(
         }
     }
 
-    private fun onHideImportDialog() {
-        pendingImportFiles = emptyList()
-        _uiState.update { it.copy(showImportModeDialog = false, showImportPasswordDialog = false) }
-    }
-
     private fun onConfirmImportWithPassword(password: String) {
-        val files = pendingImportFiles
-        pendingImportFiles = emptyList()
-        _uiState.update { it.copy(showImportPasswordDialog = false) }
-        performImport(files, password, pendingImportToDevice)
+        val dialog = _uiState.value.dialog as? Dialog.ImportPassword ?: return
+        _uiState.update { it.copy(dialog = null) }
+        performImport(dialog.files, password, dialog.toDevice)
     }
 
     private fun performImport(files: List<PlatformFile>, password: String?, toDevice: Boolean) {
@@ -692,13 +677,13 @@ class NetworkListViewModel(
                 return@launch
             }
 
-            _uiState.update { it.copy(showForgetAllDialog = true) }
+            _uiState.update { it.copy(dialog = Dialog.ForgetAll) }
         }
     }
 
     private fun onForgetAllNetworks(clearCache: Boolean) {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, showForgetAllDialog = false) }
+            _uiState.update { it.copy(isLoading = true, dialog = null) }
 
             runCatching {
                     if (!wifiRepository.forgetAll(clearCache)) {

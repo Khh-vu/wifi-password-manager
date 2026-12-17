@@ -268,57 +268,61 @@ fun NetworkListView(
         }
     }
 
-    when {
-        state.isLoading -> {
-            LoadingDialog()
-        }
+    if (state.isLoading) {
+        LoadingDialog()
+    } else {
+        when (state.dialog) {
+            is NetworkListViewModel.Dialog.ForgetAll -> {
+                ForgetAllDialog(
+                    onDismiss = { onAction(NetworkListViewModel.Action.DismissDialog) },
+                    onConfirm = {
+                        onAction(NetworkListViewModel.Action.ConfirmForgetAllNetworks(it))
+                    },
+                )
+            }
 
-        state.showForgetAllDialog -> {
-            ForgetAllDialog(
-                onDismiss = { onAction(NetworkListViewModel.Action.HideForgetAllDialog) },
-                onConfirm = { onAction(NetworkListViewModel.Action.ConfirmForgetAllNetworks(it)) },
-            )
-        }
+            is NetworkListViewModel.Dialog.BulkForget -> {
+                ForgetNetworksDialog(
+                    networks = state.selectedNetworks,
+                    onDismiss = { onAction(NetworkListViewModel.Action.DismissDialog) },
+                    onConfirm = { onAction(NetworkListViewModel.Action.ConfirmBulkForget(it)) },
+                )
+            }
 
-        state.showBulkForgetDialog -> {
-            ForgetNetworksDialog(
-                networks = state.selectedNetworks,
-                onDismiss = { onAction(NetworkListViewModel.Action.HideBulkForgetDialog) },
-                onConfirm = { onAction(NetworkListViewModel.Action.ConfirmBulkForget(it)) },
-            )
-        }
+            is NetworkListViewModel.Dialog.BulkDeleteNote -> {
+                DeleteNotesDialog(
+                    count = state.selectedNetworks.count { it.note != null },
+                    onDismiss = { onAction(NetworkListViewModel.Action.DismissDialog) },
+                    onConfirm = { onAction(NetworkListViewModel.Action.ConfirmBulkDeleteNote) },
+                )
+            }
 
-        state.showBulkDeleteNoteDialog -> {
-            DeleteNotesDialog(
-                count = state.selectedNetworks.count { it.note != null },
-                onDismiss = { onAction(NetworkListViewModel.Action.HideBulkDeleteNoteDialog) },
-                onConfirm = { onAction(NetworkListViewModel.Action.ConfirmBulkDeleteNote) },
-            )
-        }
+            is NetworkListViewModel.Dialog.Export -> {
+                ExportDialog(
+                    onDismiss = { onAction(NetworkListViewModel.Action.DismissDialog) },
+                    onSelect = { option, password ->
+                        onAction(NetworkListViewModel.Action.ConfirmExport(option, password))
+                    },
+                )
+            }
 
-        state.showExportDialog -> {
-            ExportDialog(
-                onDismiss = { onAction(NetworkListViewModel.Action.HideExportDialog) },
-                onSelect = { option, password ->
-                    onAction(NetworkListViewModel.Action.ConfirmExport(option, password))
-                },
-            )
-        }
+            is NetworkListViewModel.Dialog.ImportMode -> {
+                ImportOptionDialog(
+                    onDismiss = { onAction(NetworkListViewModel.Action.DismissDialog) },
+                    onSelect = { onAction(NetworkListViewModel.Action.ChooseImportMode(it)) },
+                )
+            }
 
-        state.showImportModeDialog -> {
-            ImportOptionDialog(
-                onDismiss = { onAction(NetworkListViewModel.Action.HideImportDialog) },
-                onSelect = { onAction(NetworkListViewModel.Action.ChooseImportMode(it)) },
-            )
-        }
+            is NetworkListViewModel.Dialog.ImportPassword -> {
+                ImportPasswordDialog(
+                    onDismiss = { onAction(NetworkListViewModel.Action.DismissDialog) },
+                    onConfirm = { password ->
+                        onAction(NetworkListViewModel.Action.ConfirmImportWithPassword(password))
+                    },
+                )
+            }
 
-        state.showImportPasswordDialog -> {
-            ImportPasswordDialog(
-                onDismiss = { onAction(NetworkListViewModel.Action.HideImportDialog) },
-                onConfirm = { password ->
-                    onAction(NetworkListViewModel.Action.ConfirmImportWithPassword(password))
-                },
-            )
+            null -> Unit
         }
     }
 }
