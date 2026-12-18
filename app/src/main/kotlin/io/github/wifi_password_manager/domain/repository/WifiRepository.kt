@@ -23,17 +23,28 @@ interface WifiRepository {
     suspend fun forgetNetworks(
         networks: List<WifiNetwork>,
         removeFromApp: Boolean,
+        onProgress: (Int, Int) -> Unit = { _, _ -> },
     ): List<WifiNetwork>
 
-    suspend fun forgetAll(clearCache: Boolean): Boolean
+    suspend fun forgetAll(
+        clearCache: Boolean,
+        onProgress: (Int, Int) -> Unit = { _, _ -> },
+    ): Boolean
 
     suspend fun addManual(network: WifiNetwork): Boolean
 
-    suspend fun saveToSystem(networks: List<WifiNetwork>): Boolean
+    suspend fun saveToSystem(
+        networks: List<WifiNetwork>,
+        onProgress: (Int, Int) -> Unit = { _, _ -> },
+    ): Boolean
 
     suspend fun updateNetwork(network: WifiNetwork): Boolean
 
-    suspend fun importNetworks(networks: List<WifiNetwork>, toDevice: Boolean): ImportResult
+    suspend fun importNetworks(
+        networks: List<WifiNetwork>,
+        toDevice: Boolean,
+        onProgress: (Int, Int) -> Unit = { _, _ -> },
+    ): ImportResult
 
     suspend fun persistEphemeralNetworks()
 

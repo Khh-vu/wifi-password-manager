@@ -268,8 +268,14 @@ fun NetworkListView(
         }
     }
 
-    if (state.isLoading) {
-        LoadingDialog()
+    if (state.progress != null) {
+        LoadingDialog(
+            progress =
+                when (state.progress) {
+                    is NetworkListViewModel.Progress.Determinate -> state.progress.fraction
+                    else -> null
+                },
+        )
     } else {
         when (state.dialog) {
             is NetworkListViewModel.Dialog.ForgetAll -> {

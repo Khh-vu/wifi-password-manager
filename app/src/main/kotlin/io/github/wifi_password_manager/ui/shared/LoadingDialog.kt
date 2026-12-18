@@ -18,9 +18,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
+import kotlin.random.Random
 
 @Composable
-fun LoadingDialog(modifier: Modifier = Modifier) {
+fun LoadingDialog(modifier: Modifier = Modifier, progress: Float? = null) {
     BasicAlertDialog(
         onDismissRequest = {},
         properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
@@ -36,7 +37,14 @@ fun LoadingDialog(modifier: Modifier = Modifier) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                CircularWavyProgressIndicator(modifier = Modifier.padding(vertical = 12.dp))
+                if (progress == null || progress.isNaN()) {
+                    CircularWavyProgressIndicator(modifier = Modifier.padding(vertical = 12.dp))
+                } else {
+                    CircularWavyProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier.padding(vertical = 12.dp),
+                    )
+                }
 
                 Text(text = stringResource(R.string.loading))
             }
@@ -49,4 +57,11 @@ fun LoadingDialog(modifier: Modifier = Modifier) {
 @PreviewWrapper(SurfaceWrapper::class)
 private fun LoadingDialogPreview() {
     LoadingDialog()
+}
+
+@PreviewLightDark
+@Composable
+@PreviewWrapper(SurfaceWrapper::class)
+private fun LoadingProgressDialogPreview() {
+    LoadingDialog(progress = Random.nextFloat())
 }

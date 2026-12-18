@@ -255,13 +255,14 @@ class WifiRepositoryImpl(
     override suspend fun forgetNetworks(
         networks: List<WifiNetwork>,
         removeFromApp: Boolean,
+        onProgress: (Int, Int) -> Unit,
     ): List<WifiNetwork> {
         val onDevice = networks.filter { it.existInSystem }
         val failed =
             withDataSource(onDevice) { source ->
                 val configs =
                     source.getPrivilegedConfiguredNetworks().map(WifiNetwork::fromWifiConfiguration)
-                onDevice.filter { network ->
+                onDevice.filterIndexed { index, network ->
                     configs
                         .asSequence()
                         .filter { it.isSameNetwork(network) }
@@ -269,22 +270,19 @@ class WifiRepositoryImpl(
                         .toSet()
                         .map { source.forget(it) }
                         .any { !it }
+                        .also { onProgress(index + 1, onDevice.size) }
                 }
             }
-        networks
-            .filter { it !in failed && (removeFromApp || it.isEap || !it.existInSystem) }
-            .forEach { network ->
-                wifiNetworkDao.deleteNetwork(
-                    network.ssid,
-                    network.password,
-                    network.securityType.map { it.name },
-                )
-            }
+        wifiNetworkDao.deleteMatchingNetworks(
+            networks
+                .filter { it !in failed && (removeFromApp || it.isEap || !it.existInSystem) }
+                .map { Triple(it.ssid, it.password, it.securityType.map { type -> type.name }) },
+        )
         refresh()
         return failed
     }
 
-    override suspend fun forgetAll(clearCache: Boolean): Boolean {
+    override suspend fun forgetAll(clearCache: Boolean, onProgress: (Int, Int) -> Unit): Boolean {
         val netIds =
             withDataSource(emptyList()) { source ->
                 source.getPrivilegedConfiguredNetworks().map { it.networkId }.filter { it != -1 }
@@ -293,7 +291,12 @@ class WifiRepositoryImpl(
             Log.d(TAG, "No valid networks to remove")
             return false
         }
-        withDataSource(Unit) { source -> netIds.forEach { source.forget(it) } }
+        withDataSource(Unit) { source ->
+            netIds.forEachIndexed { index, netId ->
+                source.forget(netId)
+                onProgress(index + 1, netIds.size)
+            }
+        }
         if (clearCache) wifiNetworkDao.clearNetworks()
         refresh()
         return true
@@ -304,15 +307,22 @@ class WifiRepositoryImpl(
         return wifiNetworkDao.insertIfAbsent(rows).any { it != -1L }
     }
 
-    override suspend fun saveToSystem(networks: List<WifiNetwork>): Boolean {
+    override suspend fun saveToSystem(
+        networks: List<WifiNetwork>,
+        onProgress: (Int, Int) -> Unit,
+    ): Boolean {
         if (!privilegedManager.currentMode.hasPrivilegedAccess) return false
         val systemNetworks = systemNetworksBySsid()
         markNotExistInSystem(networks.flatMap { replacedNetworks(systemNetworks, it) })
         val saved =
             withDataSource(false) { source ->
-                networks
-                    .flatMap { it.copy(existInSystem = false).toWifiConfigurations() }
-                    .map { source.save(it) }
+                val configs = networks.flatMap {
+                    it.copy(existInSystem = false).toWifiConfigurations()
+                }
+                configs
+                    .mapIndexed { index, config ->
+                        source.save(config).also { onProgress(index + 1, configs.size) }
+                    }
                     .all { it }
             }
         refresh()
@@ -346,6 +356,7 @@ class WifiRepositoryImpl(
     override suspend fun importNetworks(
         networks: List<WifiNetwork>,
         toDevice: Boolean,
+        onProgress: (Int, Int) -> Unit,
     ): ImportResult {
         val cards =
             networks
@@ -370,7 +381,8 @@ class WifiRepositoryImpl(
         val now = System.currentTimeMillis()
         val addedAny = wifiNetworkDao.importNetworks(cards.flatMap { manualRows(it, now) })
         val savedToDevice =
-            toDevice && saveToSystem(cards.groupBy { it.ssid }.values.map { it.first() })
+            toDevice &&
+                saveToSystem(cards.groupBy { it.ssid }.values.map { it.first() }, onProgress)
         return when {
             toDevice && savedToDevice -> ImportResult.SAVED_TO_DEVICE
             toDevice -> ImportResult.DEVICE_REJECTED_SOME

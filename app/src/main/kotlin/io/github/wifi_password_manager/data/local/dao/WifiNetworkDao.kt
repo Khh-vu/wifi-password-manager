@@ -77,6 +77,15 @@ interface WifiNetworkDao {
     )
     suspend fun deleteNetwork(ssid: String, password: String, securityTypes: List<String>)
 
+    @Transaction
+    suspend fun deleteMatchingNetworks(
+        ssidPasswordAndSecurityTypes: List<Triple<String, String, List<String>>>,
+    ) {
+        ssidPasswordAndSecurityTypes.forEach { [ssid, password, securityTypes] ->
+            deleteNetwork(ssid, password, securityTypes)
+        }
+    }
+
     @Query("DELETE FROM wifi_networks") suspend fun clearNetworks()
 
     @Query("SELECT COUNT(*) FROM wifi_networks") suspend fun getNetworkCount(): Int

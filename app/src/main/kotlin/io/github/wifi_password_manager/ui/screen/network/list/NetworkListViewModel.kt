@@ -39,6 +39,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -152,6 +153,12 @@ class NetworkListViewModel(
         data object BulkDeleteNote : Dialog
     }
 
+    sealed interface Progress {
+        data object Indeterminate : Progress
+
+        data class Determinate(val fraction: Float) : Progress
+    }
+
     @Immutable
     data class State(
         val savedNetworks: List<WifiNetwork> = emptyList(),
@@ -161,7 +168,7 @@ class NetworkListViewModel(
         val filters: Set<Filter> = emptySet(),
         val sortBy: SortBy = SortBy.SSID,
         val sortAscending: Boolean = true,
-        val isLoading: Boolean = false,
+        val progress: Progress? = null,
         val isRefreshing: Boolean = false,
         val dialog: Dialog? = null,
         val selection: Set<Triple<String, String, Boolean>> = emptySet(),
@@ -393,16 +400,23 @@ class NetworkListViewModel(
 
     private fun onBulkForget(removeFromApp: Boolean) {
         val networks = state.value.selectedNetworks
-        _uiState.update { it.copy(isLoading = true, dialog = null) }
+        _uiState.update { it.copy(dialog = null) }
         viewModelScope.launch {
-            runCatching { wifiRepository.forgetNetworks(networks, removeFromApp) }
+            runCatching {
+                    withProgress { onProgress ->
+                        wifiRepository.forgetNetworks(networks, removeFromApp, onProgress)
+                    }
+                }
                 .fold(
                     onSuccess = { failed ->
+                        val succeeded =
+                            networks
+                                .filter { network -> network !in failed }
+                                .map { network -> network.selectionKey }
+                                .toSet()
                         _uiState.update {
-                            it.copy(
-                                selection = failed.map { network -> network.selectionKey }.toSet(),
-                                selectionMode = failed.isNotEmpty(),
-                            )
+                            val selection = it.selection - succeeded
+                            it.copy(selection = selection, selectionMode = selection.isNotEmpty())
                         }
                         val message =
                             if (failed.isEmpty()) {
@@ -431,8 +445,21 @@ class NetworkListViewModel(
                         )
                     },
                 )
+        }
+    }
 
-            _uiState.update { it.copy(isLoading = false) }
+    private suspend fun <T> withProgress(block: suspend (onProgress: (Int, Int) -> Unit) -> T): T {
+        _uiState.update { it.copy(progress = Progress.Indeterminate) }
+        return try {
+            withContext(Dispatchers.IO + NonCancellable) {
+                block { done, total ->
+                    _uiState.update {
+                        it.copy(progress = Progress.Determinate(done.toFloat() / total))
+                    }
+                }
+            }
+        } finally {
+            _uiState.update { it.copy(progress = null) }
         }
     }
 
@@ -568,7 +595,7 @@ class NetworkListViewModel(
                 ) ?: return@launch
 
             runCatching {
-                    withContext(Dispatchers.IO) {
+                    withProgress {
                         val networks =
                             selectedNetworks
                                 ?: wifiRepository.getAllNetworksList().groupBySsidAndPassword()
@@ -641,14 +668,11 @@ class NetworkListViewModel(
 
     private fun performImport(files: List<PlatformFile>, password: String?, toDevice: Boolean) {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-
             try {
-                val result =
-                    withContext(Dispatchers.IO) {
-                        val networks = fileRepository.readNetworks(files, password)
-                        wifiRepository.importNetworks(networks, toDevice)
-                    }
+                val result = withProgress { onProgress ->
+                    val networks = fileRepository.readNetworks(files, password)
+                    wifiRepository.importNetworks(networks, toDevice, onProgress)
+                }
                 _event.send(Event.ShowMessage(UiText.StringResource(result.messageResId)))
             } catch (e: SerializationException) {
                 Log.w(TAG, "Error parsing JSON", e)
@@ -663,7 +687,6 @@ class NetworkListViewModel(
                 )
             } finally {
                 wifiRepository.refresh()
-                _uiState.update { it.copy(isLoading = false) }
             }
         }
     }
@@ -683,19 +706,18 @@ class NetworkListViewModel(
 
     private fun onForgetAllNetworks(clearCache: Boolean) {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, dialog = null) }
+            _uiState.update { it.copy(dialog = null) }
 
             runCatching {
-                    if (!wifiRepository.forgetAll(clearCache)) {
-                        _uiState.update { it.copy(isLoading = false) }
-                        return@launch
-                    }
+                    withProgress { onProgress -> wifiRepository.forgetAll(clearCache, onProgress) }
                 }
                 .fold(
-                    onSuccess = {
-                        _event.send(
-                            Event.ShowMessage(UiText.StringResource(R.string.forget_success)),
-                        )
+                    onSuccess = { forgot ->
+                        if (forgot) {
+                            _event.send(
+                                Event.ShowMessage(UiText.StringResource(R.string.forget_success)),
+                            )
+                        }
                     },
                     onFailure = {
                         if (it is CancellationException) throw it
@@ -705,8 +727,6 @@ class NetworkListViewModel(
                         )
                     },
                 )
-
-            _uiState.update { it.copy(isLoading = false) }
         }
     }
 }
