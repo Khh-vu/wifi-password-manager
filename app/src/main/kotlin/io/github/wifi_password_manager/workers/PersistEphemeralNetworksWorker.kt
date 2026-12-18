@@ -55,7 +55,8 @@ class PersistEphemeralNetworksWorker(appContext: Context, params: WorkerParamete
 
     private val wifiRepository by inject<WifiRepository>()
 
-    override suspend fun doPrivilegedWork() {
+    override suspend fun doPrivilegedWork(): Result {
         wifiRepository.persistEphemeralNetworks()
+        return Result.success()
     }
 }

@@ -38,7 +38,8 @@ class SyncNetworksWorker(appContext: Context, params: WorkerParameters) :
 
     private val wifiRepository by inject<WifiRepository>()
 
-    override suspend fun doPrivilegedWork() {
+    override suspend fun doPrivilegedWork(): Result {
         wifiRepository.refresh()
+        return Result.success()
     }
 }
