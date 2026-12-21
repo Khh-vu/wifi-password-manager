@@ -30,6 +30,7 @@ val WifiConfigurationHidden.securityType: SecurityType
                 isSecurityType(WifiConfiguration.SECURITY_TYPE_OWE) -> SecurityType.OWE
                 isSecurityType(WifiConfiguration.SECURITY_TYPE_PSK) -> SecurityType.WPA2
                 isSecurityType(WifiConfiguration.SECURITY_TYPE_WEP) -> SecurityType.WEP
+                isSecurityType(WifiConfiguration.SECURITY_TYPE_WAPI_PSK) -> SecurityType.WAPI_PSK
                 else -> SecurityType.OPEN
             }
         } else {
@@ -42,6 +43,8 @@ val WifiConfigurationHidden.securityType: SecurityType
                     SecurityType.WPA2
                 allowedKeyManagement.get(WifiConfiguration.KeyMgmt.NONE) &&
                     wepKeys.any { it != null } -> SecurityType.WEP
+                allowedKeyManagement.get(WifiConfiguration.KeyMgmt.WAPI_PSK) ->
+                    SecurityType.WAPI_PSK
                 else -> SecurityType.OPEN
             }
         }
@@ -118,6 +121,12 @@ fun WifiNetwork.toWifiConfigurations(): List<WifiConfiguration> {
                             wepKeys[0] = "\"$password\""
                         }
                         wepTxKeyIndex = 0
+                    }
+
+                    SecurityType.WAPI_PSK -> {
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return@mapNotNull null
+                        setSecurityParams(WifiConfiguration.SECURITY_TYPE_WAPI_PSK)
+                        preSharedKey = "\"$password\""
                     }
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

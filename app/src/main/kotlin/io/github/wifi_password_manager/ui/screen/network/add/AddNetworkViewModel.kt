@@ -39,7 +39,8 @@ class AddNetworkViewModel(
                 WifiNetwork.SecurityType.OPEN,
                 WifiNetwork.SecurityType.OWE,
                 WifiNetwork.SecurityType.EAP -> null
-                WifiNetwork.SecurityType.WPA2 ->
+                WifiNetwork.SecurityType.WPA2,
+                WifiNetwork.SecurityType.WAPI_PSK ->
                     R.string.password_error_wpa2.takeIf { password.length !in 8..63 }
                 WifiNetwork.SecurityType.WPA3 ->
                     R.string.password_error_wpa3.takeIf { password.length !in 1..63 }

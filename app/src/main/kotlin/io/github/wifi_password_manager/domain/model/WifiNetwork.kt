@@ -44,11 +44,14 @@ data class WifiNetwork(
         WPA2(R.string.security_wpa2),
         WPA3(R.string.security_wpa3),
         WEP(R.string.security_wep),
+        WAPI_PSK(R.string.security_wapi_psk),
         EAP(R.string.security_eap);
 
         companion object {
             val noPassword: Set<SecurityType> = setOf(OPEN, OWE)
-            val noEap: Set<SecurityType> = setOf(OPEN, OWE, WPA2, WPA3, WEP)
+            val noEap: Set<SecurityType> = setOf(OPEN, OWE, WPA2, WPA3, WEP, WAPI_PSK)
+            val selectable: Set<SecurityType> =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) noEap else noEap - WAPI_PSK
         }
     }
 
@@ -86,6 +89,9 @@ data class WifiNetwork(
 
     val isEap: Boolean
         get() = SecurityType.EAP in securityType
+
+    val isWapiOnly: Boolean
+        get() = securityType == setOf(SecurityType.WAPI_PSK)
 
     val securityLabel: String
         @Composable

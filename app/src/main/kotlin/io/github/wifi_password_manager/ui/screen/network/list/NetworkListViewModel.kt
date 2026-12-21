@@ -110,6 +110,11 @@ class NetworkListViewModel(
             labelResId = R.string.security_wep,
             matches = { SecurityType.WEP in it.securityType },
         ),
+        WAPI_PSK(
+            group = Group.SECURITY,
+            labelResId = R.string.security_wapi_psk,
+            matches = { SecurityType.WAPI_PSK in it.securityType },
+        ),
         EAP(
             group = Group.SECURITY,
             labelResId = R.string.security_eap,

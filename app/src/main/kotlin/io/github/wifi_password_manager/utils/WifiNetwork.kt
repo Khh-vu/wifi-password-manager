@@ -1,5 +1,6 @@
 package io.github.wifi_password_manager.utils
 
+import android.os.Build
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import io.github.wifi_password_manager.domain.model.WifiNetwork.SecurityType
 
@@ -41,6 +42,6 @@ data class AvailableActions(val forget: Boolean, val connect: Boolean, val share
 fun WifiNetwork.availableActions(isCacheMode: Boolean) =
     AvailableActions(
         forget = !isCacheMode || !existInSystem,
-        connect = !isCacheMode,
-        share = !isEap,
+        connect = !isCacheMode && (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || !isWapiOnly),
+        share = !isEap && !isWapiOnly,
     )

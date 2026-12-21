@@ -56,6 +56,7 @@
     <string name="security_wpa2">WPA/WPA2</string>
     <string name="security_wpa3">WPA3-Personal</string>
     <string name="security_wep">WEP</string>
+    <string name="security_wapi_psk">WAPI-PSK</string>
     <string name="security_eap">エンタープライズ (EAP)</string>
     <string name="eap_method">EAP 方式</string>
     <string name="eap_phase2">フェーズ 2 認証</string>
