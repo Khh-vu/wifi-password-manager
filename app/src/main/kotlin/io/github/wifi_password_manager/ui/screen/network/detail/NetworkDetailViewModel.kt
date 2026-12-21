@@ -86,8 +86,11 @@ class NetworkDetailViewModel(
     private val _uiState = MutableStateFlow(State(network))
 
     val state =
-        combine(_uiState, privilegedManager.mode) { ui, mode ->
-                ui.copy(isCacheMode = !mode.hasPrivilegedAccess)
+        combine(_uiState, privilegedManager.mode, wifiRepository.connectingNetwork) {
+                ui,
+                mode,
+                connecting ->
+                ui.copy(isCacheMode = !mode.hasPrivilegedAccess, isConnecting = connecting != null)
             }
             .stateIn(
                 scope = viewModelScope,
@@ -95,6 +98,7 @@ class NetworkDetailViewModel(
                 initialValue =
                     State(
                         network,
+                        isConnecting = wifiRepository.connectingNetwork.value != null,
                         isCacheMode = !privilegedManager.currentMode.hasPrivilegedAccess,
                     ),
             )
@@ -200,31 +204,25 @@ class NetworkDetailViewModel(
     }
 
     private fun onConnect() {
-        val current = _uiState.value
-        if (current.isConnecting) return
-        val network = current.network
+        if (wifiRepository.connectingNetwork.value != null) return
+        val network = _uiState.value.network
         viewModelScope.launch {
-            _uiState.update { it.copy(isConnecting = true) }
             _event.send(
                 Event.ShowMessage(
                     UiText.StringResource(R.string.connecting_to_message, network.ssid),
                 ),
             )
 
-            try {
-                val connected = wifiRepository.connect(network)
-                _event.send(
-                    Event.ShowMessage(
-                        UiText.StringResource(
-                            if (connected) R.string.connected_to_message
-                            else R.string.connect_failed_message,
-                            network.ssid,
-                        ),
+            val connected = wifiRepository.connect(network)
+            _event.send(
+                Event.ShowMessage(
+                    UiText.StringResource(
+                        if (connected) R.string.connected_to_message
+                        else R.string.connect_failed_message,
+                        network.ssid,
                     ),
-                )
-            } finally {
-                _uiState.update { it.copy(isConnecting = false) }
-            }
+                ),
+            )
         }
     }
 

@@ -38,11 +38,14 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -158,6 +161,9 @@ class WifiRepositoryImpl(
                 .toEntity()
                 .copy(createdAt = now, updatedAt = now)
         }
+
+    override val connectingNetwork: StateFlow<WifiNetwork?>
+        field = MutableStateFlow<WifiNetwork?>(null)
 
     override fun getConnectionInfoFlow(): Flow<ConnectionInfo?> {
         return callbackFlow {
@@ -406,7 +412,16 @@ class WifiRepositoryImpl(
 
     override suspend fun disconnect(): Boolean = withDataSource(false) { it.disconnect() }
 
-    override suspend fun connect(network: WifiNetwork): Boolean =
+    override suspend fun connect(network: WifiNetwork): Boolean {
+        if (!connectingNetwork.compareAndSet(null, network)) return false
+        return try {
+            connectExclusive(network)
+        } finally {
+            connectingNetwork.update { null }
+        }
+    }
+
+    private suspend fun connectExclusive(network: WifiNetwork): Boolean =
         withContext(NonCancellable) {
             val [same, others] =
                 replacedNetworks(systemNetworksBySsid(), network).partition {

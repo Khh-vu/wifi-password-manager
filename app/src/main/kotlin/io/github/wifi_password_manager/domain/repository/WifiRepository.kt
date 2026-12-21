@@ -4,8 +4,11 @@ import io.github.wifi_password_manager.domain.model.ConnectionInfo
 import io.github.wifi_password_manager.domain.model.ImportResult
 import io.github.wifi_password_manager.domain.model.WifiNetwork
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 
 interface WifiRepository {
+    val connectingNetwork: StateFlow<WifiNetwork?>
+
     fun getConnectionInfoFlow(): Flow<ConnectionInfo?>
 
     fun getAllNetworks(): Flow<List<WifiNetwork>>

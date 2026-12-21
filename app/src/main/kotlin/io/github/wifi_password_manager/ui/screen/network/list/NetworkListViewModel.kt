@@ -242,7 +242,6 @@ class NetworkListViewModel(
     }
 
     private val _uiState = MutableStateFlow(State())
-    private val _pendingNetwork = MutableStateFlow<WifiNetwork?>(null)
     private val _networks = snapshotFlow {
         searchState.text
     }
@@ -267,7 +266,7 @@ class NetworkListViewModel(
                     .map { it?.networkId ?: -1 }
                     .distinctUntilChanged()
                     .onEach { wifiRepository.refresh() },
-                _pendingNetwork,
+                wifiRepository.connectingNetwork,
             ) { ui, networks, mode, connectedNetworkId, pendingNetwork ->
                 val sorted =
                     networks
@@ -541,8 +540,8 @@ class NetworkListViewModel(
     }
 
     private fun onConnect(network: WifiNetwork) {
+        if (wifiRepository.connectingNetwork.value != null) return
         viewModelScope.launch {
-            _pendingNetwork.update { network }
             _event.send(
                 Event.ShowMessage(
                     UiText.StringResource(R.string.connecting_to_message, network.ssid),
@@ -551,7 +550,6 @@ class NetworkListViewModel(
 
             val connected = wifiRepository.connect(network)
 
-            _pendingNetwork.update { null }
             _event.send(
                 Event.ShowMessage(
                     UiText.StringResource(
