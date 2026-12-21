@@ -34,6 +34,33 @@ fun List<WifiNetwork>.withoutEap(): List<WifiNetwork> = mapNotNull { network ->
         ?.let { network.copy(securityType = it) }
 }
 
+fun List<WifiNetwork>.mergeDuplicates(): List<WifiNetwork> = groupBy {
+    it.ssid to it.password
+}
+    .values
+    .map { rows ->
+        rows
+            .first()
+            .copy(
+                securityType = rows.flatMap { it.securityType }.toSet(),
+                note =
+                    rows
+                        .mapNotNull { it.note?.trim() }
+                        .filter { it.isNotBlank() }
+                        .distinct()
+                        .joinToString("\n")
+                        .ifEmpty { null },
+            )
+    }
+
+fun WifiNetwork.isSameNetwork(other: WifiNetwork): Boolean =
+    ssid == other.ssid &&
+        password == other.password &&
+        securityType.any(other.securityType::contains)
+
+fun Map<String, List<WifiNetwork>>.replacedBy(network: WifiNetwork): List<WifiNetwork> =
+    get(network.ssid).orEmpty().filter { it.securityType.any(network.securityType::contains) }
+
 data class AvailableActions(val forget: Boolean, val connect: Boolean, val share: Boolean) {
     val any: Boolean
         get() = forget || connect || share

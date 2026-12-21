@@ -10,6 +10,7 @@ import android.net.wifi.WifiInfo
 import android.os.Build
 import android.os.Process
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.core.content.getSystemService
 import dev.rikka.tools.refine.Refine
 import io.github.wifi_password_manager.data.datasource.wifi.CachedWifiDataSourceImpl
@@ -31,6 +32,9 @@ import io.github.wifi_password_manager.domain.repository.WifiRepository
 import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.manager.SystemApiErrorReporter
 import io.github.wifi_password_manager.manager.isSystemApiMismatch
+import io.github.wifi_password_manager.utils.isSameNetwork
+import io.github.wifi_password_manager.utils.mergeDuplicates
+import io.github.wifi_password_manager.utils.replacedBy
 import io.github.wifi_password_manager.utils.withoutEap
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
@@ -64,18 +68,17 @@ class WifiRepositoryImpl(
 
     private val connectivityManager by lazy { context.getSystemService<ConnectivityManager>() }
 
-    private var cachedPrivilegedMode: PrivilegedMode? = null
-    private var cachedDataSource: WifiDataSource? = null
+    override val connectingNetwork: StateFlow<WifiNetwork?>
+        field = MutableStateFlow<WifiNetwork?>(null)
+
+    private var cachedDataSource: Pair<PrivilegedMode, WifiDataSource>? = null
 
     private val dataSource: WifiDataSource
         @Synchronized
         get() {
             val mode = privilegedManager.currentMode
-            if (mode != cachedPrivilegedMode) {
-                cachedPrivilegedMode = mode
-                cachedDataSource = createDataSource(mode)
-            }
-            return cachedDataSource ?: createDataSource(mode).also { cachedDataSource = it }
+            return cachedDataSource?.takeIf { it.first == mode }?.second
+                ?: createDataSource(mode).also { cachedDataSource = mode to it }
         }
 
     private fun createDataSource(mode: PrivilegedMode): WifiDataSource {
@@ -119,95 +122,38 @@ class WifiRepositoryImpl(
             }
         }
 
-    private suspend fun getConnectionInfo(): WifiInfo? =
-        withDataSource(null) { it.getConnectionInfo() }
-
-    private suspend fun systemNetworksBySsid(): Map<String, List<WifiNetwork>> =
-        withDataSource(emptyMap()) { source ->
-            source
-                .getPrivilegedConfiguredNetworks()
-                .map(WifiNetwork::fromWifiConfiguration)
-                .groupBy { it.ssid }
-        }
-
-    private fun replacedNetworks(
-        systemNetworksBySsid: Map<String, List<WifiNetwork>>,
-        network: WifiNetwork,
-    ): List<WifiNetwork> {
-        val sameSsid = systemNetworksBySsid[network.ssid].orEmpty()
-        val netIds =
-            sameSsid
-                .filter { it.securityType.any(network.securityType::contains) }
-                .map { it.networkId }
-                .toSet()
-        return sameSsid.filter { it.networkId in netIds }
-    }
-
-    private fun WifiNetwork.isSameNetwork(other: WifiNetwork): Boolean =
-        ssid == other.ssid &&
-            password == other.password &&
-            securityType.any(other.securityType::contains)
-
-    private suspend fun markNotExistInSystem(networks: List<WifiNetwork>) {
-        wifiNetworkDao.markNotExistInSystem(
-            networks.flatMap { old -> old.securityType.map { old.ssid to it.name } },
-        )
-    }
-
-    private fun manualRows(network: WifiNetwork, now: Long): List<WifiNetworkEntity> =
-        network.securityType.map {
-            network
-                .copy(securityType = setOf(it), existInSystem = false)
-                .toEntity()
-                .copy(createdAt = now, updatedAt = now)
-        }
-
-    override val connectingNetwork: StateFlow<WifiNetwork?>
-        field = MutableStateFlow<WifiNetwork?>(null)
-
     override fun getConnectionInfoFlow(): Flow<ConnectionInfo?> {
         return callbackFlow {
                 suspend fun sendInfo(wifiInfo: WifiInfo?) {
                     send(wifiInfo?.let(ConnectionInfo::fromWifiInfo))
                 }
 
+                class Callback : ConnectivityManager.NetworkCallback {
+                    constructor() : super()
+
+                    @RequiresApi(Build.VERSION_CODES.S) constructor(flags: Int) : super(flags)
+
+                    override fun onCapabilitiesChanged(
+                        network: Network,
+                        capabilities: NetworkCapabilities,
+                    ) {
+                        launch {
+                            sendInfo(
+                                getConnectionInfo() ?: capabilities.transportInfo as? WifiInfo,
+                            )
+                        }
+                    }
+
+                    override fun onLost(network: Network) {
+                        launch { sendInfo(null) }
+                    }
+                }
+
                 val callback =
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        object : ConnectivityManager.NetworkCallback(FLAG_INCLUDE_LOCATION_INFO) {
-                            override fun onCapabilitiesChanged(
-                                network: Network,
-                                capabilities: NetworkCapabilities,
-                            ) {
-                                launch {
-                                    sendInfo(
-                                        getConnectionInfo()
-                                            ?: capabilities.transportInfo as? WifiInfo,
-                                    )
-                                }
-                            }
-
-                            override fun onLost(network: Network) {
-                                launch { sendInfo(null) }
-                            }
-                        }
+                        Callback(ConnectivityManager.NetworkCallback.FLAG_INCLUDE_LOCATION_INFO)
                     } else {
-                        object : ConnectivityManager.NetworkCallback() {
-                            override fun onCapabilitiesChanged(
-                                network: Network,
-                                capabilities: NetworkCapabilities,
-                            ) {
-                                launch {
-                                    sendInfo(
-                                        getConnectionInfo()
-                                            ?: capabilities.transportInfo as? WifiInfo,
-                                    )
-                                }
-                            }
-
-                            override fun onLost(network: Network) {
-                                launch { sendInfo(null) }
-                            }
-                        }
+                        Callback()
                     }
 
                 val request =
@@ -224,17 +170,20 @@ class WifiRepositoryImpl(
             .distinctUntilChanged()
     }
 
+    private suspend fun getConnectionInfo(): WifiInfo? =
+        withDataSource(null) { it.getConnectionInfo() }
+
     override fun getAllNetworks(): Flow<List<WifiNetwork>> =
-        wifiNetworkDao
-            .getAllNetworks()
-            .map { entities -> entities.map { it.toDomain() } }
-            .distinctUntilChanged()
+        wifiNetworkDao.getAllNetworks().asDomain()
 
     override fun getAllNetworks(query: String): Flow<List<WifiNetwork>> =
-        wifiNetworkDao
-            .getAllNetworks(query)
-            .map { entities -> entities.map { it.toDomain() } }
-            .distinctUntilChanged()
+        wifiNetworkDao.getAllNetworks(query).asDomain()
+
+    private fun Flow<List<WifiNetworkEntity>>.asDomain(): Flow<List<WifiNetwork>> =
+        map { entities ->
+            entities.map { it.toDomain() }
+        }
+        .distinctUntilChanged()
 
     override suspend fun getAllNetworksList(): List<WifiNetwork> {
         return wifiNetworkDao.getAllNetworksList().map { it.toDomain() }
@@ -247,12 +196,13 @@ class WifiRepositoryImpl(
     override suspend fun refresh(): Boolean {
         if (!privilegedManager.currentMode.hasPrivilegedAccess) return false
         return withDataSource(false) { source ->
-            val configs = source.getPrivilegedConfiguredNetworks()
-            val networks = configs.map(WifiNetwork::fromWifiConfiguration)
-            wifiNetworkDao.syncNetworks(networks.map { it.toEntity() })
+            wifiNetworkDao.syncNetworks(source.systemNetworks().map { it.toEntity() })
             true
         }
     }
+
+    private suspend fun WifiDataSource.systemNetworks(): List<WifiNetwork> =
+        getPrivilegedConfiguredNetworks().map(WifiNetwork::fromWifiConfiguration)
 
     override suspend fun forgetNetwork(network: WifiNetwork, removeFromApp: Boolean) {
         forgetNetworks(listOf(network), removeFromApp)
@@ -266,8 +216,7 @@ class WifiRepositoryImpl(
         val onDevice = networks.filter { it.existInSystem }
         val failed =
             withDataSource(onDevice) { source ->
-                val configs =
-                    source.getPrivilegedConfiguredNetworks().map(WifiNetwork::fromWifiConfiguration)
+                val configs = source.systemNetworks()
                 onDevice.filterIndexed { index, network ->
                     configs
                         .asSequence()
@@ -289,19 +238,22 @@ class WifiRepositoryImpl(
     }
 
     override suspend fun forgetAll(clearCache: Boolean, onProgress: (Int, Int) -> Unit): Boolean {
-        val netIds =
-            withDataSource(emptyList()) { source ->
-                source.getPrivilegedConfiguredNetworks().map { it.networkId }.filter { it != -1 }
+        val removedAny =
+            withDataSource(false) { source ->
+                val netIds =
+                    source
+                        .getPrivilegedConfiguredNetworks()
+                        .map { it.networkId }
+                        .filter { it != -1 }
+                netIds.forEachIndexed { index, netId ->
+                    source.forget(netId)
+                    onProgress(index + 1, netIds.size)
+                }
+                netIds.isNotEmpty()
             }
-        if (netIds.isEmpty() && !clearCache) {
+        if (!removedAny && !clearCache) {
             Log.d(TAG, "No valid networks to remove")
             return false
-        }
-        withDataSource(Unit) { source ->
-            netIds.forEachIndexed { index, netId ->
-                source.forget(netId)
-                onProgress(index + 1, netIds.size)
-            }
         }
         if (clearCache) wifiNetworkDao.clearNetworks()
         refresh()
@@ -313,13 +265,21 @@ class WifiRepositoryImpl(
         return wifiNetworkDao.insertIfAbsent(rows).any { it != -1L }
     }
 
+    private fun manualRows(network: WifiNetwork, now: Long): List<WifiNetworkEntity> =
+        network.securityType.map {
+            network
+                .copy(securityType = setOf(it), existInSystem = false)
+                .toEntity()
+                .copy(createdAt = now, updatedAt = now)
+        }
+
     override suspend fun saveToSystem(
         networks: List<WifiNetwork>,
         onProgress: (Int, Int) -> Unit,
     ): Boolean {
         if (!privilegedManager.currentMode.hasPrivilegedAccess) return false
         val systemNetworks = systemNetworksBySsid()
-        markNotExistInSystem(networks.flatMap { replacedNetworks(systemNetworks, it) })
+        markNotExistInSystem(networks.flatMap { systemNetworks.replacedBy(it) })
         val saved =
             withDataSource(false) { source ->
                 val configs = networks.flatMap {
@@ -333,6 +293,15 @@ class WifiRepositoryImpl(
             }
         refresh()
         return saved
+    }
+
+    private suspend fun systemNetworksBySsid(): Map<String, List<WifiNetwork>> =
+        withDataSource(emptyMap()) { source -> source.systemNetworks().groupBy { it.ssid } }
+
+    private suspend fun markNotExistInSystem(networks: List<WifiNetwork>) {
+        wifiNetworkDao.markNotExistInSystem(
+            networks.flatMap { old -> old.securityType.map { old.ssid to it.name } },
+        )
     }
 
     override suspend fun updateNetwork(network: WifiNetwork): Boolean {
@@ -364,24 +333,7 @@ class WifiRepositoryImpl(
         toDevice: Boolean,
         onProgress: (Int, Int) -> Unit,
     ): ImportResult {
-        val cards =
-            networks
-                .withoutEap()
-                .groupBy { it.ssid to it.password }
-                .values
-                .map { duplicateNetworks ->
-                    val notes =
-                        duplicateNetworks
-                            .mapNotNull { it.note?.trim() }
-                            .filter { it.isNotBlank() }
-                            .distinct()
-                    duplicateNetworks
-                        .first()
-                        .copy(
-                            securityType = duplicateNetworks.flatMap { it.securityType }.toSet(),
-                            note = notes.joinToString("\n").ifEmpty { null },
-                        )
-                }
+        val cards = networks.withoutEap().mergeDuplicates()
         if (cards.isEmpty()) return ImportResult.NOTHING_TO_IMPORT
 
         val now = System.currentTimeMillis()
@@ -424,61 +376,59 @@ class WifiRepositoryImpl(
     private suspend fun connectExclusive(network: WifiNetwork): Boolean =
         withContext(NonCancellable) {
             val [same, others] =
-                replacedNetworks(systemNetworksBySsid(), network).partition {
+                systemNetworksBySsid().replacedBy(network).partition {
                     it.password == network.password
                 }
 
-            val requested =
+            val connected =
                 withDataSource(false) { source ->
-                    if (same.isNotEmpty()) {
-                        return@withDataSource same.any { source.connect(netId = it.networkId) }
-                    }
+                    when {
+                        same.isNotEmpty() ->
+                            same.any { source.connect(netId = it.networkId) } &&
+                                source.awaitConnected(network)
 
-                    if (network.isEap) return@withDataSource false
+                        network.isEap -> false
 
-                    others.map { it.networkId }.toSet().forEach { source.forget(it) }
-                    markNotExistInSystem(others)
-                    network.copy(existInSystem = false).toWifiConfigurations().any {
-                        source.connect(config = it)
+                        else -> source.connectReplacing(network, others)
                     }
                 }
 
-            if (network.isEap && !requested) {
-                refresh()
-                return@withContext false
-            }
-
-            withDataSource(false) { source ->
-                val connected =
-                    withTimeoutOrNull(10.seconds) {
-                        getConnectionInfoFlow()
-                            .map { it?.networkId ?: -1 }
-                            .distinctUntilChanged()
-                            .first { id ->
-                                source
-                                    .getPrivilegedConfiguredNetworks()
-                                    .map(WifiNetwork::fromWifiConfiguration)
-                                    .any {
-                                        it.networkId == id &&
-                                            it.ssid == network.ssid &&
-                                            it.password == network.password
-                                    }
-                            }
-                    } != null
-
-                if (!connected && same.isEmpty()) {
-                    source
-                        .getPrivilegedConfiguredNetworks()
-                        .map(WifiNetwork::fromWifiConfiguration)
-                        .filter { it.isSameNetwork(network) }
-                        .forEach { source.forget(it.networkId) }
-                    others
-                        .flatMap { it.copy(existInSystem = false).toWifiConfigurations() }
-                        .forEach { source.save(it) }
-                }
-
-                refresh()
-                connected
-            }
+            refresh()
+            connected
         }
+
+    private suspend fun WifiDataSource.connectReplacing(
+        network: WifiNetwork,
+        others: List<WifiNetwork>,
+    ): Boolean {
+        others.map { it.networkId }.toSet().forEach { forget(it) }
+        markNotExistInSystem(others)
+        val connected =
+            network.copy(existInSystem = false).toWifiConfigurations().any {
+                connect(config = it)
+            } && awaitConnected(network)
+        if (!connected) rollback(network, others)
+        return connected
+    }
+
+    private suspend fun WifiDataSource.awaitConnected(network: WifiNetwork): Boolean =
+        withTimeoutOrNull(10.seconds) {
+            getConnectionInfoFlow()
+                .map { it?.networkId ?: -1 }
+                .distinctUntilChanged()
+                .first { id ->
+                    systemNetworks().any {
+                        it.networkId == id &&
+                            it.ssid == network.ssid &&
+                            it.password == network.password
+                    }
+                }
+        } != null
+
+    private suspend fun WifiDataSource.rollback(network: WifiNetwork, others: List<WifiNetwork>) {
+        systemNetworks().filter { it.isSameNetwork(network) }.forEach { forget(it.networkId) }
+        others
+            .flatMap { it.copy(existInSystem = false).toWifiConfigurations() }
+            .forEach { save(it) }
+    }
 }
