@@ -11,10 +11,12 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.skydoves.compose.stability.runtime.ComposeStabilityAnalyzer
 import com.topjohnwu.superuser.Shell
+import io.github.wifi_password_manager.domain.model.Settings
 import io.github.wifi_password_manager.domain.repository.SettingRepository
 import io.github.wifi_password_manager.domain.repository.WifiRepository
 import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.utils.setAppTheme
+import io.github.wifi_password_manager.workers.PeriodicWork
 import io.github.wifi_password_manager.workers.PersistEphemeralNetworksWorker
 import io.github.wifi_password_manager.workers.SyncNetworksWorker
 import kotlin.time.Duration.Companion.seconds
@@ -60,8 +62,11 @@ class App : Application() {
 
         ComposeStabilityAnalyzer.setEnabled(BuildConfig.DEBUG)
         setAppTheme()
-        observeAutoPersistEphemeralNetworks()
-        observeAutoSyncNetworks()
+        observePeriodicWork(
+            Settings::autoPersistEphemeralNetworks,
+            PersistEphemeralNetworksWorker,
+        )
+        observePeriodicWork(Settings::autoSyncNetworks, SyncNetworksWorker)
         observeConfiguredNetworksChanged()
     }
 
@@ -79,33 +84,11 @@ class App : Application() {
         }
     }
 
-    private fun observeAutoPersistEphemeralNetworks() {
+    private fun observePeriodicWork(enabled: (Settings) -> Boolean, work: PeriodicWork) {
         ProcessLifecycleOwner.get().lifecycleScope.launch {
-            settingRepository.settings
-                .map { it.autoPersistEphemeralNetworks }
-                .distinctUntilChanged()
-                .collect { enabled ->
-                    if (enabled) {
-                        PersistEphemeralNetworksWorker.schedule(this@App)
-                    } else {
-                        PersistEphemeralNetworksWorker.cancel(this@App)
-                    }
-                }
-        }
-    }
-
-    private fun observeAutoSyncNetworks() {
-        ProcessLifecycleOwner.get().lifecycleScope.launch {
-            settingRepository.settings
-                .map { it.autoSyncNetworks }
-                .distinctUntilChanged()
-                .collect { enabled ->
-                    if (enabled) {
-                        SyncNetworksWorker.schedule(this@App)
-                    } else {
-                        SyncNetworksWorker.cancel(this@App)
-                    }
-                }
+            settingRepository.settings.map(enabled).distinctUntilChanged().collect {
+                if (it) work.schedule(this@App) else work.cancel(this@App)
+            }
         }
     }
 
