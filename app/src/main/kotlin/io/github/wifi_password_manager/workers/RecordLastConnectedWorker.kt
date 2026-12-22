@@ -2,9 +2,7 @@ package io.github.wifi_password_manager.workers
 
 import android.content.Context
 import android.util.Log
-import androidx.work.Constraints
 import androidx.work.CoroutineWorker
-import androidx.work.NetworkType
 import androidx.work.WorkerParameters
 import io.github.wifi_password_manager.domain.repository.WifiRepository
 import io.github.wifi_password_manager.manager.PrivilegedManager
@@ -18,8 +16,6 @@ class RecordLastConnectedWorker(appContext: Context, params: WorkerParameters) :
         PeriodicWork(
             workerClass = RecordLastConnectedWorker::class,
             workName = "record_last_connected",
-            constraints =
-                Constraints.Builder().setRequiredNetworkType(NetworkType.UNMETERED).build(),
         ) {
         private const val TAG = "RecordLastConnectedWorker"
     }
