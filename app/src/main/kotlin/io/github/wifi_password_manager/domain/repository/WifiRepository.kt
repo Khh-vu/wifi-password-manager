@@ -51,6 +51,10 @@ interface WifiRepository {
 
     suspend fun persistEphemeralNetworks()
 
+    suspend fun trackLastConnected()
+
+    suspend fun recordCurrentConnection()
+
     suspend fun updateNote(ssid: String, password: String, note: String?)
 
     suspend fun clearNotes(networks: List<WifiNetwork>)

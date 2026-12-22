@@ -86,6 +86,14 @@ interface WifiNetworkDao {
         }
     }
 
+    @Query(
+        """
+            UPDATE wifi_networks SET lastConnectedAt = :timeMillis
+            WHERE networkId IN (:networkIds) AND existInSystem = 1
+        """,
+    )
+    suspend fun updateLastConnected(networkIds: List<Int>, timeMillis: Long)
+
     @Query("DELETE FROM wifi_networks") suspend fun clearNetworks()
 
     @Query("SELECT COUNT(*) FROM wifi_networks") suspend fun getNetworkCount(): Int

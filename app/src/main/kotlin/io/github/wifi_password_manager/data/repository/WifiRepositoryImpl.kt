@@ -36,6 +36,7 @@ import io.github.wifi_password_manager.utils.isSameNetwork
 import io.github.wifi_password_manager.utils.mergeDuplicates
 import io.github.wifi_password_manager.utils.replacedBy
 import io.github.wifi_password_manager.utils.withoutEap
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -46,6 +47,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -351,6 +353,33 @@ class WifiRepositoryImpl(
 
     override suspend fun persistEphemeralNetworks() =
         withDataSource(Unit) { it.persistEphemeralNetworks() }
+
+    override suspend fun trackLastConnected() {
+        var previous = -1
+        getConnectionInfoFlow()
+            .map { it?.networkId ?: -1 }
+            .distinctUntilChanged()
+            .collect { current ->
+                try {
+                    recordLastConnected(listOf(previous, current))
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to record last connected network", e)
+                }
+                previous = current
+            }
+    }
+
+    private suspend fun recordLastConnected(networkIds: List<Int>) {
+        val ids = networkIds.filter { it != -1 }.takeIf { it.isNotEmpty() } ?: return
+        wifiNetworkDao.updateLastConnected(ids, System.currentTimeMillis())
+    }
+
+    override suspend fun recordCurrentConnection() {
+        val info = withTimeoutOrNull(5.seconds) { getConnectionInfoFlow().filterNotNull().first() }
+        recordLastConnected(listOfNotNull(info?.networkId))
+    }
 
     override suspend fun updateNote(ssid: String, password: String, note: String?) {
         wifiNetworkDao.updateNote(ssid, password, note)

@@ -142,6 +142,7 @@ class NetworkListViewModel(
         SSID(R.string.ssid),
         CREATED(R.string.sort_created),
         UPDATED(R.string.sort_updated),
+        LAST_CONNECTED(R.string.network_last_connected),
     }
 
     sealed interface Dialog {
@@ -287,6 +288,7 @@ class NetworkListViewModel(
                                 SortBy.SSID -> list
                                 SortBy.CREATED -> list.sortedBy { it.createdAt }
                                 SortBy.UPDATED -> list.sortedBy { it.updatedAt }
+                                SortBy.LAST_CONNECTED -> list.sortedBy { it.lastConnectedAt }
                             }
                         }
                         .let { if (ui.sortAscending) it else it.asReversed() }

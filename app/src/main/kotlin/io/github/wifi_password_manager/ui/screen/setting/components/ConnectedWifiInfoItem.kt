@@ -33,13 +33,13 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
-import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.PrivilegedMode
 import io.github.wifi_password_manager.ui.UiConfig
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
+import io.github.wifi_password_manager.utils.openAppDetailsSettings
 import io.github.wifi_password_manager.utils.permissionGranted
 
 private enum class ConnectedWifiInfoStatus {
@@ -86,12 +86,7 @@ fun ConnectedWifiInfoItem(modifier: Modifier = Modifier, mode: PrivilegedMode) {
                     Manifest.permission.ACCESS_FINE_LOCATION,
                 )
             if (!granted && shouldShowRequestPermissionRationale == false) {
-                context.startActivity(
-                    Intent(
-                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        "package:${context.packageName}".toUri(),
-                    ),
-                )
+                context.openAppDetailsSettings()
             }
         }
 

@@ -108,6 +108,7 @@
     <!-- WiFi Network: Timestamps -->
     <string name="network_created">Created</string>
     <string name="network_updated">Updated</string>
+    <string name="network_last_connected">Last connected</string>
 
     <!-- WiFi Network: Card -->
     <string name="show_wifi_qr_code">Show WiFi QR Code</string>
@@ -343,6 +344,7 @@
     <string name="auto_sync_networks_description">Sync with the system\'s saved networks in the background. Uses more battery.</string>
     <string name="allow_cache_mode_title">Allow Cache Mode</string>
     <string name="allow_cache_mode_description">Run without Shizuku or root. Shows cached WiFi data and disables privileged features.</string>
+    <string name="background_last_connected_title">Record Last Connected in Background</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">Show Connected WiFi</string>
@@ -350,6 +352,11 @@
     <string name="connected_wifi_active_with_access">Active (using %1$s access)</string>
     <string name="location_permission_required">Location permission required</string>
     <string name="location_services_disabled">Location services disabled</string>
+
+    <!-- Settings: Background Last Connected -->
+    <string name="background_location_permission_required">Background location needed to record last connected time while the app is closed</string>
+    <string name="background_location_choose_option">To record last connected time while the app is closed, choose \"%1$s\"</string>
+    <string name="background_last_connected_disabled">Background location permission was removed. Recording last connected in background is turned off.</string>
 
     <!-- Settings: Debugging -->
     <string name="debugging">Debugging</string>

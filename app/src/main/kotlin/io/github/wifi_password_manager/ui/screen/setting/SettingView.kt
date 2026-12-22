@@ -49,6 +49,7 @@ import io.github.wifi_password_manager.ui.icons.Palette
 import io.github.wifi_password_manager.ui.icons.Security
 import io.github.wifi_password_manager.ui.icons.Tune
 import io.github.wifi_password_manager.ui.screen.setting.components.AppLockItem
+import io.github.wifi_password_manager.ui.screen.setting.components.BackgroundLastConnectedItem
 import io.github.wifi_password_manager.ui.screen.setting.components.ConnectedWifiInfoItem
 import io.github.wifi_password_manager.ui.screen.setting.components.LanguageItem
 import io.github.wifi_password_manager.ui.screen.setting.components.PlaintextPasswordsItem
@@ -350,6 +351,16 @@ fun SettingView(mode: PrivilegedMode, onAction: (SettingViewModel.Action) -> Uni
                     ) {
                         Text(text = stringResource(R.string.allow_cache_mode_title))
                     }
+
+                    GroupedSectionItemDivider()
+
+                    BackgroundLastConnectedItem(
+                        mode = mode,
+                        checked = settings.backgroundLastConnected,
+                        onCheckedChange = {
+                            onAction(SettingViewModel.Action.ToggleBackgroundLastConnected(it))
+                        },
+                    )
 
                     GroupedSectionItemDivider()
 

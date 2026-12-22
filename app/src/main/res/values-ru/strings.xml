@@ -108,6 +108,7 @@
     <!-- WiFi Network: Timestamps -->
     <string name="network_created">Создано</string>
     <string name="network_updated">Изменено</string>
+    <string name="network_last_connected">Последнее подключение</string>
 
     <!-- WiFi Network: Card -->
     <string name="show_wifi_qr_code">Показать QR-код WiFi</string>
@@ -357,6 +358,7 @@
     <string name="auto_sync_networks_description">Синхронизировать с сохранёнными сетями системы в фоне. Увеличивает расход батареи.</string>
     <string name="allow_cache_mode_title">Разрешить режим кэширования</string>
     <string name="allow_cache_mode_description">Работа без Shizuku или root. Показывает данные WiFi из кэша, привилегированные функции отключены.</string>
+    <string name="background_last_connected_title">Записывать последнее подключение в фоне</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">Показать подключённый WiFi</string>
@@ -364,6 +366,11 @@
     <string name="connected_wifi_active_with_access">Активно (используется доступ %1$s)</string>
     <string name="location_permission_required">Требуется разрешение на геолокацию</string>
     <string name="location_services_disabled">Службы геолокации отключены</string>
+
+    <!-- Settings: Background Last Connected -->
+    <string name="background_location_permission_required">Нужен доступ к геолокации в фоне, чтобы записывать время последнего подключения, когда приложение закрыто</string>
+    <string name="background_location_choose_option">Чтобы записывать время последнего подключения, когда приложение закрыто, выберите «%1$s»</string>
+    <string name="background_last_connected_disabled">Разрешение на фоновое местоположение отозвано. Запись последнего подключения в фоне отключена.</string>
 
     <!-- Settings: Debugging -->
     <string name="debugging">Отладка</string>

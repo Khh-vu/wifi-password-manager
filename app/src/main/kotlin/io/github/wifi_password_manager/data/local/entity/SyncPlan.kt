@@ -30,7 +30,10 @@ fun planSync(
             } else {
                 network.withTimestamps(old, timeMillis)
             }
-        stamped.copy(note = old?.note ?: notes[network.ssid to network.password])
+        stamped.copy(
+            note = old?.note ?: notes[network.ssid to network.password],
+            lastConnectedAt = old?.lastConnectedAt,
+        )
     }
     val [deletedEap, notInSystem] =
         existing

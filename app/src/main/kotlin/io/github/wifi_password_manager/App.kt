@@ -18,6 +18,7 @@ import io.github.wifi_password_manager.manager.PrivilegedManager
 import io.github.wifi_password_manager.utils.setAppTheme
 import io.github.wifi_password_manager.workers.PeriodicWork
 import io.github.wifi_password_manager.workers.PersistEphemeralNetworksWorker
+import io.github.wifi_password_manager.workers.RecordLastConnectedWorker
 import io.github.wifi_password_manager.workers.SyncNetworksWorker
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.FlowPreview
@@ -67,7 +68,9 @@ class App : Application() {
             PersistEphemeralNetworksWorker,
         )
         observePeriodicWork(Settings::autoSyncNetworks, SyncNetworksWorker)
+        observePeriodicWork(Settings::backgroundLastConnected, RecordLastConnectedWorker)
         observeConfiguredNetworksChanged()
+        observeLastConnected()
     }
 
     override fun attachBaseContext(base: Context?) {
@@ -90,6 +93,10 @@ class App : Application() {
                 if (it) work.schedule(this@App) else work.cancel(this@App)
             }
         }
+    }
+
+    private fun observeLastConnected() {
+        ProcessLifecycleOwner.get().lifecycleScope.launch { wifiRepository.trackLastConnected() }
     }
 
     private fun observeConfiguredNetworksChanged() {

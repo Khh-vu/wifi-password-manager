@@ -152,6 +152,7 @@ private fun SortFilterSheet(
                         setOf(
                             NetworkListViewModel.SortBy.CREATED,
                             NetworkListViewModel.SortBy.UPDATED,
+                            NetworkListViewModel.SortBy.LAST_CONNECTED,
                         )
                 ) {
                     Text(

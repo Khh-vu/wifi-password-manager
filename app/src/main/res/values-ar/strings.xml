@@ -110,6 +110,7 @@
     <!-- WiFi Network: Timestamps -->
     <string name="network_created">تاريخ الإنشاء</string>
     <string name="network_updated">تاريخ التحديث</string>
+    <string name="network_last_connected">آخر اتصال</string>
 
     <!-- WiFi Network: Card -->
     <string name="show_wifi_qr_code">إظهار رمز QR لشبكة WiFi</string>
@@ -375,6 +376,7 @@
     <string name="auto_sync_networks_description">المزامنة مع الشبكات المحفوظة في النظام في الخلفية. يستهلك المزيد من البطارية.</string>
     <string name="allow_cache_mode_title">السماح بوضع التخزين المؤقت</string>
     <string name="allow_cache_mode_description">التشغيل بدون Shizuku أو Root. يعرض بيانات WiFi المخزنة مؤقتاً ويعطّل الوظائف التي تتطلب صلاحيات متقدمة.</string>
+    <string name="background_last_connected_title">تسجيل آخر اتصال في الخلفية</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">إظهار شبكة WiFi المتصلة</string>
@@ -382,6 +384,11 @@
     <string name="connected_wifi_active_with_access">نشط (باستخدام صلاحية %1$s)</string>
     <string name="location_permission_required">إذن الموقع مطلوب</string>
     <string name="location_services_disabled">خدمات الموقع معطلة</string>
+
+    <!-- Settings: Background Last Connected -->
+    <string name="background_location_permission_required">إذن الموقع في الخلفية مطلوب لتسجيل وقت آخر اتصال أثناء إغلاق التطبيق</string>
+    <string name="background_location_choose_option">لتسجيل وقت آخر اتصال أثناء إغلاق التطبيق، اختر \"%1$s\"</string>
+    <string name="background_last_connected_disabled">تمت إزالة إذن الموقع في الخلفية. تم إيقاف تسجيل آخر اتصال في الخلفية.</string>
 
     <!-- Settings: Debugging -->
     <string name="debugging">تصحيح الأخطاء</string>

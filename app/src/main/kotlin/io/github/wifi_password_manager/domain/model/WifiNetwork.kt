@@ -35,6 +35,7 @@ data class WifiNetwork(
     @Transient val randomizedMacAddress: String? = null,
     @Transient val createdAt: Long? = null,
     @Transient val updatedAt: Long? = null,
+    @Transient val lastConnectedAt: Long? = null,
     @Transient val enterprise: EnterpriseConfig? = null,
 ) {
     @Serializable

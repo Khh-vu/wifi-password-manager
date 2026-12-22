@@ -105,6 +105,7 @@
     <!-- WiFi Network: Timestamps -->
     <string name="network_created">创建时间</string>
     <string name="network_updated">更新时间</string>
+    <string name="network_last_connected">上次连接</string>
 
     <!-- WiFi Network: Card -->
     <string name="show_wifi_qr_code">显示 WiFi 二维码</string>
@@ -330,6 +331,7 @@
     <string name="auto_sync_networks_description">在后台与系统已保存的网络同步。会增加耗电。</string>
     <string name="allow_cache_mode_title">允许缓存模式</string>
     <string name="allow_cache_mode_description">无需 Shizuku 或 root 即可运行。显示缓存的 WiFi 数据，并禁用特权功能。</string>
+    <string name="background_last_connected_title">在后台记录最后连接时间</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">显示已连接的 WiFi</string>
@@ -337,6 +339,11 @@
     <string name="connected_wifi_active_with_access">活跃（使用 %1$s 访问）</string>
     <string name="location_permission_required">需要位置权限</string>
     <string name="location_services_disabled">位置服务已关闭</string>
+
+    <!-- Settings: Background Last Connected -->
+    <string name="background_location_permission_required">需要后台位置权限，才能在应用关闭时记录最后连接时间</string>
+    <string name="background_location_choose_option">要在应用关闭时记录最后连接时间，请选择“%1$s”</string>
+    <string name="background_last_connected_disabled">后台位置权限已被移除，已关闭在后台记录最后连接时间。</string>
 
     <!-- Settings: Debugging -->
     <string name="debugging">调试</string>

@@ -21,6 +21,7 @@ data class WifiNetworkEntity(
     val randomizedMacAddress: String? = null,
     val createdAt: Long? = null,
     val updatedAt: Long? = null,
+    val lastConnectedAt: Long? = null,
     @Embedded(prefix = "eap_") val enterprise: EnterpriseConfig? = null,
 )
 
@@ -59,6 +60,7 @@ fun WifiNetworkEntity.toDomain(): WifiNetwork {
         randomizedMacAddress = randomizedMacAddress,
         createdAt = createdAt,
         updatedAt = updatedAt,
+        lastConnectedAt = lastConnectedAt,
         enterprise = enterprise,
     )
 }

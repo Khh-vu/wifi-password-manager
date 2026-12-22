@@ -106,6 +106,7 @@
     <!-- WiFi Network: Timestamps -->
     <string name="network_created">Oluşturuldu</string>
     <string name="network_updated">Güncellendi</string>
+    <string name="network_last_connected">Son bağlantı</string>
 
     <!-- WiFi Network: Card -->
     <string name="show_wifi_qr_code">WiFi QR Kodunu göster</string>
@@ -339,6 +340,7 @@
     <string name="auto_sync_networks_description">Sistemin kayıtlı ağlarıyla arka planda eşitle. Daha fazla pil harcar.</string>
     <string name="allow_cache_mode_title">Önbellek moduna izin ver</string>
     <string name="allow_cache_mode_description">Shizuku veya root olmadan çalış. Önbellekteki WiFi verilerini gösterir ve ayrıcalıklı işlevleri devre dışı bırakır.</string>
+    <string name="background_last_connected_title">Son bağlantıyı arka planda kaydet</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">Bağlı WiFi\'ı Göster</string>
@@ -346,6 +348,11 @@
     <string name="connected_wifi_active_with_access">Aktif (%1$s erişimi kullanılıyor)</string>
     <string name="location_permission_required">Konum izni gerekli</string>
     <string name="location_services_disabled">Konum servisleri devre dışı</string>
+
+    <!-- Settings: Background Last Connected -->
+    <string name="background_location_permission_required">Uygulama kapalıyken son bağlantı zamanını kaydetmek için arka planda konum izni gerekli</string>
+    <string name="background_location_choose_option">Uygulama kapalıyken son bağlantı zamanını kaydetmek için \"%1$s\" seçeneğini seçin</string>
+    <string name="background_last_connected_disabled">Arka plan konum izni kaldırıldı. Son bağlantının arka planda kaydedilmesi kapatıldı.</string>
 
     <!-- Settings: Debugging -->
     <string name="debugging">Hata Ayıklama</string>

@@ -405,6 +405,22 @@ fun NetworkDetailView(
                     ) {
                         Text(text = stringResource(R.string.network_updated))
                     }
+
+                    GroupedSectionItemDivider()
+
+                    ListItem(
+                        trailingContent = {
+                            Text(
+                                text =
+                                    network.lastConnectedAt?.let { dateFormat.format(Date(it)) }
+                                        ?: unknown,
+                            )
+                        },
+                        shapes = UiConfig.listItemShapes(),
+                        colors = UiConfig.listItemColors(),
+                    ) {
+                        Text(text = stringResource(R.string.network_last_connected))
+                    }
                 }
             }
 

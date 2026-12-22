@@ -34,6 +34,8 @@ class SettingViewModel(
 
         data class ToggleAutoSyncNetworks(val value: Boolean) : Action
 
+        data class ToggleBackgroundLastConnected(val value: Boolean) : Action
+
         data class ToggleAllowCacheMode(val value: Boolean) : Action
 
         data class ToggleAllowInsecureReceiver(val value: Boolean) : Action
@@ -75,6 +77,9 @@ class SettingViewModel(
 
             is Action.ToggleAutoSyncNetworks ->
                 updateSettings { it.copy(autoSyncNetworks = action.value) }
+
+            is Action.ToggleBackgroundLastConnected ->
+                updateSettings { it.copy(backgroundLastConnected = action.value) }
 
             is Action.ToggleAllowCacheMode ->
                 updateSettings { it.copy(allowCacheMode = action.value) }

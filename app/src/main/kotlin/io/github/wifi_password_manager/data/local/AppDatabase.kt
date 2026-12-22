@@ -14,7 +14,7 @@ import io.github.wifi_password_manager.data.local.entity.WifiNetworkFtsEntity
 
 @Database(
     entities = [WifiNetworkEntity::class, WifiNetworkFtsEntity::class],
-    version = 10,
+    version = 11,
     autoMigrations =
         [
             AutoMigration(2, 3),
@@ -25,6 +25,7 @@ import io.github.wifi_password_manager.data.local.entity.WifiNetworkFtsEntity
             AutoMigration(7, 8, spec = AppDatabase.Migration7To8Spec::class),
             AutoMigration(8, 9, spec = AppDatabase.Migration8To9Spec::class),
             AutoMigration(9, 10, spec = AppDatabase.Migration9To10Spec::class),
+            AutoMigration(10, 11),
         ],
 )
 abstract class AppDatabase : RoomDatabase() {

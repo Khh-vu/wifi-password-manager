@@ -20,6 +20,7 @@ fun List<WifiNetwork>.groupBySsidAndPassword(): List<WifiNetwork> = groupBy {
                 note = rows.firstNotNullOfOrNull { it.note },
                 createdAt = rows.mapNotNull { it.createdAt }.minOrNull(),
                 updatedAt = rows.mapNotNull { it.updatedAt }.maxOrNull(),
+                lastConnectedAt = rows.mapNotNull { it.lastConnectedAt }.maxOrNull(),
             )
     }
     .sortedWith(

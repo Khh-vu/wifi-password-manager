@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.Settings
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
@@ -13,7 +14,7 @@ import androidx.biometric.BiometricManager.Authenticators
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
-import io.github.wifi_password_manager.domain.model.Settings
+import io.github.wifi_password_manager.domain.model.Settings.ThemeMode
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuProvider
 
@@ -35,6 +36,12 @@ val Context.hasShizukuPermission: Boolean
         } == PackageManager.PERMISSION_GRANTED
     }
 
+fun Context.openAppDetailsSettings() {
+    startActivity(
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()),
+    )
+}
+
 fun Context.launchUrl(url: String) {
     try {
         startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
@@ -53,22 +60,22 @@ fun Context.isBiometricAuthenticationSupported(): Boolean {
         BiometricManager.BIOMETRIC_SUCCESS
 }
 
-fun Context.setAppTheme(themeMode: Settings.ThemeMode) {
+fun Context.setAppTheme(themeMode: ThemeMode) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         getSystemService<UiModeManager>()
             ?.setApplicationNightMode(
                 when (themeMode) {
-                    Settings.ThemeMode.LIGHT -> UiModeManager.MODE_NIGHT_NO
-                    Settings.ThemeMode.DARK -> UiModeManager.MODE_NIGHT_YES
-                    Settings.ThemeMode.SYSTEM -> UiModeManager.MODE_NIGHT_AUTO
+                    ThemeMode.LIGHT -> UiModeManager.MODE_NIGHT_NO
+                    ThemeMode.DARK -> UiModeManager.MODE_NIGHT_YES
+                    ThemeMode.SYSTEM -> UiModeManager.MODE_NIGHT_AUTO
                 },
             )
     } else {
         AppCompatDelegate.setDefaultNightMode(
             when (themeMode) {
-                Settings.ThemeMode.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
-                Settings.ThemeMode.DARK -> AppCompatDelegate.MODE_NIGHT_YES
-                Settings.ThemeMode.SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                ThemeMode.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
+                ThemeMode.DARK -> AppCompatDelegate.MODE_NIGHT_YES
+                ThemeMode.SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
             },
         )
     }

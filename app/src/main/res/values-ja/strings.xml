@@ -105,6 +105,7 @@
     <!-- WiFi Network: Timestamps -->
     <string name="network_created">作成日時</string>
     <string name="network_updated">更新日時</string>
+    <string name="network_last_connected">最終接続日時</string>
 
     <!-- WiFi Network: Card -->
     <string name="show_wifi_qr_code">WiFi QRコードを表示</string>
@@ -330,6 +331,7 @@
     <string name="auto_sync_networks_description">システムの保存済みネットワークとバックグラウンドで同期します。バッテリー消費が増えます。</string>
     <string name="allow_cache_mode_title">キャッシュモードを許可</string>
     <string name="allow_cache_mode_description">Shizukuやrootなしで実行します。キャッシュされたWiFiデータを表示し、特権機能は無効になります。</string>
+    <string name="background_last_connected_title">バックグラウンドで最終接続を記録</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">接続中のWiFiを表示</string>
@@ -337,6 +339,11 @@
     <string name="connected_wifi_active_with_access">アクティブ（%1$s アクセスを使用）</string>
     <string name="location_permission_required">位置情報の権限が必要です</string>
     <string name="location_services_disabled">位置情報サービスが無効です</string>
+
+    <!-- Settings: Background Last Connected -->
+    <string name="background_location_permission_required">アプリを閉じている間も最終接続時刻を記録するには、バックグラウンドの位置情報の権限が必要です</string>
+    <string name="background_location_choose_option">アプリを閉じている間も最終接続時刻を記録するには、「%1$s」を選択してください</string>
+    <string name="background_last_connected_disabled">バックグラウンドの位置情報の権限が削除されたため、バックグラウンドでの最終接続の記録をオフにしました。</string>
 
     <!-- Settings: Debugging -->
     <string name="debugging">デバッグ</string>
