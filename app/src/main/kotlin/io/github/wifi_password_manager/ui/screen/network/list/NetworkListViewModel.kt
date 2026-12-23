@@ -458,7 +458,11 @@ class NetworkListViewModel(
         _uiState.update { it.copy(progress = Progress.Indeterminate) }
         return try {
             withContext(Dispatchers.IO + NonCancellable) {
+                var lastPercent = -1
                 block { done, total ->
+                    val percent = done * 100 / total
+                    if (percent == lastPercent && done != total) return@block
+                    lastPercent = percent
                     _uiState.update {
                         it.copy(progress = Progress.Determinate(done.toFloat() / total))
                     }
