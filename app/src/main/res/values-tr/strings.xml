@@ -330,17 +330,21 @@
     <string name="export_wifi_action">WiFi\'ı Dışa Aktar</string>
     <string name="persist_ephemeral_networks_action">Geçici ağları hatırla</string>
 
+    <!-- Settings: Background Activity -->
+    <string name="background_activity_section">Arka Plan Etkinliği</string>
+    <string name="background_activity_section_description">Bunlar düzenli aralıklarla çalışır ve daha fazla pil harcar.</string>
+    <string name="auto_persist_ephemeral_networks_title">Geçici ağları otomatik hatırla</string>
+    <string name="auto_persist_ephemeral_networks_description">Geçici ağları bağlantı kesildikten sonra unutulmamaları için kaydet. Bağlantı kesintilerine neden olabilir.</string>
+    <string name="auto_sync_networks_title">Ağ listesini otomatik güncelle</string>
+    <string name="auto_sync_networks_description">Sistemin kayıtlı ağlarıyla arka planda eşitle.</string>
+    <string name="background_last_connected_title">Son bağlantıyı arka planda kaydet</string>
+
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">Düz Metin Şifreleri Göster</string>
     <string name="plaintext_passwords_description">WiFi şifrelerini düz metin şeklinde görüntüle</string>
     <string name="require_secure_screen">Kullanmak için Güvenli Ekranı açın</string>
-    <string name="auto_persist_ephemeral_networks_title">Geçici ağları otomatik hatırla</string>
-    <string name="auto_persist_ephemeral_networks_description">Geçici ağları bağlantı kesildikten sonra unutulmamaları için kaydet. Bağlantı kesintilerine neden olabilir.</string>
-    <string name="auto_sync_networks_title">Ağ listesini otomatik güncelle</string>
-    <string name="auto_sync_networks_description">Sistemin kayıtlı ağlarıyla arka planda eşitle. Daha fazla pil harcar.</string>
     <string name="allow_cache_mode_title">Önbellek moduna izin ver</string>
     <string name="allow_cache_mode_description">Shizuku veya root olmadan çalış. Önbellekteki WiFi verilerini gösterir ve ayrıcalıklı işlevleri devre dışı bırakır.</string>
-    <string name="background_last_connected_title">Son bağlantıyı arka planda kaydet</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">Bağlı WiFi\'ı Göster</string>

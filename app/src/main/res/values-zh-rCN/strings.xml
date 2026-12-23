@@ -321,17 +321,21 @@
     <string name="export_wifi_action">导出 WiFi</string>
     <string name="persist_ephemeral_networks_action">保留临时网络</string>
 
+    <!-- Settings: Background Activity -->
+    <string name="background_activity_section">后台活动</string>
+    <string name="background_activity_section_description">这些任务会定期运行，会增加耗电。</string>
+    <string name="auto_persist_ephemeral_networks_title">自动保留临时网络</string>
+    <string name="auto_persist_ephemeral_networks_description">保存临时网络，使其在断开连接后不会被忘记。可能导致断连。</string>
+    <string name="auto_sync_networks_title">自动更新网络列表</string>
+    <string name="auto_sync_networks_description">在后台与系统已保存的网络同步。</string>
+    <string name="background_last_connected_title">在后台记录最后连接时间</string>
+
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">显示明文密码</string>
     <string name="plaintext_passwords_description">以明文显示 WiFi 密码</string>
     <string name="require_secure_screen">开启安全屏幕后才能使用</string>
-    <string name="auto_persist_ephemeral_networks_title">自动保留临时网络</string>
-    <string name="auto_persist_ephemeral_networks_description">保存临时网络，使其在断开连接后不会被忘记。可能导致断连。</string>
-    <string name="auto_sync_networks_title">自动更新网络列表</string>
-    <string name="auto_sync_networks_description">在后台与系统已保存的网络同步。会增加耗电。</string>
     <string name="allow_cache_mode_title">允许缓存模式</string>
     <string name="allow_cache_mode_description">无需 Shizuku 或 root 即可运行。显示缓存的 WiFi 数据，并禁用特权功能。</string>
-    <string name="background_last_connected_title">在后台记录最后连接时间</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">显示已连接的 WiFi</string>

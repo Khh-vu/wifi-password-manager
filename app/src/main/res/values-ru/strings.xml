@@ -348,17 +348,21 @@
     <string name="export_wifi_action">Экспорт WiFi</string>
     <string name="persist_ephemeral_networks_action">Сохранить временные сети</string>
 
+    <!-- Settings: Background Activity -->
+    <string name="background_activity_section">Фоновая активность</string>
+    <string name="background_activity_section_description">Выполняются периодически и увеличивают расход батареи.</string>
+    <string name="auto_persist_ephemeral_networks_title">Автосохранение временных сетей</string>
+    <string name="auto_persist_ephemeral_networks_description">Сохранять временные сети, чтобы они не забывались после отключения. Может вызывать разрывы соединения.</string>
+    <string name="auto_sync_networks_title">Автообновление списка сетей</string>
+    <string name="auto_sync_networks_description">Синхронизировать с сохранёнными сетями системы в фоне.</string>
+    <string name="background_last_connected_title">Записывать последнее подключение в фоне</string>
+
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">Показывать пароли в открытом виде</string>
     <string name="plaintext_passwords_description">Отображать пароли WiFi в открытом виде</string>
     <string name="require_secure_screen">Включите защиту экрана, чтобы использовать эту функцию</string>
-    <string name="auto_persist_ephemeral_networks_title">Автосохранение временных сетей</string>
-    <string name="auto_persist_ephemeral_networks_description">Сохранять временные сети, чтобы они не забывались после отключения. Может вызывать разрывы соединения.</string>
-    <string name="auto_sync_networks_title">Автообновление списка сетей</string>
-    <string name="auto_sync_networks_description">Синхронизировать с сохранёнными сетями системы в фоне. Увеличивает расход батареи.</string>
     <string name="allow_cache_mode_title">Разрешить режим кэширования</string>
     <string name="allow_cache_mode_description">Работа без Shizuku или root. Показывает данные WiFi из кэша, привилегированные функции отключены.</string>
-    <string name="background_last_connected_title">Записывать последнее подключение в фоне</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">Показать подключённый WiFi</string>

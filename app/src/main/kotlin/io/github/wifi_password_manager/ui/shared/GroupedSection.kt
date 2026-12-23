@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ButtonDefaults
@@ -33,7 +31,7 @@ fun GroupedSection(
     modifier: Modifier = Modifier,
     imageVector: ImageVector? = null,
     title: String,
-    trailingContent: @Composable RowScope.() -> Unit = {},
+    subtitle: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier = modifier) {
@@ -54,9 +52,16 @@ fun GroupedSection(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                 )
-                Spacer(modifier = Modifier.weight(1f))
-                trailingContent()
             }
+        }
+
+        if (subtitle != null) {
+            Text(
+                text = subtitle,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+            )
         }
 
         Card { content() }
@@ -85,11 +90,11 @@ private fun GroupedSectionPreview() {
 @PreviewLightDark
 @Composable
 @PreviewWrapper(ThemeWrapper::class)
-private fun GroupedSectionWithTrailingPreview() {
+private fun GroupedSectionWithSubtitlePreview() {
     GroupedSection(
         imageVector = Info,
         title = LoremIpsum(2).values.joinToString(" "),
-        trailingContent = { Text(text = LoremIpsum(1).values.joinToString(" ")) },
+        subtitle = LoremIpsum(8).values.joinToString(" "),
     ) {
         repeat(4) {
             ListItem(supportingContent = { Text(text = LoremIpsum(10).values.joinToString(" ")) }) {

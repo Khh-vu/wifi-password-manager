@@ -366,17 +366,21 @@
     <string name="export_wifi_action">تصدير WiFi</string>
     <string name="persist_ephemeral_networks_action">حفظ الشبكات المؤقتة</string>
 
+    <!-- Settings: Background Activity -->
+    <string name="background_activity_section">نشاط الخلفية</string>
+    <string name="background_activity_section_description">تعمل هذه المهام بشكل دوري وتستهلك المزيد من البطارية.</string>
+    <string name="auto_persist_ephemeral_networks_title">حفظ الشبكات المؤقتة تلقائياً</string>
+    <string name="auto_persist_ephemeral_networks_description">حفظ الشبكات المؤقتة حتى لا يتم نسيانها بعد قطع الاتصال. قد يتسبب في انقطاع الاتصال.</string>
+    <string name="auto_sync_networks_title">تحديث قائمة الشبكات تلقائياً</string>
+    <string name="auto_sync_networks_description">المزامنة مع الشبكات المحفوظة في النظام في الخلفية.</string>
+    <string name="background_last_connected_title">تسجيل آخر اتصال في الخلفية</string>
+
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">إظهار كلمات المرور كنص عادي</string>
     <string name="plaintext_passwords_description">عرض كلمات مرور WiFi كنص عادي</string>
     <string name="require_secure_screen">فعّل الشاشة الآمنة لاستخدام هذا الخيار</string>
-    <string name="auto_persist_ephemeral_networks_title">حفظ الشبكات المؤقتة تلقائياً</string>
-    <string name="auto_persist_ephemeral_networks_description">حفظ الشبكات المؤقتة حتى لا يتم نسيانها بعد قطع الاتصال. قد يتسبب في انقطاع الاتصال.</string>
-    <string name="auto_sync_networks_title">تحديث قائمة الشبكات تلقائياً</string>
-    <string name="auto_sync_networks_description">المزامنة مع الشبكات المحفوظة في النظام في الخلفية. يستهلك المزيد من البطارية.</string>
     <string name="allow_cache_mode_title">السماح بوضع التخزين المؤقت</string>
     <string name="allow_cache_mode_description">التشغيل بدون Shizuku أو Root. يعرض بيانات WiFi المخزنة مؤقتاً ويعطّل الوظائف التي تتطلب صلاحيات متقدمة.</string>
-    <string name="background_last_connected_title">تسجيل آخر اتصال في الخلفية</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">إظهار شبكة WiFi المتصلة</string>

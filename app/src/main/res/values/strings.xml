@@ -334,17 +334,21 @@
     <string name="export_wifi_action">Export WiFi</string>
     <string name="persist_ephemeral_networks_action">Persist Ephemeral Networks</string>
 
+    <!-- Settings: Background Activity -->
+    <string name="background_activity_section">Background Activity</string>
+    <string name="background_activity_section_description">These run periodically and use more battery.</string>
+    <string name="auto_persist_ephemeral_networks_title">Auto Persist Ephemeral Networks</string>
+    <string name="auto_persist_ephemeral_networks_description">Save temporary networks so they aren\'t forgotten after disconnecting. May cause disconnects.</string>
+    <string name="auto_sync_networks_title">Auto Update Network List</string>
+    <string name="auto_sync_networks_description">Sync with the system\'s saved networks in the background.</string>
+    <string name="background_last_connected_title">Record Last Connected in Background</string>
+
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">Show Plaintext Passwords</string>
     <string name="plaintext_passwords_description">Display WiFi passwords in plaintext</string>
     <string name="require_secure_screen">Turn on Secure Screen to use this</string>
-    <string name="auto_persist_ephemeral_networks_title">Auto Persist Ephemeral Networks</string>
-    <string name="auto_persist_ephemeral_networks_description">Save temporary networks so they aren\'t forgotten after disconnecting. May cause disconnects.</string>
-    <string name="auto_sync_networks_title">Auto Update Network List</string>
-    <string name="auto_sync_networks_description">Sync with the system\'s saved networks in the background. Uses more battery.</string>
     <string name="allow_cache_mode_title">Allow Cache Mode</string>
     <string name="allow_cache_mode_description">Run without Shizuku or root. Shows cached WiFi data and disables privileged features.</string>
-    <string name="background_last_connected_title">Record Last Connected in Background</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">Show Connected WiFi</string>

@@ -321,17 +321,21 @@
     <string name="export_wifi_action">WiFiをエクスポート</string>
     <string name="persist_ephemeral_networks_action">一時ネットワークを保存</string>
 
+    <!-- Settings: Background Activity -->
+    <string name="background_activity_section">バックグラウンド動作</string>
+    <string name="background_activity_section_description">定期的に実行されるため、バッテリー消費が増えます。</string>
+    <string name="auto_persist_ephemeral_networks_title">一時ネットワークを自動保存</string>
+    <string name="auto_persist_ephemeral_networks_description">一時ネットワークを保存し、切断後も削除されないようにします。切断が発生することがあります。</string>
+    <string name="auto_sync_networks_title">ネットワークリストを自動更新</string>
+    <string name="auto_sync_networks_description">システムの保存済みネットワークとバックグラウンドで同期します。</string>
+    <string name="background_last_connected_title">バックグラウンドで最終接続を記録</string>
+
     <!-- Settings: Advanced -->
     <string name="plaintext_passwords_title">パスワードをプレーンテキストで表示</string>
     <string name="plaintext_passwords_description">WiFiパスワードをプレーンテキストで表示します</string>
     <string name="require_secure_screen">使用するにはセキュア画面をオンにしてください</string>
-    <string name="auto_persist_ephemeral_networks_title">一時ネットワークを自動保存</string>
-    <string name="auto_persist_ephemeral_networks_description">一時ネットワークを保存し、切断後も削除されないようにします。切断が発生することがあります。</string>
-    <string name="auto_sync_networks_title">ネットワークリストを自動更新</string>
-    <string name="auto_sync_networks_description">システムの保存済みネットワークとバックグラウンドで同期します。バッテリー消費が増えます。</string>
     <string name="allow_cache_mode_title">キャッシュモードを許可</string>
     <string name="allow_cache_mode_description">Shizukuやrootなしで実行します。キャッシュされたWiFiデータを表示し、特権機能は無効になります。</string>
-    <string name="background_last_connected_title">バックグラウンドで最終接続を記録</string>
 
     <!-- Settings: Connected WiFi Info -->
     <string name="show_connected_wifi">接続中のWiFiを表示</string>
