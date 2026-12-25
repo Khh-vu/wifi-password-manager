@@ -54,7 +54,6 @@ class AddNetworkViewModel(
         val security: WifiNetwork.SecurityType = WifiNetwork.SecurityType.entries.first(),
         val hidden: Boolean = false,
         val meteredOverride: WifiNetwork.MeteredOverride = WifiNetwork.MeteredOverride.NONE,
-        val macRandomization: WifiNetwork.Randomization = WifiNetwork.Randomization.default,
         val saveToDevice: Boolean = false,
         val canSaveToDevice: Boolean = false,
         val isSaving: Boolean = false,
@@ -66,8 +65,6 @@ class AddNetworkViewModel(
         data class HiddenToggled(val hidden: Boolean) : Action
 
         data class MeteredChanged(val meteredOverride: WifiNetwork.MeteredOverride) : Action
-
-        data class MacRandomizationChanged(val macRandomization: WifiNetwork.Randomization) : Action
 
         data class SaveToDeviceToggled(val saveToDevice: Boolean) : Action
 
@@ -105,8 +102,6 @@ class AddNetworkViewModel(
             is Action.HiddenToggled -> _uiState.update { it.copy(hidden = action.hidden) }
             is Action.MeteredChanged ->
                 _uiState.update { it.copy(meteredOverride = action.meteredOverride) }
-            is Action.MacRandomizationChanged ->
-                _uiState.update { it.copy(macRandomization = action.macRandomization) }
             is Action.SaveToDeviceToggled ->
                 _uiState.update { it.copy(saveToDevice = action.saveToDevice) }
             is Action.Save -> onSave()
@@ -138,7 +133,6 @@ class AddNetworkViewModel(
                 password = password,
                 hidden = current.hidden,
                 meteredOverride = current.meteredOverride.value,
-                macRandomizationSetting = current.macRandomization.value,
                 note = noteState.text.toString().trim().ifEmpty { null },
                 existInSystem = false,
             )

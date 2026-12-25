@@ -293,23 +293,6 @@ fun AddNetworkView(
                                     },
                                 )
                             }
-
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(
-                                    text = stringResource(R.string.mac_randomization_section),
-                                    style = MaterialTheme.typography.labelLarge,
-                                )
-                                ChipGroup(
-                                    options = WifiNetwork.Randomization.supported,
-                                    selected = { it == state.macRandomization },
-                                    label = { stringResource(it.labelResId) },
-                                    onSelect = {
-                                        onAction(
-                                            AddNetworkViewModel.Action.MacRandomizationChanged(it),
-                                        )
-                                    },
-                                )
-                            }
                         }
                     }
                 }

@@ -9,6 +9,7 @@ val mockWifiNetworks
         listOf(
             WifiNetwork(
                 networkId = 0,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "TP-Link_A3F2_5G",
                 securityType = setOf(SecurityType.WPA2, SecurityType.WPA3),
                 password = "Kx7mPq2vL9wR",
@@ -16,12 +17,14 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 1,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "TP-Link_A3F2",
                 securityType = setOf(SecurityType.WPA2),
                 password = "Kx7mPq2vL9wR",
             ),
             WifiNetwork(
                 networkId = 2,
+                macRandomizationSetting = WifiNetwork.Randomization.PERSISTENT.value,
                 ssid = "Office-Corp",
                 securityType = setOf(SecurityType.EAP),
                 password = "",
@@ -36,6 +39,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 3,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "Office-Guest",
                 securityType = setOf(SecurityType.WPA2),
                 password = "OfficeGuestDec",
@@ -43,6 +47,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 4,
+                macRandomizationSetting = WifiNetwork.Randomization.NON_PERSISTENT.value,
                 ssid = "Starbucks WiFi",
                 securityType = setOf(SecurityType.OPEN),
                 password = "",
@@ -50,6 +55,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 5,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "Airport Free WiFi",
                 securityType = setOf(SecurityType.OWE),
                 password = "",
@@ -57,6 +63,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 6,
+                macRandomizationSetting = WifiNetwork.Randomization.NONE.value,
                 ssid = "NETGEAR",
                 securityType = setOf(SecurityType.WPA2),
                 password = "quietmoon482",
@@ -64,6 +71,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 7,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "Hotspot",
                 securityType = setOf(SecurityType.WPA3),
                 password = "a8kxm2pqwz",
@@ -72,6 +80,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 8,
+                macRandomizationSetting = WifiNetwork.Randomization.NON_PERSISTENT.value,
                 ssid = "Public Library",
                 securityType = setOf(SecurityType.OPEN),
                 password = "",
@@ -79,6 +88,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 9,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "linksys",
                 securityType = setOf(SecurityType.WEP),
                 password = "A1B2C3D4E5",
@@ -87,6 +97,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 10,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "Gym_Members",
                 securityType = setOf(SecurityType.WPA2),
                 password = "LiftHeavy2026",
@@ -94,12 +105,14 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 11,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "Café Lumière",
                 securityType = setOf(SecurityType.WPA2),
                 password = "croissant",
             ),
             WifiNetwork(
                 networkId = 12,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "Hotel_Room_413",
                 securityType = setOf(SecurityType.WPA2),
                 password = "hotelguest413",
@@ -108,6 +121,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 13,
+                macRandomizationSetting = WifiNetwork.Randomization.PERSISTENT.value,
                 ssid = "eduroam",
                 securityType = setOf(SecurityType.EAP),
                 password = "",
@@ -122,6 +136,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 14,
+                macRandomizationSetting = WifiNetwork.Randomization.NONE.value,
                 ssid = "SmartHome_IoT",
                 securityType = setOf(SecurityType.WPA2),
                 password = "Iot9vRt2Lm4x",
@@ -131,12 +146,14 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 15,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "Home Guest",
                 securityType = setOf(SecurityType.WPA3),
                 password = "Tq8fZ3nWk2",
             ),
             WifiNetwork(
                 networkId = 16,
+                macRandomizationSetting = WifiNetwork.Randomization.NON_PERSISTENT.value,
                 ssid = "Train_WiFi",
                 securityType = setOf(SecurityType.OPEN),
                 password = "",
@@ -144,12 +161,14 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 17,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "ASUS_2G",
                 securityType = setOf(SecurityType.WPA2),
                 password = "cookies4ever",
             ),
             WifiNetwork(
                 networkId = 18,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "Airbnb-Oceanview",
                 securityType = setOf(SecurityType.WPA2, SecurityType.WPA3),
                 password = "SaltyBreeze77",
@@ -157,6 +176,7 @@ val mockWifiNetworks
             ),
             WifiNetwork(
                 networkId = 19,
+                macRandomizationSetting = WifiNetwork.Randomization.AUTO.value,
                 ssid = "dlink-6F21",
                 securityType = setOf(SecurityType.WEP),
                 password = "0123456789",

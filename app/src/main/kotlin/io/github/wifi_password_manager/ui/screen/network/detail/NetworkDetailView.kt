@@ -353,7 +353,11 @@ fun NetworkDetailView(
                                             network.macRandomizationSetting,
                                         )
                                         ?.labelResId
-                                        ?.let { stringResource(it) } ?: unknown,
+                                        ?.let { stringResource(it) }
+                                        ?: stringResource(
+                                            R.string.unknown_value,
+                                            network.macRandomizationSetting,
+                                        ),
                             )
                         },
                         shapes = UiConfig.listItemShapes(),

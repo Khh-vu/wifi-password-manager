@@ -1,5 +1,6 @@
 package io.github.wifi_password_manager.domain.model
 
+import android.net.wifi.WifiConfigurationHidden
 import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
@@ -30,8 +31,7 @@ data class WifiNetwork(
     @Transient val existInSystem: Boolean = true,
     @Serializable(with = MeteredOverrideSerializer::class)
     val meteredOverride: Int = MeteredOverride.NONE.value,
-    @Serializable(with = RandomizationSerializer::class)
-    val macRandomizationSetting: Int = Randomization.default.value,
+    @Transient val macRandomizationSetting: Int = Randomization.romDefault,
     @Transient val randomizedMacAddress: String? = null,
     @Transient val createdAt: Long? = null,
     @Transient val updatedAt: Long? = null,
@@ -73,18 +73,9 @@ data class WifiNetwork(
         AUTO(3, R.string.mac_randomization_auto);
 
         companion object {
+            val romDefault by lazy { WifiConfigurationHidden().macRandomizationSetting }
+
             fun fromValue(value: Int): Randomization? = entries.find { it.value == value }
-
-            val supported: List<Randomization>
-                get() =
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        entries
-                    } else {
-                        listOf(NONE, PERSISTENT)
-                    }
-
-            val default: Randomization
-                get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) AUTO else PERSISTENT
         }
     }
 
@@ -121,26 +112,5 @@ object MeteredOverrideSerializer : KSerializer<Int> {
             WifiNetwork.MeteredOverride.entries.find { it.name == name }
                 ?: WifiNetwork.MeteredOverride.NONE
         return override.value
-    }
-}
-
-object RandomizationSerializer : KSerializer<Int> {
-    override val descriptor =
-        PrimitiveSerialDescriptor("WifiNetwork.Randomization", PrimitiveKind.STRING)
-
-    override fun serialize(encoder: Encoder, value: Int) {
-        val randomization =
-            WifiNetwork.Randomization.fromValue(value) ?: WifiNetwork.Randomization.default
-        encoder.encodeString(randomization.name)
-    }
-
-    override fun deserialize(decoder: Decoder): Int {
-        val name = decoder.decodeString()
-        val randomization =
-            WifiNetwork.Randomization.entries
-                .find { it.name == name }
-                ?.takeIf { it in WifiNetwork.Randomization.supported }
-                ?: WifiNetwork.Randomization.default
-        return randomization.value
     }
 }
