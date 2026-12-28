@@ -192,6 +192,17 @@ open class RootWifiDataSourceImpl(context: Context) : WifiDataSource {
         return netId != -1 && service.enableNetwork(netId, false)
     }
 
+    override suspend fun refreshMacRandomization(netId: Int): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.CINNAMON_BUN) return false
+        val service = getService()
+        if (service == null) {
+            Log.d(TAG, "Service not available, cannot refresh mac randomization")
+            return false
+        }
+        service.refreshMacRandomization(netId)
+        return true
+    }
+
     @RequiresApi(Build.VERSION_CODES.R)
     private suspend fun setAutoJoin(service: IWifiRootService, config: WifiConfiguration) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return

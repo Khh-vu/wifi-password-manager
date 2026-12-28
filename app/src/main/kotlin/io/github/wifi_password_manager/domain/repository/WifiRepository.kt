@@ -43,6 +43,8 @@ interface WifiRepository {
 
     suspend fun updateNetwork(network: WifiNetwork): Boolean
 
+    suspend fun refreshMacRandomization(network: WifiNetwork): Boolean
+
     suspend fun importNetworks(
         networks: List<WifiNetwork>,
         toDevice: Boolean,

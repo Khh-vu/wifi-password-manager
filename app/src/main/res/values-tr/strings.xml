@@ -78,6 +78,10 @@
     <string name="mac_randomization_non_persistent">Her bağlantıda rastgele</string>
     <string name="mac_randomization_none">Cihaz MAC\'i</string>
     <string name="network_randomized_mac">Rastgele MAC</string>
+    <string name="refresh_randomized_mac">Rastgele MAC\'i yenile</string>
+    <string name="refresh_randomized_mac_description">Sonraki bağlantıda yeni bir MAC kullan</string>
+    <string name="randomized_mac_refreshed">Sonraki bağlantıda yeni MAC kullanılacak</string>
+    <string name="randomized_mac_refresh_failed">MAC yenilenemedi</string>
 
     <!-- WiFi Network: Attributes -->
     <string name="hidden_network">Gizli ağ</string>

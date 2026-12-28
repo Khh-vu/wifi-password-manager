@@ -231,6 +231,16 @@ class ShizukuWifiDataSourceImpl(private val context: Context) : WifiDataSource {
         return netId != -1 && wifiManager.enableNetwork(netId, false, user)
     }
 
+    override suspend fun refreshMacRandomization(netId: Int): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.CINNAMON_BUN) return false
+        if (!context.hasShizukuPermission) {
+            Log.d(TAG, "Shizuku permission not available, cannot refresh mac randomization")
+            return false
+        }
+        wifiManager.refreshMacRandomization(netId)
+        return true
+    }
+
     @RequiresApi(Build.VERSION_CODES.R)
     private suspend fun setAutoJoin(config: WifiConfiguration) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return

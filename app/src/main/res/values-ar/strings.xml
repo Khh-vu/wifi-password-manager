@@ -82,6 +82,10 @@
     <string name="mac_randomization_non_persistent">عشوائي لكل اتصال</string>
     <string name="mac_randomization_none">MAC الجهاز</string>
     <string name="network_randomized_mac">MAC عشوائي</string>
+    <string name="refresh_randomized_mac">تحديث MAC العشوائي</string>
+    <string name="refresh_randomized_mac_description">استخدام MAC جديد في الاتصال التالي</string>
+    <string name="randomized_mac_refreshed">سيتم استخدام MAC جديد في الاتصال التالي</string>
+    <string name="randomized_mac_refresh_failed">فشل تحديث MAC</string>
 
     <!-- WiFi Network: Attributes -->
     <string name="hidden_network">شبكة مخفية</string>

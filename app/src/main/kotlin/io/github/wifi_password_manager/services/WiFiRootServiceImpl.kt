@@ -185,4 +185,9 @@ open class WiFiRootServiceImpl(private val context: Context) : IWifiRootService.
     override fun allowAutojoin(netId: Int, choice: Boolean) {
         wifiManager.allowAutojoin(netId, choice)
     }
+
+    @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
+    override fun refreshMacRandomization(netId: Int) {
+        wifiManager.refreshMacRandomization(netId)
+    }
 }

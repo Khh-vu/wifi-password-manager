@@ -75,6 +75,8 @@ class NetworkDetailViewModel(
         data class AutojoinToggled(val autojoin: Boolean) : Action
 
         data class HiddenToggled(val hidden: Boolean) : Action
+
+        data object RefreshMacRandomization : Action
     }
 
     sealed interface Event {
@@ -167,6 +169,7 @@ class NetworkDetailViewModel(
             is Action.Forget -> onForget(action.removeFromApp)
             is Action.AutojoinToggled -> updateNetwork { it.copy(autojoin = action.autojoin) }
             is Action.HiddenToggled -> updateNetwork { it.copy(hidden = action.hidden) }
+            is Action.RefreshMacRandomization -> onRefreshMacRandomization()
         }
     }
 
@@ -248,6 +251,25 @@ class NetworkDetailViewModel(
                 Event.ShowMessage(UiText.StringResource(R.string.forgot_message, network.ssid)),
             )
             _event.send(Event.Close)
+        }
+    }
+
+    private fun onRefreshMacRandomization() {
+        val network = _uiState.value.network
+        viewModelScope.launch {
+            val refreshed = runCatching {
+                wifiRepository.refreshMacRandomization(network)
+            }
+                .onFailure { Log.e(TAG, "Failed to refresh MAC randomization", it) }
+                .getOrDefault(false)
+            _event.send(
+                Event.ShowMessage(
+                    UiText.StringResource(
+                        if (refreshed) R.string.randomized_mac_refreshed
+                        else R.string.randomized_mac_refresh_failed,
+                    ),
+                ),
+            )
         }
     }
 

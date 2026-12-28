@@ -77,6 +77,10 @@
     <string name="mac_randomization_non_persistent">接続ごとにランダム</string>
     <string name="mac_randomization_none">デバイスの MAC</string>
     <string name="network_randomized_mac">ランダム MAC</string>
+    <string name="refresh_randomized_mac">ランダム MAC を更新</string>
+    <string name="refresh_randomized_mac_description">次回の接続で新しい MAC を使用します</string>
+    <string name="randomized_mac_refreshed">次回の接続で新しい MAC が使用されます</string>
+    <string name="randomized_mac_refresh_failed">MAC の更新に失敗しました</string>
 
     <!-- WiFi Network: Attributes -->
     <string name="hidden_network">非表示のネットワーク</string>

@@ -333,6 +333,20 @@ class WifiRepositoryImpl(
         return saved
     }
 
+    override suspend fun refreshMacRandomization(network: WifiNetwork): Boolean {
+        privilegedManager.refresh()
+        if (!privilegedManager.currentMode.hasPrivilegedAccess) return false
+        return withDataSource(false) { source ->
+            val ids =
+                source
+                    .systemNetworks()
+                    .filter { it.isSameNetwork(network) }
+                    .map { it.networkId }
+                    .toSet()
+            ids.isNotEmpty() && ids.map { source.refreshMacRandomization(it) }.all { it }
+        }
+    }
+
     override suspend fun importNetworks(
         networks: List<WifiNetwork>,
         toDevice: Boolean,

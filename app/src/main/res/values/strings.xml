@@ -79,6 +79,10 @@
     <string name="mac_randomization_non_persistent">Randomized per connection</string>
     <string name="mac_randomization_none">Device MAC</string>
     <string name="network_randomized_mac">Randomized MAC</string>
+    <string name="refresh_randomized_mac">Refresh randomized MAC</string>
+    <string name="refresh_randomized_mac_description">Use a new MAC on next connection</string>
+    <string name="randomized_mac_refreshed">New MAC will be used on next connection</string>
+    <string name="randomized_mac_refresh_failed">Failed to refresh MAC</string>
 
     <!-- WiFi Network: Attributes -->
     <string name="hidden_network">Hidden network</string>

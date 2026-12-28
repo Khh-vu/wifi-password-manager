@@ -74,4 +74,8 @@ public interface IWifiManager extends IInterface {
     //Android 11+
     @RequiresApi(Build.VERSION_CODES.R)
     void allowAutojoin(int netId, boolean choice);
+
+    //Android 17+
+    @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
+    void refreshMacRandomization(int netId);
 }

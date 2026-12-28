@@ -43,4 +43,8 @@ class CachedWifiDataSourceImpl(
     override suspend fun save(config: WifiConfiguration): Boolean {
         return false
     }
+
+    override suspend fun refreshMacRandomization(netId: Int): Boolean {
+        return false
+    }
 }

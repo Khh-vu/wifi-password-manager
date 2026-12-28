@@ -27,5 +27,7 @@ interface IWifiRootService {
     void save(in WifiConfigurationParcel config, in IActionListener listener);
 
     void allowAutojoin(int netId, boolean choice);
+
+    void refreshMacRandomization(int netId);
 }
 

@@ -80,6 +80,10 @@
     <string name="mac_randomization_non_persistent">Случайный для каждого подключения</string>
     <string name="mac_randomization_none">MAC устройства</string>
     <string name="network_randomized_mac">Случайный MAC</string>
+    <string name="refresh_randomized_mac">Обновить случайный MAC</string>
+    <string name="refresh_randomized_mac_description">Новый MAC при следующем подключении</string>
+    <string name="randomized_mac_refreshed">Новый MAC будет использован при следующем подключении</string>
+    <string name="randomized_mac_refresh_failed">Не удалось обновить MAC</string>
 
     <!-- WiFi Network: Attributes -->
     <string name="hidden_network">Скрытая сеть</string>

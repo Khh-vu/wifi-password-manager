@@ -372,6 +372,30 @@ fun NetworkDetailView(
                         label = stringResource(R.string.network_randomized_mac),
                         value = network.randomizedMacAddress,
                     )
+
+                    if (
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN &&
+                            network.macRandomizationSetting != WifiNetwork.Randomization.NONE.value
+                    ) {
+                        GroupedSectionItemDivider()
+
+                        ListItem(
+                            onClick = {
+                                onAction(NetworkDetailViewModel.Action.RefreshMacRandomization)
+                            },
+                            enabled = canEdit,
+                            supportingContent = {
+                                Text(
+                                    text =
+                                        stringResource(R.string.refresh_randomized_mac_description),
+                                )
+                            },
+                            shapes = UiConfig.listItemShapes(),
+                            colors = UiConfig.listItemColors(),
+                        ) {
+                            Text(text = stringResource(R.string.refresh_randomized_mac))
+                        }
+                    }
                 }
             }
 

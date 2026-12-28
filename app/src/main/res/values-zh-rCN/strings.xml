@@ -77,6 +77,10 @@
     <string name="mac_randomization_non_persistent">每次连接随机</string>
     <string name="mac_randomization_none">设备 MAC</string>
     <string name="network_randomized_mac">随机 MAC</string>
+    <string name="refresh_randomized_mac">刷新随机 MAC</string>
+    <string name="refresh_randomized_mac_description">下次连接时使用新的 MAC</string>
+    <string name="randomized_mac_refreshed">下次连接时将使用新的 MAC</string>
+    <string name="randomized_mac_refresh_failed">刷新 MAC 失败</string>
 
     <!-- WiFi Network: Attributes -->
     <string name="hidden_network">隐藏网络</string>

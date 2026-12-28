@@ -17,4 +17,6 @@ interface WifiDataSource {
     suspend fun connect(config: WifiConfiguration? = null, netId: Int = -1): Boolean
 
     suspend fun save(config: WifiConfiguration): Boolean
+
+    suspend fun refreshMacRandomization(netId: Int): Boolean
 }
