@@ -193,12 +193,12 @@ fun MemberInspectorView(
                     }
 
                     items(items = members, key = { [_, signature] -> signature }) {
-                        [name, signature] ->
+                        [name, signature, value] ->
                         Card {
                             ExpansionItem(
                                 content = {
                                     ListItem(colors = UiConfig.listItemColors()) {
-                                        Text(text = name)
+                                        Text(text = value?.let { "$name = $it" } ?: name)
                                     }
                                 },
                             ) {

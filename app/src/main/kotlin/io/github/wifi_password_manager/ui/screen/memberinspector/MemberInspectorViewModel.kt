@@ -17,8 +17,11 @@ import io.github.wifi_password_manager.R
 import io.github.wifi_password_manager.domain.model.Member
 import io.github.wifi_password_manager.domain.model.MemberInspectorExport
 import io.github.wifi_password_manager.utils.UiText
+import java.lang.reflect.Array as ReflectArray
 import java.lang.reflect.Constructor
+import java.lang.reflect.Field
 import java.lang.reflect.Modifier
+import java.util.BitSet
 import kotlin.reflect.KClass
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -94,8 +97,17 @@ class MemberInspectorViewModel(
 
     private val instanceFields =
         viewModelScope.async(Dispatchers.Default) {
+            val instance = runCatching {
+                forClass.java.getDeclaredConstructor().newInstance()
+            }
+                .onFailure { Log.w(TAG, "Cannot create ${forClass.simpleName} instance", it) }
+                .getOrNull()
             HiddenApiBypass.getInstanceFields(forClass.java).map {
-                Member(name = it.name, signature = it.toGenericString())
+                Member(
+                    name = it.name,
+                    signature = it.toGenericString(),
+                    value = instance?.let { receiver -> it.readValue(receiver) },
+                )
             }
         }
 
@@ -103,7 +115,13 @@ class MemberInspectorViewModel(
         viewModelScope.async(Dispatchers.Default) {
             HiddenApiBypass.getStaticFields(forClass.java)
                 .filterNot { it.isSynthetic || it.name in setOf("CREATOR", "TAG") }
-                .map { Member(name = it.name, signature = it.toGenericString()) }
+                .map {
+                    Member(
+                        name = it.name,
+                        signature = it.toGenericString(),
+                        value = it.readValue(null),
+                    )
+                }
         }
 
     private val _isExporting = MutableStateFlow(false)
@@ -160,6 +178,34 @@ class MemberInspectorViewModel(
         }
     }
 
+    private fun Field.readValue(receiver: Any?): String? = runCatching {
+        isAccessible = true
+        get(receiver)?.toDisplayString()
+    }
+        .onFailure { Log.w(TAG, "Cannot read field $name", it) }
+        .getOrNull()
+
+    private fun Any?.toDisplayString(): String =
+        when (this) {
+            null,
+            is Number,
+            is Boolean,
+            is Char,
+            is CharSequence,
+            is Enum<*>,
+            is BitSet -> toString()
+            is Collection<*> -> map { it.toDisplayString() }.toString()
+            else ->
+                if (javaClass.isArray) {
+                    List(ReflectArray.getLength(this)) { ReflectArray.get(this, it) }
+                        .toDisplayString()
+                } else {
+                    "<${javaClass.simpleName}>"
+                }
+        }
+
+    private fun Member.exportString() = value?.let { "$signature = $it" } ?: signature
+
     private fun onToggleSearch() {
         _showingSearch.update { !it }
         searchState.clearText()
@@ -180,8 +226,8 @@ class MemberInspectorViewModel(
                     val data =
                         MemberInspectorExport(
                             methods = methods.await().map { it.signature },
-                            instanceFields = instanceFields.await().map { it.signature },
-                            staticFields = staticFields.await().map { it.signature },
+                            instanceFields = instanceFields.await().map { it.exportString() },
+                            staticFields = staticFields.await().map { it.exportString() },
                         )
                     val jsonString = json.encodeToString(data)
                     file.writeString(jsonString)

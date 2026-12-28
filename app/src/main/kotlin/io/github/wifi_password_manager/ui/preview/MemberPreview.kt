@@ -36,17 +36,21 @@ val mockMembers
             Member(
                 name = "SECURITY_TYPE_WEP",
                 signature = "public static final int $WIFI_CONFIGURATION.SECURITY_TYPE_WEP",
+                value = "1",
             ),
             Member(
                 name = "SECURITY_TYPE_PSK",
                 signature = "public static final int $WIFI_CONFIGURATION.SECURITY_TYPE_PSK",
+                value = "2",
             ),
             Member(
                 name = "SECURITY_TYPE_SAE",
                 signature = "public static final int $WIFI_CONFIGURATION.SECURITY_TYPE_SAE",
+                value = "4",
             ),
             Member(
                 name = "SECURITY_TYPE_OWE",
                 signature = "public static final int $WIFI_CONFIGURATION.SECURITY_TYPE_OWE",
+                value = "6",
             ),
         )
