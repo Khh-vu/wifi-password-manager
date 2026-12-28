@@ -196,6 +196,7 @@ class WifiRepositoryImpl(
     }
 
     override suspend fun refresh(): Boolean {
+        privilegedManager.refresh()
         if (!privilegedManager.currentMode.hasPrivilegedAccess) return false
         return withDataSource(false) { source ->
             wifiNetworkDao.syncNetworks(source.systemNetworks().map { it.toEntity() })
@@ -279,6 +280,7 @@ class WifiRepositoryImpl(
         networks: List<WifiNetwork>,
         onProgress: (Int, Int) -> Unit,
     ): Boolean {
+        privilegedManager.refresh()
         if (!privilegedManager.currentMode.hasPrivilegedAccess) return false
         val systemNetworks = systemNetworksBySsid()
         markNotExistInSystem(networks.flatMap { systemNetworks.replacedBy(it) })
@@ -307,6 +309,7 @@ class WifiRepositoryImpl(
     }
 
     override suspend fun updateNetwork(network: WifiNetwork): Boolean {
+        privilegedManager.refresh()
         if (!privilegedManager.currentMode.hasPrivilegedAccess) return false
         val saved =
             withDataSource(false) { source ->
