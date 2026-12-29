@@ -205,6 +205,8 @@
     <string name="import_networks_failed">Ağların içe aktarılması başarısız</string>
     <string name="invalid_json">Seçilen JSON dosyası kullanılamıyor</string>
     <string name="wrong_password">Şifre çözme başarısız oldu. Yanlış parola mı girdiniz?</string>
+    <string name="encrypted_file_corrupted">Şifrelenmiş dosya bozuk veya eksik</string>
+    <string name="encrypted_file_unsupported">Desteklenmeyen dosya biçimi. Uygulamayı güncelleyip tekrar deneyin</string>
 
     <!-- Network List: Export -->
     <string name="export_action">Ağları dışa aktar</string>

@@ -207,6 +207,8 @@
     <string name="import_networks_failed">Failed to import networks</string>
     <string name="invalid_json">Unable to use the selected JSON file</string>
     <string name="wrong_password">Decryption failed. Wrong password?</string>
+    <string name="encrypted_file_corrupted">The encrypted file is damaged or incomplete</string>
+    <string name="encrypted_file_unsupported">Unsupported file format. Update the app and try again</string>
 
     <!-- Network List: Export -->
     <string name="export_action">Export networks</string>

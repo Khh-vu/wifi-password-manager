@@ -213,6 +213,8 @@
     <string name="import_networks_failed">فشل استيراد الشبكات</string>
     <string name="invalid_json">تعذر استخدام ملف JSON المحدد</string>
     <string name="wrong_password">فشل فك التشفير. هل كلمة المرور خاطئة؟</string>
+    <string name="encrypted_file_corrupted">الملف المشفر تالف أو غير مكتمل</string>
+    <string name="encrypted_file_unsupported">تنسيق الملف غير مدعوم. حدّث التطبيق وحاول مرة أخرى</string>
 
     <!-- Network List: Export -->
     <string name="export_action">تصدير الشبكات</string>

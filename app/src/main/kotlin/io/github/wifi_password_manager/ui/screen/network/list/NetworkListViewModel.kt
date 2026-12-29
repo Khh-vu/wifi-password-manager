@@ -27,6 +27,7 @@ import io.github.wifi_password_manager.domain.model.WifiNetwork.SecurityType
 import io.github.wifi_password_manager.domain.repository.FileRepository
 import io.github.wifi_password_manager.domain.repository.WifiRepository
 import io.github.wifi_password_manager.manager.PrivilegedManager
+import io.github.wifi_password_manager.utils.Crypto
 import io.github.wifi_password_manager.utils.UiText
 import io.github.wifi_password_manager.utils.groupBySsidAndPassword
 import io.github.wifi_password_manager.utils.selectionKey
@@ -689,6 +690,16 @@ class NetworkListViewModel(
             } catch (e: AEADBadTagException) {
                 Log.w(TAG, "Decryption failed - wrong password or malformed", e)
                 _event.send(Event.ShowMessage(UiText.StringResource(R.string.wrong_password)))
+            } catch (e: Crypto.CorruptedFileException) {
+                Log.w(TAG, "Encrypted file is corrupted", e)
+                _event.send(
+                    Event.ShowMessage(UiText.StringResource(R.string.encrypted_file_corrupted)),
+                )
+            } catch (e: Crypto.UnsupportedFormatException) {
+                Log.w(TAG, "Encrypted file format is not supported", e)
+                _event.send(
+                    Event.ShowMessage(UiText.StringResource(R.string.encrypted_file_unsupported)),
+                )
             } catch (e: Throwable) {
                 Log.e(TAG, "Error importing networks", e)
                 _event.send(

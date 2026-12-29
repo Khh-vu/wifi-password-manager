@@ -209,6 +209,8 @@
     <string name="import_networks_failed">Ошибка при импорте сетей</string>
     <string name="invalid_json">Невозможно использовать выбранный файл JSON</string>
     <string name="wrong_password">Расшифровка не удалась. Неправильный пароль?</string>
+    <string name="encrypted_file_corrupted">Зашифрованный файл повреждён или неполон</string>
+    <string name="encrypted_file_unsupported">Неподдерживаемый формат файла. Обновите приложение и повторите попытку</string>
 
     <!-- Network List: Export -->
     <string name="export_action">Экспортировать сети</string>

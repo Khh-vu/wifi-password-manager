@@ -203,6 +203,8 @@
     <string name="import_networks_failed">ネットワークのインポートに失敗しました</string>
     <string name="invalid_json">選択したJSONファイルを使用できません</string>
     <string name="wrong_password">復号に失敗しました。パスワードが間違っていますか？</string>
+    <string name="encrypted_file_corrupted">暗号化ファイルが破損しているか、不完全です</string>
+    <string name="encrypted_file_unsupported">サポートされていないファイル形式です。アプリを更新してから再試行してください</string>
 
     <!-- Network List: Export -->
     <string name="export_action">ネットワークをエクスポート</string>
