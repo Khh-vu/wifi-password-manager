@@ -23,7 +23,6 @@ class SystemApiErrorReporter(private val privilegedManager: PrivilegedManager) {
         private val USED_METHODS =
             setOf(
                 "getPrivilegedConfiguredNetworks",
-                "addOrUpdateNetworkPrivileged",
                 "addOrUpdateNetwork",
                 "removeNetwork",
                 "enableNetwork",
@@ -32,7 +31,10 @@ class SystemApiErrorReporter(private val privilegedManager: PrivilegedManager) {
                 "getWifiEnabledState",
                 "disconnect",
                 "connect",
+                "save",
                 "forget",
+                "allowAutojoin",
+                "refreshMacRandomization",
             )
     }
 
