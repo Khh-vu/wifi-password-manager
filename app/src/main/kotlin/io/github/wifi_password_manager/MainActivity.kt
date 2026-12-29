@@ -1,5 +1,6 @@
 package io.github.wifi_password_manager
 
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.compose.setContent
@@ -57,6 +58,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setupSplashScreen()
         setupSecureScreen()
+        setupRecentsScreenshot()
         setupLanguage()
         observeEvents()
 
@@ -155,6 +157,18 @@ class MainActivity : AppCompatActivity() {
                             window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                         }
                     }
+            }
+        }
+    }
+
+    private fun setupRecentsScreenshot() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                settingRepository.settings
+                    .map { it.appLockEnabled }
+                    .distinctUntilChanged()
+                    .collect { setRecentsScreenshotEnabled(!it) }
             }
         }
     }
