@@ -1,9 +1,5 @@
 package io.github.wifi_password_manager.ui.shared
 
-import android.content.ClipData
-import android.content.ClipDescription
-import android.os.Build
-import android.os.PersistableBundle
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
@@ -23,9 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -38,22 +32,8 @@ import io.github.wifi_password_manager.ui.LocalSettings
 import io.github.wifi_password_manager.ui.icons.ContentCopy
 import io.github.wifi_password_manager.ui.preview.mockWifiNetworks
 import io.github.wifi_password_manager.ui.theme.ThemeWrapper
+import io.github.wifi_password_manager.utils.plainTextClipEntry
 import kotlinx.coroutines.launch
-
-private fun WifiNetwork.passwordClipEntry(isSensitive: Boolean = true): ClipEntry {
-    val clipData = ClipData.newPlainText(ssid, password)
-    if (isSensitive) {
-        clipData.description.extras =
-            PersistableBundle().apply {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
-                } else {
-                    putBoolean("android.content.extra.IS_SENSITIVE", true)
-                }
-            }
-    }
-    return clipData.toClipEntry()
-}
 
 @Composable
 fun PasswordItem(
@@ -74,7 +54,11 @@ fun PasswordItem(
 
             Button(
                 onClick = {
-                    scope.launch { clipboard.setClipEntry(network.passwordClipEntry(obscured)) }
+                    scope.launch {
+                        clipboard.setClipEntry(
+                            plainTextClipEntry(network.ssid, network.password, obscured),
+                        )
+                    }
                 },
                 shapes = ButtonDefaults.shapes(),
                 colors =

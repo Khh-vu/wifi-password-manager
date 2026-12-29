@@ -86,7 +86,11 @@ fun IntegrationSetupView(
                         imageVector = Lock,
                         title = stringResource(R.string.integration_token_section),
                     ) {
-                        SetupInfoItem(label = "Extra: $EXTRA_AUTH", value = token)
+                        SetupInfoItem(
+                            label = "Extra: $EXTRA_AUTH",
+                            value = token,
+                            isSensitive = true,
+                        )
                         GroupedSectionItemDivider()
                         ListItem(
                             onClick = onRegenerateToken,

@@ -1,6 +1,5 @@
 package io.github.wifi_password_manager.ui.screen.integration.components
 
-import android.content.ClipData
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -10,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -20,6 +18,7 @@ import io.github.wifi_password_manager.ui.UiConfig
 import io.github.wifi_password_manager.ui.icons.ContentCopy
 import io.github.wifi_password_manager.ui.shared.TooltipIconButton
 import io.github.wifi_password_manager.ui.theme.SurfaceWrapper
+import io.github.wifi_password_manager.utils.plainTextClipEntry
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -29,6 +28,7 @@ fun SetupInfoItem(
     value: String,
     label: String? = null,
     description: String? = null,
+    isSensitive: Boolean = false,
 ) {
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
@@ -42,7 +42,7 @@ fun SetupInfoItem(
                 onClick = {
                     scope.launch {
                         clipboard.setClipEntry(
-                            ClipData.newPlainText(label ?: value, value).toClipEntry(),
+                            plainTextClipEntry(label ?: value, value, isSensitive),
                         )
                     }
                 },
