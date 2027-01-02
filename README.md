@@ -10,16 +10,20 @@ An Android application for managing saved WiFi network passwords using privilege
 ## Key Features
 
 - **View Saved Networks**: Display all configured WiFi networks with their passwords
+- **Multiple Passwords per SSID**: Save more than one password for the same network name
+- **Add Networks Manually**: Add a network by hand, and view each network's details on its own screen
 - **Show Connected WiFi**: Display the currently connected WiFi network, highlighted and pinned to the top of the list
+- **Last Connected Time**: Record when each network was last connected, optionally in the background
 - **Connect/Disconnect/Forget WiFi**: Connect/disconnect/forget WiFi networks directly from the app
 - **Search & Copy**: Find networks with real-time search and securely copy passwords
 - **Network Notes**: Add custom notes to WiFi networks
+- **Multi-Select**: Long-press to forget, export or delete notes for many networks at once
+- **EAP & WAPI-PSK Support**: Manage enterprise and WAPI networks. EAP networks can't be shared via QR code and are skipped on import and export
 - **Import/Export**: Export/import WiFi configurations as JSON, with optional GZip compression and encryption
 - **Forget All Networks**: Remove all saved WiFi networks at once
 - **Auto-Persist Ephemeral Networks**: Automatically save temporary WiFi networks to make them permanent
 - **Quick Settings Tile**: Toggle auto-persist feature directly from Quick Settings panel
-- **Material Design 3**: Modern UI with dynamic theming and dark/light mode support
-- **Privileged Access**: Uses Shizuku or root access for system-level WiFi management
+- **External Receiver**: Let automation apps trigger ephemeral network persistence, with an optional auth token
 
 ## Screenshots
 
@@ -39,8 +43,11 @@ An Android application for managing saved WiFi network passwords using privilege
 - **ACCESS_WIFI_STATE**: Access information about WiFi networks
 - **ACCESS_FINE_LOCATION**: Required by Android for certain WiFi information
 - **ACCESS_COARSE_LOCATION**: Required by Android alongside fine location
+- **ACCESS_BACKGROUND_LOCATION**: Lets the app read the connected WiFi while it is closed
 
-These permissions are only needed for the **Show Connected WiFi** feature when you do not have Shizuku or root access. With Shizuku or root access, the feature works without any permissions.
+> [!NOTE]
+> These permissions are only needed when the app does not have Shizuku or root access: location for the **Show Connected WiFi** feature, and background location for **Record last connected in background**.  
+> With Shizuku or root access, both features work without any permissions.
 
 ## Installation
 
@@ -48,28 +55,6 @@ These permissions are only needed for the **Show Connected WiFi** feature when y
 [<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="80">](https://apt.izzysoft.de/packages/io.github.wifi_password_manager)
 [<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Khh-vu/wifi-password-manager)
 [<img src=".github/assets/github_badge.png" alt="Get it on GitHub" height="80">](https://github.com/Khh-vu/wifi-password-manager/releases)
-
-## Technical Stack
-
-### Architecture
-
-- **MVVM Pattern**: Clean separation of concerns
-- **Jetpack Compose**: Modern declarative UI framework
-- **Kotlin Coroutines**: Asynchronous programming
-- **Koin**: Dependency injection
-
-### Key Libraries
-
-- **Jetpack Compose**: UI framework
-- **Material 3**: Design system
-- **Navigation3**: App navigation
-- **WorkManager**: Background task scheduling
-- **DataStore**: Settings persistence
-- **Kotlinx Serialization**: JSON handling
-- **FileKit**: File operations
-- **Shizuku**: Privileged API access
-- **libsu**: Root access support
-- **HiddenApiBypass**: Bypasses hidden API restrictions
 
 ## Security & Privacy
 
@@ -86,11 +71,6 @@ To verify the authenticity of downloaded APK files, you can check the SHA-256 ce
 ```
 34:FF:A2:EE:65:8F:E0:36:B6:C5:D2:92:AE:B2:51:45:DE:69:57:ED:52:ED:D9:9F:4B:EB:8D:6B:36:31:C1:FF
 ```
-
-## Acknowledgments
-
-- **Shizuku Team**: For providing the framework for privileged API access
-- **Android Open Source Project**: For the underlying WiFi management APIs
 
 ## Disclaimer
 

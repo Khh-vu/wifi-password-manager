@@ -9,14 +9,20 @@ View, manage, backup/restore saved WiFi passwords using Shizuku or root access.
 <b>Features:</b>
 
 - View all saved networks with their passwords
+- Save multiple passwords for the same SSID
+- Add networks manually and view details of each network
 - Connect, disconnect and forget networks directly from the app
 - Copy passwords and generate QR codes
 - Add notes to networks
+- Multi-select to bulk forget, export or delete notes
+- Record last connected time, optionally in the background
+- EAP and WAPI-PSK network support
 - Import/export networks as JSON with GZip compression and encryption options
-- Auto-save temporary networks
+- Auto-save temporary networks, also triggerable by automation apps with an optional auth token
 
 <b>Optional permissions</b>
 
 - ACCESS_WIFI_STATE: Allows the app to access information about WiFi networks
 - ACCESS_FINE_LOCATION: Android requires this to access certain WiFi information for security reasons
 - ACCESS_COARSE_LOCATION: Android requires this alongside fine location
+- ACCESS_BACKGROUND_LOCATION: Needed to record the last connected WiFi while the app is closed, only without Shizuku or root access

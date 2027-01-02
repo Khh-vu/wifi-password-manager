@@ -1,0 +1,11 @@
+- Save multiple passwords per SSID
+- Add networks manually; new network detail screen
+- Multi-select to bulk forget, export or delete notes
+- Import, export and forget all moved to a toolbar
+- EAP and WAPI-PSK support
+- Last connected time, optionally in background
+- Refresh randomized MAC (Android 17+)
+- Receiver to persist ephemeral networks, with auth token
+- Stronger backup encryption; old backups still work
+- Fixed list not loading in root mode
+- Export no longer saves MAC randomization
