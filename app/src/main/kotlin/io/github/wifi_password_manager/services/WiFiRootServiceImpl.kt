@@ -1,5 +1,6 @@
 package io.github.wifi_password_manager.services
 
+import android.annotation.SuppressLint
 import android.content.AttributionSource
 import android.content.AttributionSourceHidden
 import android.content.Context
@@ -133,19 +134,15 @@ open class WiFiRootServiceImpl(private val context: Context) : IWifiRootService.
     override fun connect(config: WifiConfigurationParcel?, netId: Int, listener: IActionListener) {
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM -> {
-                wifiManager.connect(
-                    config?.wifiConfiguration,
-                    netId,
-                    listener,
-                    PACKAGE_NAME,
-                    Bundle().apply {
-                        putParcelable("EXTRA_PARAM_KEY_ATTRIBUTION_SOURCE", attributionSource)
-                    },
-                )
+                connectWithExtras(config?.wifiConfiguration, netId, listener)
             }
 
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
-                wifiManager.connect(config?.wifiConfiguration, netId, listener, PACKAGE_NAME)
+                try {
+                    wifiManager.connect(config?.wifiConfiguration, netId, listener, PACKAGE_NAME)
+                } catch (_: NoSuchMethodError) {
+                    connectWithExtras(config?.wifiConfiguration, netId, listener)
+                }
             }
 
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
@@ -162,6 +159,23 @@ open class WiFiRootServiceImpl(private val context: Context) : IWifiRootService.
                 )
             }
         }
+    }
+
+    @SuppressLint("NewApi")
+    private fun connectWithExtras(
+        config: WifiConfiguration?,
+        netId: Int,
+        listener: IActionListener,
+    ) {
+        wifiManager.connect(
+            config,
+            netId,
+            listener,
+            PACKAGE_NAME,
+            Bundle().apply {
+                putParcelable("EXTRA_PARAM_KEY_ATTRIBUTION_SOURCE", attributionSource)
+            },
+        )
     }
 
     @RequiresApi(Build.VERSION_CODES.R)

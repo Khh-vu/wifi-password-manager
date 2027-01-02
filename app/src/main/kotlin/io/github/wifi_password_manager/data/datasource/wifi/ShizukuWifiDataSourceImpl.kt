@@ -1,8 +1,10 @@
 package io.github.wifi_password_manager.data.datasource.wifi
 
+import android.annotation.SuppressLint
 import android.content.AttributionSource
 import android.content.AttributionSourceHidden
 import android.content.Context
+import android.net.wifi.IActionListener
 import android.net.wifi.IWifiManager
 import android.net.wifi.WifiConfiguration
 import android.net.wifi.WifiConfigurationHidden
@@ -154,22 +156,15 @@ class ShizukuWifiDataSourceImpl(private val context: Context) : WifiDataSource {
             val result = awaitAction { listener ->
                 when {
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM -> {
-                        wifiManager.connect(
-                            config,
-                            netId,
-                            listener,
-                            callingPackage,
-                            Bundle().apply {
-                                putParcelable(
-                                    "EXTRA_PARAM_KEY_ATTRIBUTION_SOURCE",
-                                    attributionSource,
-                                )
-                            },
-                        )
+                        connectWithExtras(config, netId, listener)
                     }
 
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
-                        wifiManager.connect(config, netId, listener, callingPackage)
+                        try {
+                            wifiManager.connect(config, netId, listener, callingPackage)
+                        } catch (_: NoSuchMethodError) {
+                            connectWithExtras(config, netId, listener)
+                        }
                     }
 
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
@@ -199,6 +194,23 @@ class ShizukuWifiDataSourceImpl(private val context: Context) : WifiDataSource {
                 user,
             ) &&
             wifiManager.reconnect(user)
+    }
+
+    @SuppressLint("NewApi")
+    private fun connectWithExtras(
+        config: WifiConfiguration?,
+        netId: Int,
+        listener: IActionListener,
+    ) {
+        wifiManager.connect(
+            config,
+            netId,
+            listener,
+            callingPackage,
+            Bundle().apply {
+                putParcelable("EXTRA_PARAM_KEY_ATTRIBUTION_SOURCE", attributionSource)
+            },
+        )
     }
 
     override suspend fun save(config: WifiConfiguration): Boolean {
